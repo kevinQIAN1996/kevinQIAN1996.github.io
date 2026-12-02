@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143c2f">
+<title>学生资料 · 生物教研空间</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#18372b;background:#f5f8f3}*{box-sizing:border-box}body{margin:0}a{color:inherit}header{background:#143c2f;color:#fff;padding:18px max(24px,calc((100vw - 1100px)/2))}header a{text-decoration:none;font-weight:700}main{max-width:900px;margin:auto;padding:42px 24px 100px}h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:5px 0 18px}p{line-height:1.8;color:#3c594b}.eyebrow{font-size:12px;letter-spacing:2px;color:#27684e;font-weight:800}.panel{background:#fff;border:1px solid #cbdacf;border-radius:16px;padding:28px;margin:25px 0;box-shadow:0 12px 35px #153e2410}label{display:block;font-weight:700;margin:0 0 9px}input{width:min(100%,420px);padding:13px;border:1px solid #879d90;border-radius:8px;font:inherit}button{margin:12px 0;padding:12px 20px;border:0;border-radius:8px;background:#176047;color:#fff;font:inherit;font-weight:700;cursor:pointer}button:disabled{background:#9fb4a5;cursor:not-allowed}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e3a72b;outline-offset:3px}#status{min-height:28px;font-weight:650}ul{list-style:none;padding:0}li{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid #dde8dc;flex-wrap:wrap}li strong{overflow-wrap:anywhere}li button{margin:0}.note{font-size:14px}small{color:#52705e}footer{margin-top:45px;color:#52705e;font-size:13px}@media(max-width:600px){main{padding-top:28px}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<header><a href="/">← 生物教研空间</a></header>
+<main>
+<p class="eyebrow">STUDENT LIBRARY</p><h1>学生资料</h1>
+<p>这里将提供按章节整理的试卷、PDF 和学习文档。请使用老师发放的口令查看与下载。口令仅用于这批资料，分享给其他人会使其同样能够访问。</p>
+<section class="panel" aria-labelledby="access-title"><h2 id="access-title">输入资料口令</h2><label for="access-code">班级口令</label><input id="access-code" type="password" autocomplete="off" spellcheck="false" maxlength="128" placeholder="资料开放后在这里输入"><br><button id="load" type="button" disabled>查看资料</button><p id="status" role="status">资料尚未开放下载，请稍后再来。</p></section>
+<section class="panel" id="files-panel" hidden aria-labelledby="files-title"><h2 id="files-title">可下载文件</h2><ul id="file-list"></ul></section>
+<p class="note">资料文件存放在独立的私有存储中，不会随本站公开源码提供。请勿在网站反馈中提交口令或个人信息。</p>
+<footer><a href="/">返回首页</a></footer>
+</main>
+<script>
+// Set this to the deployed private download Worker URL only after the backend is configured.
+const API_BASE = '';
+const code = document.getElementById('access-code');
+const load = document.getElementById('load');
+const status = document.getElementById('status');
+const list = document.getElementById('file-list');
+const panel = document.getElementById('files-panel');
+if (API_BASE) { load.disabled = false; status.textContent = '输入老师发放的口令后查看资料。'; }
+async function callApi(action, payload) {
+  const response = await fetch(API_BASE + action, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload), cache:'no-store'});
+  if (!response.ok) throw new Error(response.status === 403 ? '口令不正确，请联系老师核对。' : '暂时无法读取资料，请稍后再试。');
+  return response;
+}
+load.addEventListener('click', async () => {
+  const accessCode = code.value.trim();
+  if (!accessCode) { status.textContent = '请先输入口令。'; return; }
+  load.disabled = true; status.textContent = '正在核验口令…'; panel.hidden = true; list.replaceChildren();
+  try {
+    const response = await callApi('/list', {code:accessCode});
+    const files = (await response.json()).files;
+    if (!Array.isArray(files)) throw new Error('资料列表格式异常。');
+    for (const file of files) {
+      const row = document.createElement('li');
+      const title = document.createElement('strong'); title.textContent = file.name;
+      const button = document.createElement('button'); button.type = 'button'; button.textContent = '下载';
+      button.addEventListener('click', async () => {
+        button.disabled = true; status.textContent = `正在下载：${file.name}`;
+        try {
+          const result = await callApi('/download', {code:code.value.trim(), key:file.key});
+          const blob = await result.blob(); const url = URL.createObjectURL(blob);
+          const link = document.createElement('a'); link.href = url; link.download = file.name;
+          document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+          status.textContent = '下载已开始。';
+        } catch (error) { status.textContent = error.message; }
+        finally { button.disabled = false; }
+      });
+      row.append(title, button); list.append(row);
+    }
+    panel.hidden = false; status.textContent = files.length ? `已找到 ${files.length} 份资料。` : '口令有效，当前还没有资料。';
+  } catch (error) { status.textContent = error.message; }
+  finally { load.disabled = !API_BASE; }
+});
+</script>
+</body></html>

@@ -40,3 +40,11 @@
   .teaching-home .header-contact { padding-inline: 6px; }
   .teaching-home .header-inner nav { gap: 8px; flex-wrap: wrap; }
 }
+
+/* Games and student resource entry. */
+.teaching-home .portal-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.teaching-home .portal-feature{background:#fff;border:1px solid #cbd9d0;border-radius:14px;padding:28px;scroll-margin-top:130px}
+.teaching-home .portal-feature h2{font-size:26px;margin:4px 0 12px}
+.teaching-home .portal-feature p:not(.home-kicker){font-size:16px;line-height:1.85;color:#334f42}
+.teaching-home .portal-feature small{display:block;color:#466455;font-size:13px;line-height:1.7;margin-top:14px}
+@media(max-width:720px){.teaching-home .portal-feature-grid{grid-template-columns:1fr}.teaching-home .portal-feature{padding:22px}}
