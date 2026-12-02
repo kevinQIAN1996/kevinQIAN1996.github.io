@@ -95,7 +95,7 @@
         "id": "contact-2",
         "title": "Wechat",
         "format": "html",
-        "source": "<a href=\"/forum/#wechat-contact\">微信二维码 · 教研交流</a>",
+        "source": "<a href=\"/forum/\">GitHub · 课件反馈</a>",
         "visible": true
       },
       {
