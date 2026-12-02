@@ -48,3 +48,6 @@
 .teaching-home .portal-feature p:not(.home-kicker){font-size:16px;line-height:1.85;color:#334f42}
 .teaching-home .portal-feature small{display:block;color:#466455;font-size:13px;line-height:1.7;margin-top:14px}
 @media(max-width:720px){.teaching-home .portal-feature-grid{grid-template-columns:1fr}.teaching-home .portal-feature{padding:22px}}
+
+/* Show the author photograph in full without cropping. */
+.teaching-home .profile-section img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
