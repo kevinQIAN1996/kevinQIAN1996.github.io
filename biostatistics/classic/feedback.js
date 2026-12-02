@@ -3,7 +3,7 @@
  const root=document.querySelector('#blog-feedback');if(!root)return;
  const repository='kevinQIAN1996/kevinQIAN1996.github.io',web='https://github.com/'+repository,api='https://api.github.com/repos/'+repository;
  const canonical=root.dataset.articleUrl,title=root.dataset.articleTitle||document.title;
- function articleKey(value){try{const u=new URL(value);if(u.origin!=='https://kevinqian1996.github.io')return'';return decodeURIComponent(u.pathname).replace(/index\.html$/,'').replace(/\/?$/,'/')}catch{return''}}
+ function articleKey(value){try{const u=new URL(value);if(u.origin!=='https://wenju.online')return'';return decodeURIComponent(u.pathname).replace(/index\.html$/,'').replace(/\/?$/,'/')}catch{return''}}
  const key=articleKey(canonical);if(!key||!/^\/biostatistics\/20\d\d\//.test(key))return;
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
  const external=(text,url)=>{const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
