@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="多款实时钟面、本地雨声和可自定义番茄计时。"><meta name="theme-color" content="#18261e"><title>静时 · 专注时钟</title>
+<style>
+:root{color-scheme:dark;--bg:#132119;--paper:#1a2b22;--text:#f1f0de;--muted:#bacbbd;--line:#597061;--accent:#dce8a3;--accentink:#24351e}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 33% 16%,#344a34 0,transparent 54%),var(--bg);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}button,a,select,input,summary{outline-offset:4px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #fff2a0}.shell{width:min(1220px,100% - 48px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}.top a{font-size:.9rem;text-decoration:none;color:var(--muted)}.wordmark{letter-spacing:.1em;font-weight:750}.top button{font-size:.87rem}.intro{padding:clamp(28px,4.5vw,65px) 0 20px}.kicker{font-size:.8rem;letter-spacing:.17em;color:var(--accent);font-weight:720;margin:0 0 6px}h1,h2,h3,p{margin-top:0}h1{font:650 clamp(42px,7vw,86px)/1.03 Georgia,"Microsoft YaHei",serif;letter-spacing:-.055em;margin-bottom:13px}h2{font-size:1.33rem;margin-bottom:12px}.intro p:last-child,.muted,small{color:var(--muted)}.intro p:last-child{margin:0}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:clamp(18px,3vw,40px);align-items:start}.board{border:1px solid var(--line);background:#192b22;border-radius:22px;overflow:hidden;min-width:0}.board-top{padding:14px 20px;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.86rem}.face{height:clamp(300px,39vw,510px);padding:16px;display:grid;place-items:center;position:relative;isolation:isolate}.face[data-skin=classic]{background:radial-gradient(#3f573b,#202e25 76%)}.face[data-skin=ink]{background:radial-gradient(#324f65,#162a3b 76%)}.face[data-skin=heritage]{background:radial-gradient(#634635,#31251e 76%)}.face[data-skin=digital]{background:radial-gradient(#294f49,#112d2c 76%)}.face[data-skin=flip]{background:linear-gradient(135deg,#4a4539,#202721 74%)}.face[data-skin=orbit]{background:radial-gradient(#273e3e,#121f29 76%)}.face svg{width:min(100%,410px);height:100%;max-height:100%;overflow:visible}.face .cover{fill:var(--dial);stroke:var(--rim);stroke-width:1.2}.face .tick{stroke:var(--mark)}.face .numeral{fill:var(--dialtext);font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central}.face .inner{fill:none;stroke:var(--rim);opacity:.52}.face .hour,.face .minute{stroke:var(--hands);stroke-linecap:round}.face .second{stroke:var(--second);stroke-linecap:round}.face[data-skin=classic]{--dial:#e6e7ca;--rim:#a9ae83;--mark:#53634c;--dialtext:#20382b;--hands:#283d30;--second:#a04e30}.face[data-skin=ink]{--dial:#142a39;--rim:#6b9ab6;--mark:#a5c7d6;--dialtext:#d9f1f5;--hands:#e1f4fb;--second:#eeae7f}.face[data-skin=heritage]{--dial:#ebd4ac;--rim:#ad895d;--mark:#7b5c42;--dialtext:#563a2a;--hands:#4f3223;--second:#933b2a}.face[data-skin=heritage] .numeral{font-family:Georgia,serif;font-size:12px}.big-digital{color:#e3ffc5;text-align:center;letter-spacing:-.035em;font-size:clamp(45px,9vw,118px);font-variant-numeric:tabular-nums;font-weight:620;line-height:1.05}.digits-note{margin-top:16px;font-size:.8rem;letter-spacing:.16em;text-align:center;color:#bbd0bf}.flip-display{display:flex;align-items:center;gap:clamp(4px,1vw,12px);font-size:clamp(30px,6vw,88px);font-variant-numeric:tabular-nums}.flip-display span{border-radius:9px;padding:0 .1em;background:linear-gradient(#252c27 49.5%,#7c7763 50%,#313930 50.5%);border:1px solid #827e6b;box-shadow:0 8px 17px #0005}.orbit-number{font:650 45px system-ui;fill:#e3f3ec;text-anchor:middle;font-variant-numeric:tabular-nums}.orbit-caption{font:14px system-ui;fill:#b8ccc5;text-anchor:middle}.readout{padding:12px 20px;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.readout output{font-variant-numeric:tabular-nums}.settings{border-top:1px solid var(--line);padding:19px 0 15px}.settings:first-child{padding-top:12px}.settings h2{margin-bottom:10px}.choice-group,.actions,.presets{display:flex;flex-wrap:wrap;gap:8px}button,select{background:#24392e;color:var(--text);border:1px solid #718779;padding:7px 11px;min-height:42px;border-radius:8px}button[aria-pressed=true],button.primary{background:var(--accent);color:var(--accentink);border-color:var(--accent);font-weight:700}.timer{font-size:clamp(47px,7vw,79px);line-height:1.12;letter-spacing:-.04em;font-weight:630;font-variant-numeric:tabular-nums;margin:12px 0}.stage-label{font-weight:700;color:var(--accent);margin:0}.progress{height:6px;display:block;width:100%;accent-color:var(--accent);margin:0 0 16px}.choice-group button{font-size:.89rem}.actions button{min-width:68px}.presets{margin:10px 0;color:var(--muted);align-items:center}.custom{display:flex;align-items:center;gap:9px 13px;flex-wrap:wrap;margin-top:13px;font-size:.85rem;color:var(--muted)}.custom input[type=number]{display:block;width:84px;background:#24392e;color:var(--text);border:1px solid #718779;border-radius:8px;padding:6px;margin-top:4px}.audio-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.audio-row input{width:min(140px,32vw);accent-color:var(--accent)}.status{font-size:.85rem;color:var(--muted);margin:8px 0 0}.foot{border-top:1px solid var(--line);padding:17px 0 24px;margin-top:28px;color:var(--muted);font-size:.86rem}[hidden]{display:none!important}@media(max-width:760px){.shell{width:calc(100% - 28px)}.layout{grid-template-columns:1fr}.face{height:clamp(285px,82vw,425px)}.intro{padding-top:32px}.board-top,.readout{padding-inline:13px}.settings:first-child{padding-top:16px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.intro{padding-top:clamp(22px,3vw,42px);padding-bottom:16px}.face{height:clamp(290px,34vw,458px);grid-template:minmax(0,1fr)/minmax(0,1fr);overflow:hidden}@media(max-width:760px){.face{height:clamp(270px,74vw,400px)}}
+</style></head>
+<body><header class="shell top"><a href="/tools/">← 小工具</a><span class="wordmark">静时</span><button id="fullscreen" hidden>全屏</button></header>
+<main class="shell"><section class="intro"><p class="kicker">专注时钟</p><h1>静时</h1><p>选一款钟面，开一阵雨，留一段时间给手边的事。</p></section>
+<div class="layout"><section class="board" aria-label="实时钟面"><div class="board-top"><span>实时钟面</span><time id="date"></time></div>
+<div id="face" class="face" data-skin="classic" aria-hidden="true"><svg id="analog" viewBox="0 0 300 300"><circle class="cover" cx="150" cy="150" r="138"/><circle class="inner" cx="150" cy="150" r="125"/><g id="ticks"></g><g id="numerals"></g><line class="hour" id="hour" x1="150" y1="155" x2="150" y2="92" stroke-width="6"/><line class="minute" id="minute" x1="150" y1="157" x2="150" y2="53" stroke-width="3.5"/><line class="second" id="second" x1="150" y1="170" x2="150" y2="43" stroke-width="1.7"/><circle cx="150" cy="150" r="4.6" fill="var(--second)"/></svg>
+<div id="digital" hidden><div class="big-digital" id="digitalText"></div><div class="digits-note">当前时间</div></div>
+<div id="flip" class="flip-display" hidden><span></span><b>:</b><span></span><b>:</b><span></span></div>
+<svg id="orbit" viewBox="0 0 300 300" hidden><g fill="none" stroke-width="4"><circle cx="150" cy="150" r="126" stroke="#456068"/><circle cx="150" cy="150" r="111" stroke="#3b565c"/><circle cx="150" cy="150" r="96" stroke="#365156"/><circle id="secondOrbit" cx="150" cy="150" r="126" stroke="#a3d8fd"/><circle id="minuteOrbit" cx="150" cy="150" r="111" stroke="#91dbbf"/><circle id="hourOrbit" cx="150" cy="150" r="96" stroke="#f5cf8e"/></g><text id="orbitText" class="orbit-number" x="150" y="158"></text><text class="orbit-caption" x="150" y="184">从外到内：秒 · 分 · 时</text></svg></div>
+<div class="readout"><span id="zone">设备本地时间</span><time id="exactTime"></time></div></section>
+<aside aria-label="时钟与计时设置"><section class="settings"><h2>钟面</h2><div class="choice-group" id="skins" role="group" aria-label="选择钟面"><button data-skin="classic" aria-pressed="true">森林指针</button><button data-skin="ink" aria-pressed="false">蓝夜刻度</button><button data-skin="heritage" aria-pressed="false">复古罗马</button><button data-skin="digital" aria-pressed="false">数字荧屏</button><button data-skin="flip" aria-pressed="false">翻页数字</button><button data-skin="orbit" aria-pressed="false">时间环</button></div></section>
+<section class="settings"><h2>番茄计时</h2><div class="choice-group" role="group" aria-label="选择专注或休息"><button id="focus" aria-pressed="true">专注</button><button id="break" aria-pressed="false">休息</button></div><p class="timer" id="timer" role="timer" aria-live="off">25:00</p><progress id="progress" class="progress" value="0" max="1" aria-label="本轮进度"></progress>
+<div class="actions"><button class="primary" id="run">开始</button><button id="reset">重置</button><button id="skip">切换阶段</button></div>
+<div class="custom"><label>专注分钟<input id="focusMinutes" type="number" min="1" max="120" step="1" value="25"></label><label>休息分钟<input id="breakMinutes" type="number" min="1" max="60" step="1" value="5"></label></div><p id="timerStatus" class="status" role="status">默认专注 25 分钟、休息 5 分钟。</p></section>
+<section class="settings"><h2>环境声</h2><div class="audio-row"><button id="rain" aria-pressed="false">播放雨声</button><label for="volume">音量</label><input id="volume" type="range" min="0" max="100" value="32"></div><p id="audioStatus" class="status" role="status">雨声由浏览器本地生成。</p></section></aside></div>
+</main><footer class="shell foot">生物教研空间 · <a href="/tools/">全部小工具</a></footer>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const storeKey='quiet-focus-clock-v1';
+function saved(){try{return JSON.parse(localStorage.getItem(storeKey))||{};}catch{return {};}}
+const pref=saved();
+function persist(){try{localStorage.setItem(storeKey,JSON.stringify({skin,volume:+get('volume').value,focus:minutes('focus'),break:minutes('break'),phase,left,end}));}catch{}}
+const limit=(n,min,max)=>Math.min(max,Math.max(min,n));
+const pad=n=>String(n).padStart(2,'0');
+const skins=['classic','ink','heritage','digital','flip','orbit'];
+let skin=skins.includes(pref.skin)?pref.skin:'classic';
+let phase=pref.phase==='break'?'break':'focus', end=0;
+get('focusMinutes').value=limit(Number(pref.focus)||25,1,120);
+get('breakMinutes').value=limit(Number(pref.break)||5,1,60);
+get('volume').value=Number.isFinite(pref.volume)?limit(pref.volume,0,100):32;
+function minutes(which){const el=get(which+'Minutes');return limit(Math.round(Number(el.value)||1),1,+el.max);}
+const duration=()=>minutes(phase)*60000;
+let left=Number.isFinite(pref.left)?limit(pref.left,0,duration()):duration();
+if(Number.isFinite(pref.end)&&pref.end>0)end=pref.end;
+const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+if(timezone)get('zone').textContent='设备时区 · '+timezone;
+const dateFormatter=new Intl.DateTimeFormat('zh-CN',{month:'long',day:'numeric',weekday:'long'});
+function svg(tag,attrs){
+ const o=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ Object.entries(attrs).forEach(([k,v])=>o.setAttribute(k,v));return o;
+}
+const polar=(r,a)=>[150+r*Math.sin(a),150-r*Math.cos(a)];
+for(let i=0;i<60;i++){
+ const a=i*Math.PI/30,big=i%5===0,[x1,y1]=polar(big?113:120,a),[x2,y2]=polar(125,a);
+ get('ticks').append(svg('line',{class:'tick',x1,y1,x2,y2,'stroke-width':big?2.5:.95}));
+}
+const roman=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+function setSkin(s){
+ skin=s;get('face').dataset.skin=s;
+ get('analog').toggleAttribute('hidden',!['classic','ink','heritage'].includes(s));
+ for(const id of ['digital','flip','orbit'])get(id).toggleAttribute('hidden',id!==s);
+ for(const b of get('skins').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.skin===s);
+ get('numerals').replaceChildren();
+ if(s!=='ink') for(let i=0;i<12;i++){
+  const [x,y]=polar(98,i*Math.PI/6),el=svg('text',{class:'numeral',x,y});
+  el.textContent=s==='heritage'?roman[i]:i||12;get('numerals').append(el);
+ }
+ clock();persist();
+}
+function arc(id,r,fraction){const c=get(id),d=2*Math.PI*r;c.setAttribute('stroke-dasharray',`${d*fraction} ${d}`);c.setAttribute('transform','rotate(-90 150 150)');}
+function clock(){
+ const now=new Date(),h=now.getHours(),m=now.getMinutes(),s=now.getSeconds(),parts=[h,m,s].map(pad),text=parts.join(':');
+ get('date').textContent=dateFormatter.format(now);
+ get('exactTime').textContent=text;get('exactTime').dateTime=text;
+ get('hour').setAttribute('transform',`rotate(${(h%12+m/60)*30} 150 150)`);
+ get('minute').setAttribute('transform',`rotate(${(m+s/60)*6} 150 150)`);
+ get('second').setAttribute('transform',`rotate(${s*6} 150 150)`);
+ get('digitalText').textContent=text;
+ get('flip').querySelectorAll('span').forEach((el,i)=>{if(el.textContent!==parts[i])el.textContent=parts[i];});
+ get('orbitText').textContent=parts.slice(0,2).join(':');
+ arc('secondOrbit',126,s/60);arc('minuteOrbit',111,(m+s/60)/60);arc('hourOrbit',96,(h%12+m/60)/12);
+}
+get('skins').addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(b)setSkin(b.dataset.skin);});
+function showTimer(){
+ const ms=end?Math.max(0,end-Date.now()):left;
+ const seconds=Math.ceil(ms/1000);
+ get('timer').textContent=pad(Math.floor(seconds/60))+':'+pad(seconds%60);
+ get('progress').value=limit(1-ms/duration(),0,1);
+ get('run').textContent=end?'暂停':left<duration()?'继续':'开始';
+ get('focus').setAttribute('aria-pressed',phase==='focus');get('break').setAttribute('aria-pressed',phase==='break');
+ get(phase+'Minutes').disabled=Boolean(end);
+ get((phase==='focus'?'break':'focus')+'Minutes').disabled=false;
+}
+const phaseName=()=>phase==='focus'?'专注':'休息';
+function changePhase(which,message){
+ phase=which;end=0;left=duration();get('timerStatus').textContent=message||`已切换到${phaseName()}，点击开始计时。`;showTimer();persist();
+}
+function expire(){
+ if(!end||end>Date.now())return;
+ const was=phaseName(); chime();
+ changePhase(phase==='focus'?'break':'focus',`${was}结束。下一轮已准备好，点击开始。`);
+}
+get('focus').onclick=()=>{if(phase!=='focus')changePhase('focus');};
+get('break').onclick=()=>{if(phase!=='break')changePhase('break');};
+get('reset').onclick=()=>changePhase(phase,`已重置${phaseName()}计时。`);
+get('skip').onclick=()=>changePhase(phase==='focus'?'break':'focus');
+get('run').onclick=()=>{
+ expire();
+ if(end){left=Math.max(0,end-Date.now());end=0;get('timerStatus').textContent='计时已暂停。';}
+ else{end=Date.now()+(left||duration());get('timerStatus').textContent=phaseName()+'计时进行中。';void readyAudio().catch(()=>{});}
+ showTimer();persist();
+};
+for(const which of ['focus','break']){
+ const input=get(which+'Minutes');
+ input.addEventListener('input',()=>{if(input.validity.valid&&input.value){if(which===phase&&!end)left=duration();showTimer();persist();}});
+ input.addEventListener('change',()=>{input.value=minutes(which);if(which===phase&&!end)left=duration();showTimer();persist();});
+}
+let audio,rainSource,rainGain,rainToken=0;
+async function readyAudio(){
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!Audio)throw new Error('当前浏览器不支持环境声。');
+ audio??=new Audio();
+ if(audio.state==='suspended')await audio.resume();
+ return audio;
+}
+async function rainToggle(){
+ const token=++rainToken;
+ if(rainSource){
+  const oldSource=rainSource,oldGain=rainGain;rainSource=null;rainGain=null;
+  oldGain.gain.setTargetAtTime(0,audio.currentTime,.055);oldSource.stop(audio.currentTime+.3);
+  get('rain').setAttribute('aria-pressed','false');get('rain').textContent='播放雨声';get('audioStatus').textContent='雨声已关闭。';return;
+ }
+ try{
+  const ac=await readyAudio();
+  if(token!==rainToken)return;
+  const buffer=ac.createBuffer(2,ac.sampleRate*6,ac.sampleRate);
+  for(let channel=0;channel<2;channel++){
+   const data=buffer.getChannelData(channel);let brown=0;
+   for(let i=0;i<data.length;i++){const w=Math.random()*2-1;brown=.95*brown+.12*w;data[i]=brown*.50+w*.10;}
+  }
+  const source=ac.createBufferSource(),low=ac.createBiquadFilter(),high=ac.createBiquadFilter(),gain=ac.createGain();
+  source.buffer=buffer;source.loop=true;low.type='lowpass';low.frequency.value=2950;high.type='highpass';high.frequency.value=150;
+  gain.gain.value=0;source.connect(low).connect(high).connect(gain).connect(ac.destination);source.start();
+  rainSource=source;rainGain=gain;setVolume();
+  get('rain').setAttribute('aria-pressed','true');get('rain').textContent='关闭雨声';get('audioStatus').textContent='雨声正在播放。';
+ }catch(e){if(token===rainToken)get('audioStatus').textContent='雨声暂时无法播放，请再次点击或检查浏览器音频权限。';}
+}
+function setVolume(){if(rainGain)rainGain.gain.setTargetAtTime((get('volume').value/100)**1.5*.8,audio.currentTime,.08);}
+get('rain').onclick=rainToggle;get('volume').oninput=()=>{setVolume();persist();};
+function chime(){
+ if(audio?.state!=='running')return;
+ for(const [i,pitch] of [660,880].entries()){
+  const t=audio.currentTime+i*.16,osc=audio.createOscillator(),g=audio.createGain();
+  osc.frequency.value=pitch;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.08,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.32);
+  osc.connect(g).connect(audio.destination);osc.start(t);osc.stop(t+.34);
+ }
+}
+if(document.documentElement.requestFullscreen){
+ get('fullscreen').hidden=false;get('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{get('timerStatus').textContent='当前页面无法进入全屏。';}};
+ document.addEventListener('fullscreenchange',()=>get('fullscreen').textContent=document.fullscreenElement?'退出全屏':'全屏');
+}
+function update(){clock();expire();showTimer();}
+setSkin(skin);update();setInterval(update,250);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});
+</script></body></html>

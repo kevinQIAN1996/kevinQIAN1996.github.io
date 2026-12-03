@@ -408,6 +408,13 @@
           "href": "/tools/handwriting/",
           "summary": "输入喜欢的文字，生成行楷或楷书临摹字帖。支持横排、竖排、A4 / A5，可打印或保存为 PDF。",
           "date": "2026-11-17"
+        },
+        {
+          "id": "focus-clock",
+          "title": "静时 · 专注时钟",
+          "href": "/tools/focus-clock/",
+          "summary": "实时钟面、雨声与番茄计时，适合自习和课前投屏。",
+          "date": "2026-12-03"
         }
       ]
     }
