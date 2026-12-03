@@ -1,3 +1,3 @@
 User-agent: *
 Disallow: /biostatistics/archive/
-Sitemap: https://wenju.online/sitemap.xml
+Sitemap: https://kevinqian1996.github.io/sitemap.xml

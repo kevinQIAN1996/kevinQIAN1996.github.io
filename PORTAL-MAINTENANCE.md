@@ -41,6 +41,10 @@
 看板娘先采用经典款 Shizuku，支持聊天提示、收起和再次展开；手机默认收起，点击“看板娘”可展开。原始模型配置在全部分支和历史中均未找到，本次不冒称恢复原角色。配置在 biostatistics/classic/companion.js，署名和许可见同目录 CREDITS.txt。
 
 源站缺少实际内容的 Schedule 和 404 菜单页使用原主题提示页面，不编造日程。评论保留原 Valine 线程路径和配置；原第三方评论服务或外链图片的可用性由原服务决定。
+## 2026-12-03 · 暂停自定义域名，恢复 github.io
+
+按用户要求解除 wenju.online 的 Pages 绑定，恢复 `https://kevinqian1996.github.io/`。主站与课件站的链接、站点地图同步改回；Cloudflare 联网游戏后端允许来源改为 github.io，部署资源和房间存储保留。个人介绍、资料口令、反馈页、题库和同屏/联网游戏不撤回。
+
 ## 2026-12-03 · 联网双人版上线
 
 新增 `/games/online/`，由主站提供前端，Cloudflare Worker `wenju-pixel-battle` 与 SQLite Durable Objects 提供实时后端。支持房间码、邀请链接、双人准备、纯回合答题、九个原版角色、服务器判题与计时扣血、技能同步、90 秒断线重连宽限期、对局结果和错题 JSON 导出。
