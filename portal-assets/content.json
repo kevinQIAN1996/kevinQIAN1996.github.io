@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-11-04T00:00:00.000Z",
   "counts": {
-    "topics": 79,
-    "versions": 144,
-    "books": 5,
+    "topics": 45,
+    "versions": 68,
+    "books": 4,
     "publicNotes": 22
   },
   "books": [
     {
       "title": "必修 1 · 分子与细胞",
       "topics": 20,
-      "versions": 51
+      "versions": 30
     },
     {
       "title": "必修 2 · 遗传与进化",
@@ -20,18 +20,13 @@
     },
     {
       "title": "选择性必修 1 · 稳态与调节",
-      "topics": 18,
-      "versions": 43
-    },
-    {
-      "title": "选择性必修 2 · 生物与环境",
-      "topics": 14,
+      "topics": 10,
       "versions": 14
     },
     {
-      "title": "选择性必修 3 · 生物技术与工程",
-      "topics": 13,
-      "versions": 13
+      "title": "选择性必修 2 · 生物与环境",
+      "topics": 1,
+      "versions": 1
     }
   ],
   "featured": [
