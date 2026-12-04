@@ -3,9 +3,10 @@
 <style>
 :root{color-scheme:dark;--bg:#132119;--paper:#1a2b22;--text:#f1f0de;--muted:#bacbbd;--line:#597061;--accent:#dce8a3;--accentink:#24351e}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 33% 16%,#344a34 0,transparent 54%),var(--bg);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}button,a,select,input,summary{outline-offset:4px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #fff2a0}.shell{width:min(1220px,100% - 48px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}.top a{font-size:.9rem;text-decoration:none;color:var(--muted)}.wordmark{letter-spacing:.1em;font-weight:750}.top button{font-size:.87rem}.intro{padding:clamp(28px,4.5vw,65px) 0 20px}.kicker{font-size:.8rem;letter-spacing:.17em;color:var(--accent);font-weight:720;margin:0 0 6px}h1,h2,h3,p{margin-top:0}h1{font:650 clamp(42px,7vw,86px)/1.03 Georgia,"Microsoft YaHei",serif;letter-spacing:-.055em;margin-bottom:13px}h2{font-size:1.33rem;margin-bottom:12px}.intro p:last-child,.muted,small{color:var(--muted)}.intro p:last-child{margin:0}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:clamp(18px,3vw,40px);align-items:start}.board{border:1px solid var(--line);background:#192b22;border-radius:22px;overflow:hidden;min-width:0}.board-top{padding:14px 20px;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.86rem}.face{height:clamp(300px,39vw,510px);padding:16px;display:grid;place-items:center;position:relative;isolation:isolate}.face[data-skin=classic]{background:radial-gradient(#3f573b,#202e25 76%)}.face[data-skin=ink]{background:radial-gradient(#324f65,#162a3b 76%)}.face[data-skin=heritage]{background:radial-gradient(#634635,#31251e 76%)}.face[data-skin=digital]{background:radial-gradient(#294f49,#112d2c 76%)}.face[data-skin=flip]{background:linear-gradient(135deg,#4a4539,#202721 74%)}.face[data-skin=orbit]{background:radial-gradient(#273e3e,#121f29 76%)}.face svg{width:min(100%,410px);height:100%;max-height:100%;overflow:visible}.face .cover{fill:var(--dial);stroke:var(--rim);stroke-width:1.2}.face .tick{stroke:var(--mark)}.face .numeral{fill:var(--dialtext);font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central}.face .inner{fill:none;stroke:var(--rim);opacity:.52}.face .hour,.face .minute{stroke:var(--hands);stroke-linecap:round}.face .second{stroke:var(--second);stroke-linecap:round}.face[data-skin=classic]{--dial:#e6e7ca;--rim:#a9ae83;--mark:#53634c;--dialtext:#20382b;--hands:#283d30;--second:#a04e30}.face[data-skin=ink]{--dial:#142a39;--rim:#6b9ab6;--mark:#a5c7d6;--dialtext:#d9f1f5;--hands:#e1f4fb;--second:#eeae7f}.face[data-skin=heritage]{--dial:#ebd4ac;--rim:#ad895d;--mark:#7b5c42;--dialtext:#563a2a;--hands:#4f3223;--second:#933b2a}.face[data-skin=heritage] .numeral{font-family:Georgia,serif;font-size:12px}.big-digital{color:#e3ffc5;text-align:center;letter-spacing:-.035em;font-size:clamp(45px,9vw,118px);font-variant-numeric:tabular-nums;font-weight:620;line-height:1.05}.digits-note{margin-top:16px;font-size:.8rem;letter-spacing:.16em;text-align:center;color:#bbd0bf}.flip-display{display:flex;align-items:center;gap:clamp(4px,1vw,12px);font-size:clamp(30px,6vw,88px);font-variant-numeric:tabular-nums}.flip-display span{border-radius:9px;padding:0 .1em;background:linear-gradient(#252c27 49.5%,#7c7763 50%,#313930 50.5%);border:1px solid #827e6b;box-shadow:0 8px 17px #0005}.orbit-number{font:650 45px system-ui;fill:#e3f3ec;text-anchor:middle;font-variant-numeric:tabular-nums}.orbit-caption{font:14px system-ui;fill:#b8ccc5;text-anchor:middle}.readout{padding:12px 20px;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.readout output{font-variant-numeric:tabular-nums}.settings{border-top:1px solid var(--line);padding:19px 0 15px}.settings:first-child{padding-top:12px}.settings h2{margin-bottom:10px}.choice-group,.actions,.presets{display:flex;flex-wrap:wrap;gap:8px}button,select{background:#24392e;color:var(--text);border:1px solid #718779;padding:7px 11px;min-height:42px;border-radius:8px}button[aria-pressed=true],button.primary{background:var(--accent);color:var(--accentink);border-color:var(--accent);font-weight:700}.timer{font-size:clamp(47px,7vw,79px);line-height:1.12;letter-spacing:-.04em;font-weight:630;font-variant-numeric:tabular-nums;margin:12px 0}.stage-label{font-weight:700;color:var(--accent);margin:0}.progress{height:6px;display:block;width:100%;accent-color:var(--accent);margin:0 0 16px}.choice-group button{font-size:.89rem}.actions button{min-width:68px}.presets{margin:10px 0;color:var(--muted);align-items:center}.custom{display:flex;align-items:center;gap:9px 13px;flex-wrap:wrap;margin-top:13px;font-size:.85rem;color:var(--muted)}.custom input[type=number]{display:block;width:84px;background:#24392e;color:var(--text);border:1px solid #718779;border-radius:8px;padding:6px;margin-top:4px}.audio-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.audio-row input{width:min(140px,32vw);accent-color:var(--accent)}.status{font-size:.85rem;color:var(--muted);margin:8px 0 0}.foot{border-top:1px solid var(--line);padding:17px 0 24px;margin-top:28px;color:var(--muted);font-size:.86rem}[hidden]{display:none!important}@media(max-width:760px){.shell{width:calc(100% - 28px)}.layout{grid-template-columns:1fr}.face{height:clamp(285px,82vw,425px)}.intro{padding-top:32px}.board-top,.readout{padding-inline:13px}.settings:first-child{padding-top:16px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .intro{padding-top:clamp(22px,3vw,42px);padding-bottom:16px}.face{height:clamp(290px,34vw,458px);grid-template:minmax(0,1fr)/minmax(0,1fr);overflow:hidden}@media(max-width:760px){.face{height:clamp(270px,74vw,400px)}}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);margin-top:24px}.tool-box{padding:clamp(15px,2.5vw,26px);border:1px solid var(--line);border-radius:17px;background:var(--paper);min-width:0}.tool-box input[type=datetime-local],.tool-box input[type=text]{display:block;width:100%;min-height:43px;background:#24392e;color:var(--text);border:1px solid #718779;border-radius:8px;padding:7px;margin:4px 0 10px}.tool-box form label{display:block;color:var(--muted);font-size:.9rem}.tool-box .custom{margin-bottom:14px}.alarm-list{list-style:none;padding:0;margin:14px 0}.alarm-list li{border-top:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;overflow-wrap:anywhere}.alert-box{position:fixed;z-index:5;bottom:16px;right:16px;width:min(375px,calc(100% - 32px));padding:16px;background:#e0e9aa;border-radius:13px;color:#23321f;box-shadow:0 8px 25px #0006}.alert-box p{margin:0 0 8px}.alert-box button{min-height:38px}.intro-links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:12px;font-size:.92rem;color:var(--accent)}@media(max-width:760px){.tool-grid{grid-template-columns:1fr}}
 </style></head>
 <body><header class="shell top"><a href="/tools/">← 小工具</a><span class="wordmark">静时</span><button id="fullscreen" hidden>全屏</button></header>
-<main class="shell"><section class="intro"><p class="kicker">专注时钟</p><h1>静时</h1><p>选一款钟面，开一阵雨，留一段时间给手边的事。</p></section>
+<main class="shell"><section class="intro"><p class="kicker">专注时钟</p><h1>静时</h1><p>选一款钟面，开一阵雨，留一段时间给手边的事。</p><nav class="intro-links" aria-label="快速跳转"><a href="#pomodoro">番茄计时</a><a href="#interval-tools">秒表与倒计时</a><a href="#alarms">定时闹钟</a></nav></section>
 <div class="layout"><section class="board" aria-label="实时钟面"><div class="board-top"><span>实时钟面</span><time id="date"></time></div>
 <div id="face" class="face" data-skin="classic" aria-hidden="true"><svg id="analog" viewBox="0 0 300 300"><circle class="cover" cx="150" cy="150" r="138"/><circle class="inner" cx="150" cy="150" r="125"/><g id="ticks"></g><g id="numerals"></g><line class="hour" id="hour" x1="150" y1="155" x2="150" y2="92" stroke-width="6"/><line class="minute" id="minute" x1="150" y1="157" x2="150" y2="53" stroke-width="3.5"/><line class="second" id="second" x1="150" y1="170" x2="150" y2="43" stroke-width="1.7"/><circle cx="150" cy="150" r="4.6" fill="var(--second)"/></svg>
 <div id="digital" hidden><div class="big-digital" id="digitalText"></div><div class="digits-note">当前时间</div></div>
@@ -13,10 +14,33 @@
 <svg id="orbit" viewBox="0 0 300 300" hidden><g fill="none" stroke-width="4"><circle cx="150" cy="150" r="126" stroke="#456068"/><circle cx="150" cy="150" r="111" stroke="#3b565c"/><circle cx="150" cy="150" r="96" stroke="#365156"/><circle id="secondOrbit" cx="150" cy="150" r="126" stroke="#a3d8fd"/><circle id="minuteOrbit" cx="150" cy="150" r="111" stroke="#91dbbf"/><circle id="hourOrbit" cx="150" cy="150" r="96" stroke="#f5cf8e"/></g><text id="orbitText" class="orbit-number" x="150" y="158"></text><text class="orbit-caption" x="150" y="184">从外到内：秒 · 分 · 时</text></svg></div>
 <div class="readout"><span id="zone">设备本地时间</span><time id="exactTime"></time></div></section>
 <aside aria-label="时钟与计时设置"><section class="settings"><h2>钟面</h2><div class="choice-group" id="skins" role="group" aria-label="选择钟面"><button data-skin="classic" aria-pressed="true">森林指针</button><button data-skin="ink" aria-pressed="false">蓝夜刻度</button><button data-skin="heritage" aria-pressed="false">复古罗马</button><button data-skin="digital" aria-pressed="false">数字荧屏</button><button data-skin="flip" aria-pressed="false">翻页数字</button><button data-skin="orbit" aria-pressed="false">时间环</button></div></section>
-<section class="settings"><h2>番茄计时</h2><div class="choice-group" role="group" aria-label="选择专注或休息"><button id="focus" aria-pressed="true">专注</button><button id="break" aria-pressed="false">休息</button></div><p class="timer" id="timer" role="timer" aria-live="off">25:00</p><progress id="progress" class="progress" value="0" max="1" aria-label="本轮进度"></progress>
+<section class="settings" id="pomodoro"><h2>番茄计时</h2><div class="choice-group" role="group" aria-label="选择专注或休息"><button id="focus" aria-pressed="true">专注</button><button id="break" aria-pressed="false">休息</button></div><p class="timer" id="timer" role="timer" aria-live="off">25:00</p><progress id="progress" class="progress" value="0" max="1" aria-label="本轮进度"></progress>
 <div class="actions"><button class="primary" id="run">开始</button><button id="reset">重置</button><button id="skip">切换阶段</button></div>
 <div class="custom"><label>专注分钟<input id="focusMinutes" type="number" min="1" max="120" step="1" value="25"></label><label>休息分钟<input id="breakMinutes" type="number" min="1" max="60" step="1" value="5"></label></div><p id="timerStatus" class="status" role="status">默认专注 25 分钟、休息 5 分钟。</p></section>
 <section class="settings"><h2>环境声</h2><div class="audio-row"><button id="rain" aria-pressed="false">播放雨声</button><label for="volume">音量</label><input id="volume" type="range" min="0" max="100" value="32"></div><p id="audioStatus" class="status" role="status">雨声由浏览器本地生成。</p></section></aside></div>
+<div class="tool-grid">
+ <section class="tool-box" id="interval-tools"><h2>秒表与倒计时</h2>
+ <div class="choice-group" role="group" aria-label="选择计时方式"><button id="stopwatchMode" aria-pressed="true">正计时</button><button id="countdownMode" aria-pressed="false">倒计时</button></div>
+ <p class="timer" role="timer" aria-live="off" id="intervalTime">00:00:00</p>
+ <form id="durationForm" hidden>
+  <div class="custom"><label>小时<input name="hours" type="number" value="0" min="0" max="9999" required></label><label>分钟<input name="minutes" type="number" value="5" min="0" max="59" required></label><label>秒<input name="seconds" type="number" value="0" min="0" max="59" required></label></div>
+  <button type="submit">应用时长</button>
+ </form>
+ <div class="actions" style="margin-top:12px"><button id="intervalRun" class="primary">开始</button><button id="intervalReset">归零</button></div>
+ <p id="intervalStatus" class="status" role="status">正计时从零开始。</p></section>
+ <section class="tool-box" id="alarms"><h2>定时闹钟</h2>
+  <form id="alarmForm">
+   <label for="alarmDate">提醒日期与时间（设备时区）</label><input type="datetime-local" id="alarmDate" step="1" required>
+   <label for="alarmLabel">闹钟名称（选填）</label><input type="text" id="alarmLabel" maxlength="60" placeholder="例如：开始自习">
+   <div class="actions"><button type="submit" class="primary">添加闹钟</button><button type="button" id="notifyPermission">启用电脑通知</button></div>
+  </form>
+  <ul class="alarm-list" id="alarmList" aria-label="已设闹钟"></ul>
+  <p id="alarmStatus" class="status" role="status"></p>
+  <p id="notificationStatus" class="status"></p>
+  <p class="status">要准时提醒，请保持此页打开、电脑保持唤醒。浏览器休眠时，提醒可能延后到页面恢复。</p>
+ </section>
+</div>
+<div id="ringAlert" class="alert-box" role="alert" hidden><p><strong id="ringTitle"></strong></p><p id="ringText"></p><button id="dismissRing" type="button">停止提醒</button></div>
 </main><footer class="shell foot">生物教研空间 · <a href="/tools/">全部小工具</a></footer>
 <script>
 'use strict';
@@ -154,7 +178,170 @@ if(document.documentElement.requestFullscreen){
  get('fullscreen').hidden=false;get('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{get('timerStatus').textContent='当前页面无法进入全屏。';}};
  document.addEventListener('fullscreenchange',()=>get('fullscreen').textContent=document.fullscreenElement?'退出全屏':'全屏');
 }
-function update(){clock();expire();showTimer();}
+const extraKey='quiet-focus-timers-v1';
+let extras={};
+try{extras=JSON.parse(localStorage.getItem(extraKey))||{};}catch{}
+const validNumber=(value,min=0)=>Number.isFinite(value)&&value>=min;
+const stopwatch={
+ elapsed:validNumber(extras.stopwatch?.elapsed)?extras.stopwatch.elapsed:0,
+ started:validNumber(extras.stopwatch?.started)?extras.stopwatch.started:0
+};
+const countdown={
+ duration:validNumber(extras.countdown?.duration,1000)?extras.countdown.duration:300000,
+ remaining:validNumber(extras.countdown?.remaining)?extras.countdown.remaining:300000,
+ deadline:validNumber(extras.countdown?.deadline)?extras.countdown.deadline:0
+};
+let timerMode=extras.timerMode==='countdown'?'countdown':'stopwatch';
+const validAlarm=a=>a&&typeof a.id==='string'&&validNumber(a.at,1)&&typeof a.label==='string';
+let alarms=Array.isArray(extras.alarms)?extras.alarms.filter(validAlarm):[];
+function saveExtras(){
+ try{localStorage.setItem(extraKey,JSON.stringify({stopwatch,countdown,timerMode,alarms}));}catch{}
+}
+const intervalTime=get('intervalTime'),durationForm=get('durationForm');
+function timeParts(s){return [Math.floor(s/3600),Math.floor(s/60)%60,s%60];}
+function displayDuration(ms,ceil=false){return timeParts((ceil?Math.ceil:Math.floor)(Math.max(0,ms)/1000)).map(pad).join(':');}
+function fillDuration(){
+ const parts=timeParts(countdown.duration/1000);
+ ['hours','minutes','seconds'].forEach((name,i)=>durationForm.elements.namedItem(name).value=parts[i]);
+}
+function countdownLeft(now){return countdown.deadline?Math.max(0,countdown.deadline-now):countdown.remaining;}
+function renderInterval(now=Date.now()){
+ const isDown=timerMode==='countdown', running=isDown?countdown.deadline:stopwatch.started;
+ const ms=isDown?countdownLeft(now):stopwatch.elapsed+(stopwatch.started?Math.max(0,now-stopwatch.started):0);
+ const shown=displayDuration(ms,isDown);
+ if(intervalTime.textContent!==shown)intervalTime.textContent=shown;
+ get('intervalRun').textContent=running?'暂停':ms>0&&(!isDown||ms<countdown.duration)?'继续':'开始';
+ get('intervalReset').textContent=isDown?'重置':'归零';
+ durationForm.hidden=!isDown;
+ get('stopwatchMode').setAttribute('aria-pressed',!isDown);
+ get('countdownMode').setAttribute('aria-pressed',isDown);
+}
+for(const name of ['stopwatch','countdown'])get(name+'Mode').onclick=()=>{
+ timerMode=name;get('intervalStatus').textContent=name==='countdown'?'输入时分秒，或使用已保存的时长。':'秒表从零开始，也可继续上一次计时。';renderInterval();saveExtras();
+};
+function applyDuration(){
+ if(!durationForm.reportValidity())return false;
+ const values=['hours','minutes','seconds'].map(name=>+durationForm.elements.namedItem(name).value);
+ const ms=(values[0]*3600+values[1]*60+values[2])*1000;
+ if(ms<=0){get('intervalStatus').textContent='请输入至少 1 秒。';return false;}
+ if(ms!==countdown.duration){Object.assign(countdown,{duration:ms,remaining:ms,deadline:0});}
+ return true;
+}
+durationForm.onsubmit=e=>{
+ e.preventDefault();if(!applyDuration())return;
+ countdown.deadline=0;countdown.remaining=countdown.duration;
+ get('intervalStatus').textContent='已设置 '+displayDuration(countdown.duration)+'。';renderInterval();saveExtras();
+};
+get('intervalRun').onclick=()=>{
+ const now=Date.now();
+ if(timerMode==='stopwatch'){
+  if(stopwatch.started){stopwatch.elapsed+=Math.max(0,now-stopwatch.started);stopwatch.started=0;}
+  else stopwatch.started=now;
+  get('intervalStatus').textContent=stopwatch.started?'正计时进行中。':'正计时已暂停。';
+ }else{
+  if(countdown.deadline){countdown.remaining=countdownLeft(now);countdown.deadline=0;}
+  else{
+   if(!applyDuration())return;
+   countdown.deadline=now+(countdown.remaining||countdown.duration);
+   void readyAudio().catch(()=>{});
+  }
+  get('intervalStatus').textContent=countdown.deadline?'倒计时进行中。':'倒计时已暂停。';
+ }
+ renderInterval(now);saveExtras();
+};
+get('intervalReset').onclick=()=>{
+ if(timerMode==='stopwatch')Object.assign(stopwatch,{elapsed:0,started:0});
+ else Object.assign(countdown,{remaining:countdown.duration,deadline:0});
+ get('intervalStatus').textContent='计时已重置。';renderInterval();saveExtras();
+};
+const alarmFormatter=new Intl.DateTimeFormat('zh-CN',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function showAlarms(){
+ const list=get('alarmList');list.replaceChildren();
+ if(!alarms.length){const row=document.createElement('li');row.textContent='暂无待响闹钟';list.append(row);}
+ for(const a of alarms.slice().sort((x,y)=>x.at-y.at)){
+  const row=document.createElement('li'),text=document.createElement('span'),cancel=document.createElement('button');
+  text.textContent=alarmFormatter.format(a.at)+' · '+a.label;
+  cancel.type='button';cancel.textContent='取消';cancel.setAttribute('aria-label','取消闹钟 '+a.label);
+  cancel.onclick=()=>{alarms=alarms.filter(x=>x.id!==a.id);saveExtras();showAlarms();get('alarmStatus').textContent='已取消闹钟。';};
+  row.append(text,cancel);list.append(row);
+ }
+}
+const localInput=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+get('alarmDate').value=localInput(new Date(Date.now()+60000));
+get('alarmForm').onsubmit=e=>{
+ e.preventDefault();
+ const at=new Date(get('alarmDate').value).getTime();
+ if(!Number.isFinite(at)||at<=Date.now()){get('alarmStatus').textContent='请选择一个未来的时间。';return;}
+ const label=get('alarmLabel').value.trim()||'定时闹钟';
+ alarms.push({id:typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+Math.random(),at,label});
+ saveExtras();showAlarms();get('alarmLabel').value='';
+ get('alarmStatus').textContent='已设置 '+alarmFormatter.format(at)+' 的提醒。';
+ void readyAudio().catch(()=>{});
+};
+function desktopStatus(){
+ const button=get('notifyPermission'), status=get('notificationStatus');
+ if(!('Notification' in window)){button.disabled=true;status.textContent='当前浏览器提供页面提醒。';return;}
+ const permission=Notification.permission;
+ button.textContent=permission==='granted'?'发送测试通知':'启用电脑通知';
+ status.textContent=permission==='granted'?'电脑通知已启用。':permission==='denied'?'浏览器已阻止通知。可在地址栏的网站设置中调整。':'允许网站通知后，闹钟和倒计时会尝试发送电脑通知。';
+}
+function desktopNotify(title,body){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ try{
+  const notice=new Notification(title,{body,tag:'quiet-clock-alert'});
+  notice.onclick=()=>{window.focus();notice.close();};
+  notice.onerror=()=>{get('notificationStatus').textContent='系统通知未能显示，页面提醒仍可用。';};
+ }catch{get('notificationStatus').textContent='当前浏览器无法显示系统通知，页面提醒仍可用。';}
+}
+get('notifyPermission').onclick=async()=>{
+ if(!('Notification' in window))return;
+ if(Notification.permission==='default'){try{await Notification.requestPermission();}catch{}}
+ desktopStatus();
+ if(Notification.permission==='granted')desktopNotify('静时','电脑通知测试');
+};
+let ringLoop=0,ringLimit=0;
+const originalTitle=document.title;
+function dismissRing(){
+ clearInterval(ringLoop);clearTimeout(ringLimit);document.title=originalTitle;
+ get('ringAlert').hidden=true;
+}
+get('dismissRing').onclick=dismissRing;
+function ring(title,body){
+ dismissRing();get('ringTitle').textContent=title;get('ringText').textContent=body;
+ get('ringAlert').hidden=false;document.title='提醒 · '+title;
+ chime();ringLoop=setInterval(chime,2200);ringLimit=setTimeout(()=>clearInterval(ringLoop),17000);
+ desktopNotify(title,body);
+}
+function checkExtras(now){
+ if(countdown.deadline&&now>=countdown.deadline){
+  countdown.deadline=0;countdown.remaining=0;saveExtras();
+  get('intervalStatus').textContent='倒计时结束。';ring('倒计时结束','设置的时长已经到达。');
+ }
+ if(alarms.some(a=>a.at<=now)){
+  // Read the saved queue again so that an active second tab sees completed reminders.
+  try{
+   const stored=JSON.parse(localStorage.getItem(extraKey)||'null');
+   if(Array.isArray(stored?.alarms))alarms=stored.alarms.filter(validAlarm);
+  }catch{}
+  const due=alarms.filter(a=>a.at<=now);
+  alarms=alarms.filter(a=>a.at>now);saveExtras();showAlarms();
+  if(due.length){
+   const labels=due.map(a=>a.label).join('、');
+   get('alarmStatus').textContent='已到时间：'+labels;
+   ring('闹钟响了',labels);
+  }
+ }
+ renderInterval(now);
+}
+window.addEventListener('storage',e=>{
+ if(e.key!==extraKey||!e.newValue)return;
+ try{
+  const data=JSON.parse(e.newValue);
+  if(Array.isArray(data.alarms)){alarms=data.alarms.filter(validAlarm);showAlarms();}
+ }catch{}
+});
+fillDuration();showAlarms();desktopStatus();renderInterval();
+function update(){clock();expire();showTimer();checkExtras(Date.now());}
 setSkin(skin);update();setInterval(update,250);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){desktopStatus();update();}});
 </script></body></html>
