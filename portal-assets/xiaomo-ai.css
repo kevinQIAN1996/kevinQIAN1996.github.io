@@ -1,0 +1,36 @@
+:root { color: #183630; font: 400 13px/1.5 system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif; color-scheme: light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: 2px 3px 4px; }
+h1 { font-size: 15px; margin: 0 0 5px; }
+p { margin: 0; }
+a { color: #225e4d; text-underline-offset: 3px; }
+button, input, textarea { font: inherit; }
+button, a, input, textarea, .messages { outline-offset: 2px; }
+:focus-visible { outline: 2px solid #28896f; }
+button { min-height: 35px; cursor: pointer; color: #215849; background: #fff; border: 1px solid #d2e2d9; border-radius: 9px; padding: 4px 9px; }
+button:disabled { opacity: .55; cursor: default; }
+.primary { color: white; background: #22604e; border-color: #22604e; font-weight: 700; min-height: 39px; }
+.lead, .note { color: #4d6860; }
+.note { margin: 9px 0 7px; font-size: 12px; }
+#connect { display: grid; gap: 6px; margin: 10px 0 0; }
+#key, textarea { border: 1px solid #c9dbd0; background: #fff; color: #183630; padding: 7px 9px; border-radius: 9px; width: 100%; min-width: 0; }
+#key { min-height: 38px; }
+.confirm { display: flex; gap: 5px; align-items: flex-start; }
+.confirm input { accent-color: #22604e; margin: 3px 2px 0 0; width: 16px; height: 16px; flex: none; }
+.links { display: flex; gap: 8px 12px; flex-wrap: wrap; font-size: 12px; }
+.status { color: #526b62; font-size: 12px; }
+.status:empty { display: none; }
+#conversation { min-height: 0; height: calc(100dvh - 6px); display: flex; flex-direction: column; gap: 6px; }
+.toolbar { display: flex; align-items: center; gap: 5px; }
+.toolbar > span { margin-right: auto; color: #395e52; font-size: 12px; }
+.messages { flex: 1; min-height: 65px; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; background: #eff5ef; border-radius: 11px; border: 1px solid #e5eee6; padding: 9px; }
+.message { background: #fff; max-width: 97%; border-radius: 0 10px 10px; border: 1px solid #e0ebe3; padding: 7px 9px; overflow-wrap: anywhere; align-self: start; }
+.message[data-role=user] { align-self: end; border-radius: 10px 0 10px 10px; background: #deeee5; }
+.message strong { display: block; font-size: 11px; margin-bottom: 2px; color: #4d6860; }
+.message p { white-space: pre-wrap; }
+.message ul { padding-left: 17px; margin: 5px 0 0; }
+#ask { display: flex; gap: 5px; align-items: stretch; }
+#ask textarea { flex: 1; resize: vertical; max-height: 108px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 430px) { #key, textarea { font-size: 16px; } }

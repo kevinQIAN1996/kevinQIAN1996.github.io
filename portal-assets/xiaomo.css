@@ -15,9 +15,9 @@
 
 .xiaomo *, .xiaomo *::before, .xiaomo *::after { box-sizing: border-box; }
 .xiaomo [hidden] { display: none !important; }
-.xiaomo button, .xiaomo input { font: inherit; }
+.xiaomo button, .xiaomo input, .xiaomo textarea { font: inherit; }
 .xiaomo button { cursor: pointer; }
-.xiaomo :is(button, a, input):focus-visible { outline: 3px solid #28896f; outline-offset: 3px; }
+.xiaomo :is(button, a, input, textarea):focus-visible { outline: 3px solid #28896f; outline-offset: 3px; }
 
 .xiaomo-launch {
   display: flex;
@@ -116,11 +116,12 @@
 .xiaomo .xiaomo-icon:hover { background: #ffffff35; }
 .xiaomo .xiaomo-icon:focus-visible { outline-color: #c1f3d9; }
 .xiaomo-body { overflow: auto; overscroll-behavior: contain; padding: 14px; }
-.xiaomo-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px; border-radius: 13px; background: #e7f0e9; }
+.xiaomo-modes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; padding: 3px; border-radius: 13px; background: #e7f0e9; }
 .xiaomo-modes button {
   border: 1px solid transparent;
   border-radius: 10px;
   min-height: 39px;
+  padding-inline: 2px;
   background: transparent;
   color: var(--xm-muted);
   font-weight: 650;
@@ -141,7 +142,7 @@
 
 .xiaomo-prompts button:hover, .xiaomo-results a:hover { background: #eaf6ee; border-color: #97c7ad; }
 .xiaomo-form { display: flex; gap: 7px; margin: 12px 0 2px; }
-.xiaomo-form input {
+.xiaomo-form :is(input, textarea) {
   width: 100%;
   min-width: 0;
   min-height: 41px;
@@ -173,12 +174,22 @@
 .xiaomo-results a span { color: var(--xm-muted); font-size: 12px; grid-column: 1; }
 .xiaomo-results a .xiaomo-arrow { grid-column: 2; grid-row: 1 / 3; font-size: 17px; color: var(--xm-jade); }
 
+.xiaomo-ai-slot { margin-top: 10px; }
+.xiaomo-ai-slot iframe { display: block; border: 0; width: 100%; height: clamp(225px, calc(100vh - 230px), 368px); height: clamp(225px, calc(100dvh - 230px), 368px); }
+
+.xiaomo-heart h3 { font-size: 17px; margin: 12px 0 0; }
+.xiaomo-heart > p { margin-bottom: 9px; }
+.xiaomo-heart .xiaomo-intro { margin-top: 7px; }
+.xiaomo-heart textarea { resize: vertical; }
+.xiaomo-heart-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 9px; }
+.xiaomo-heart-actions button { min-height: 34px; border: 0; background: transparent; color: var(--xm-jade); padding: 4px; text-decoration: underline; text-underline-offset: 3px; }
+
 @media (max-width: 560px) {
   .xiaomo { inset-inline-end: max(12px, env(safe-area-inset-right)); inset-block-end: max(12px, env(safe-area-inset-bottom)); }
   .xiaomo-launch-art { width: 60px; height: 60px; border-radius: 19px; }
   .xiaomo-launch-label { margin-block-end: 5px; padding: 4px 8px; font-size: 12px; }
   .xiaomo-panel { width: min(378px, calc(100vw - 24px)); }
-  .xiaomo-form input { font-size: 16px; }
+  .xiaomo-form :is(input, textarea) { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

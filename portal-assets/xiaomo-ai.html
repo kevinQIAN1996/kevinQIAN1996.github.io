@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.deepseek.com/chat/completions https://kevinqian1996.github.io/Biocourse/catalog.json; base-uri 'none'; form-action 'none'">
+  <title>小默 AI 对话</title>
+  <link rel="stylesheet" href="xiaomo-ai.css">
+  <script src="xiaomo-ai.js" defer></script>
+</head>
+<body>
+  <section id="settings" aria-labelledby="settings-title">
+    <h1 id="settings-title">使用自己的 DeepSeek API Key</h1>
+    <p class="lead">由提供密钥的账户承担费用。密钥只留在当前标签页内存，刷新或断开即清除。发送问题时，浏览器直连 DeepSeek。</p>
+    <form id="connect" autocomplete="off">
+      <label for="key">DeepSeek API Key</label>
+      <input id="key" type="password" placeholder="sk-…" required maxlength="160" autocomplete="off" spellcheck="false" autocapitalize="none">
+      <label class="confirm"><input id="authorized" type="checkbox" required><span>我是成年账户持有人或获授权的成年使用者。</span></label>
+      <button type="submit" class="primary">启用 AI 对话</button>
+      <p class="status" id="connection-status" role="status"></p>
+    </form>
+    <p class="note">请避开姓名、班级、成绩和联系方式。未成年人可使用站内找课件与预设问答。</p>
+    <div class="links">
+      <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">管理 API Key ↗</a>
+      <a href="https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html" target="_blank" rel="noopener noreferrer">DeepSeek 隐私政策 ↗</a>
+    </div>
+  </section>
+  <section id="conversation" aria-label="小默 AI 对话" hidden>
+    <div class="toolbar">
+      <span>自带密钥 · DeepSeek</span>
+      <button type="button" id="clear">清空</button>
+      <button type="button" id="disconnect">断开</button>
+    </div>
+    <div class="messages" id="messages" role="log" aria-label="对话消息" aria-live="polite" tabindex="0"></div>
+    <form id="ask">
+      <label for="question" class="sr-only">想问小默什么</label>
+      <textarea id="question" rows="2" maxlength="400" placeholder="例如：胞吞时，膜发生了什么？" required></textarea>
+      <button type="submit" class="primary" id="send">发送</button>
+    </form>
+    <p class="status" id="request-status" role="status"></p>
+  </section>
+</body>
+</html>
