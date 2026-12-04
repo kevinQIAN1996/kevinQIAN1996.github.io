@@ -21,9 +21,14 @@ button:disabled { opacity: .55; cursor: default; }
 .links { display: flex; gap: 8px 12px; flex-wrap: wrap; font-size: 12px; }
 .status { color: #526b62; font-size: 12px; }
 .status:empty { display: none; }
-#conversation { min-height: 0; height: calc(100dvh - 6px); display: flex; flex-direction: column; gap: 6px; }
+#conversation { min-height: 235px; height: calc(100dvh - 42px); display: flex; flex-direction: column; gap: 6px; }
 .toolbar { display: flex; align-items: center; gap: 5px; }
 .toolbar > span { margin-right: auto; color: #395e52; font-size: 12px; }
+.tone { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; margin: 0; padding: 0 0 3px; border: 0; }
+.tone legend { padding: 0; color: #4d6860; font-size: 12px; }
+.tone label { display: flex; align-items: center; gap: 4px; min-height: 27px; padding: 1px 7px; border: 1px solid #d2e2d9; border-radius: 8px; cursor: pointer; }
+.tone label:has(:checked) { background: #deeee5; color: #1d543e; }
+.tone input { accent-color: #22604e; margin: 0; }
 .messages { flex: 1; min-height: 65px; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; background: #eff5ef; border-radius: 11px; border: 1px solid #e5eee6; padding: 9px; }
 .message { background: #fff; max-width: 97%; border-radius: 0 10px 10px; border: 1px solid #e0ebe3; padding: 7px 9px; overflow-wrap: anywhere; align-self: start; }
 .message[data-role=user] { align-self: end; border-radius: 10px 0 10px 10px; background: #deeee5; }
@@ -33,7 +38,6 @@ button:disabled { opacity: .55; cursor: default; }
 #heart-help { margin-top: 9px; color: #395e52; font-size: 12px; }
 #heart-help summary { cursor: pointer; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
 #heart-help p { padding: 7px 9px; background: #eef4ee; border-radius: 8px; }
-body.heart #conversation { height: calc(100dvh - 42px); }
 #ask { display: flex; gap: 5px; align-items: stretch; }
 #ask textarea { flex: 1; resize: vertical; max-height: 108px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

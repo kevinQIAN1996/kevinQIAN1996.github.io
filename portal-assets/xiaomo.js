@@ -33,22 +33,12 @@
       intro: '这里有几道课本里的小问题。选一道，我带你从课件里看现象。',
       prompts: ['钠钾泵为什么需要 ATP？', '胞吞时细胞膜发生了什么？', 'DNA 为什么能半保留复制？'],
     },
-    chat: {
-      intro: '先来点轻松的。点一个话题试试，或者到「AI 对话」使用自己的 DeepSeek 密钥。',
-      prompts: ['我有点学不进去', '怎么开始复习？', '来个生物梗'],
-    },
   };
 
   const biologyReplies = [
     ['active', '钠钾泵水解 ATP，借此改变构象。每个循环通常把 3 个 Na⁺ 运出细胞、把 2 个 K⁺ 运进细胞。打开实验室，试着切断 ATP 供应，观察循环还能不能继续。'],
     ['active', '细胞膜向内凹陷，包裹要摄入的物质，最后形成囊泡并与细胞膜分离。打开实验室，选「胞吞」，拖动进度条找一找膜颈消失的那个时刻。'],
     ['replication', 'DNA 的两条亲链分开，各自作为模板，按碱基互补配对原则合成新链。每个子代 DNA 分子都含一条亲链和一条新链。打开课件，沿着一条亲链追踪它最后去了哪里。'],
-  ];
-
-  const chatReplies = [
-    '先把任务缩小到五分钟。挑一个动画，只观察一个变化，再用一句话写下你看到了什么。',
-    '试试先合上笔记，问自己「这个过程从哪一步开始？」把卡住的那一处记下来，再打开对应课件。',
-    '同学问：「钠钾泵今天加班吗？」泵说：「先看 ATP 到没到。」',
   ];
 
   const widget = document.createElement('aside');
@@ -69,12 +59,9 @@
         <div class="xiaomo-modes" role="group" aria-label="选择助手功能">
           <button type="button" data-mode="search" aria-pressed="true">找课件</button>
           <button type="button" data-mode="biology" aria-pressed="false">问生物</button>
-          <button type="button" data-mode="chat" aria-pressed="false">聊两句</button>
           <button type="button" data-mode="heart" aria-pressed="false">心语间</button>
-          <button type="button" data-mode="ai" aria-pressed="false">AI 对话</button>
         </div>
-        <div class="xiaomo-ai-slot" hidden></div>
-        <div class="xiaomo-ai-slot xiaomo-heart-slot" hidden></div>
+        <div class="xiaomo-heart-slot" hidden></div>
         <p class="xiaomo-intro"></p>
         <div class="xiaomo-prompts" role="group" aria-label="可以试一试"></div>
         <form class="xiaomo-form">
@@ -97,8 +84,10 @@
   const input = form.elements.query;
   const response = widget.querySelector('.xiaomo-body > .xiaomo-response');
   const results = widget.querySelector('.xiaomo-results');
-  const aiSlot = widget.querySelector('.xiaomo-ai-slot');
   const heartSlot = widget.querySelector('.xiaomo-heart-slot');
+  const keyStore = 'xiaomo.deepseek.key.v1';
+  const keyPattern = /^sk-[A-Za-z0-9_-]{8,156}$/;
+  let heartPort;
   let mode = 'search';
   let courseRequest;
   let requestNumber = 0;
@@ -196,7 +185,6 @@
       input.value = modes.search.prompts[index];
       return search(input.value);
     }
-    if (mode === 'chat') { show(chatReplies[index]); return; }
     const current = ++requestNumber;
     const [courseId, message] = biologyReplies[index];
     show(message);
@@ -208,19 +196,17 @@
 
   function selectMode(next) {
     requestNumber++;
-    if (mode === 'heart' && next !== 'heart') heartSlot.replaceChildren();
+    if (mode === 'heart' && next !== 'heart') heartPort?.postMessage({ action: 'hide' });
     mode = next;
     modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
-    const isAI = mode === 'ai';
     const isHeart = mode === 'heart';
-    aiSlot.hidden = !isAI;
     heartSlot.hidden = !isHeart;
-    intro.hidden = isAI || isHeart;
-    prompts.hidden = isAI || isHeart;
+    intro.hidden = isHeart;
+    prompts.hidden = isHeart;
     form.hidden = mode !== 'search';
     show('');
-    if (isAI || isHeart) {
-      showAiFrame(isHeart ? heartSlot : aiSlot, isHeart);
+    if (isHeart) {
+      showHeartFrame();
       return;
     }
     intro.textContent = modes[mode].intro;
@@ -234,20 +220,42 @@
     }));
   }
 
-  function showAiFrame(slot, isHeart) {
-    if (slot.firstChild) return;
+  function showHeartFrame() {
+    if (heartSlot.firstChild) return;
     const frame = document.createElement('iframe');
-    frame.title = isHeart ? '小默心语间与 DeepSeek 密钥设置' : '小默 AI 对话与 DeepSeek 密钥设置';
+    frame.title = '小默心语间与 DeepSeek 密钥设置';
     frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');
     frame.referrerPolicy = 'no-referrer';
-    frame.src = `/portal-assets/xiaomo-ai.html?v=2${isHeart ? '#heart' : ''}`;
-    slot.append(frame);
+    frame.src = '/portal-assets/xiaomo-ai.html?v=3';
+    frame.addEventListener('load', () => {
+      const channel = new MessageChannel();
+      heartPort = channel.port1;
+      channel.port1.onmessage = ({ data }) => {
+        if (!data || !['read', 'save', 'forget'].includes(data.action)) return;
+        try {
+          if (data.action === 'read') {
+            const value = localStorage.getItem(keyStore);
+            channel.port1.postMessage({ action: 'restored', key: keyPattern.test(value ?? '') ? value : '' });
+          } else {
+            if (data.action === 'save') {
+              if (typeof data.key !== 'string' || !keyPattern.test(data.key)) return;
+              localStorage.setItem(keyStore, data.key);
+            } else localStorage.removeItem(keyStore);
+            channel.port1.postMessage({ action: data.action, ok: true });
+          }
+        } catch {
+          channel.port1.postMessage({ action: data.action, ok: false });
+        }
+      };
+      frame.contentWindow.postMessage('xiaomo-device-key', '*', [channel.port2]);
+    }, { once: true });
+    heartSlot.append(frame);
   }
 
   function setOpen(open) {
     if (mode === 'heart') {
-      if (open) showAiFrame(heartSlot, true);
-      else heartSlot.replaceChildren();
+      if (open) showHeartFrame();
+      else heartPort?.postMessage({ action: 'hide' });
     }
     launcher.setAttribute('aria-expanded', String(open));
     launcher.hidden = open;
