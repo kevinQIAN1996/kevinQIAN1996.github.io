@@ -208,7 +208,7 @@ function expire(){
  const completedFocus=phase==='focus';
  if(completedFocus){
   readHarvest();
-  const newFruit=end>lastHarvestEnd;
+  const newFruit=end!==lastHarvestEnd;
   if(newFruit){harvest++; lastHarvestEnd=end;}
   showHarvest(newFruit);
  }
