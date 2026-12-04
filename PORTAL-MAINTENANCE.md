@@ -7,7 +7,7 @@
 - 根首页：https://kevinqian1996.github.io/
 - BioCourse：https://kevinqian1996.github.io/Biocourse/ （独立仓库，独立维护，原有统计、版本、反馈不变）
 - 生物统计与 R 语言：/biostatistics/ （23 条历史记录（22 篇有正文，1 条为空白条目），3 个筛选主题）
-- 教案：/teaching-plans/ （待发布）
+- 教研资料：/teaching-plans/ （必修 1 全册板书及专题板书，后续可补充教师研修资料）
 - 逐字稿：/scripts/ （待发布）
 
 本仓库 GitHub Pages 的发布分支是 **master**，目录是 /。默认分支 hexo 是历史分支，不是当前 Pages 发布来源。不要在未备份时重新运行旧 Hexo 部署，以免覆盖门户。
@@ -22,7 +22,7 @@
 
 ## 日后添加内容
 
-教案与逐字稿目前只是空栏目，没有自动读取或发布本机其他文件。先选定可公开内容，再在相应栏目创建独立页面或附件，更新栏目 HTML 与 portal-content.json 中的 items。资源标题、教材位置、版本和发布日期应与实际内容一致。portal-content.json 是资源登记清单；当前是静态站点，修改清单后也应同步对应 HTML，不会自动生成页面。
+教研资料的 `#teacher-materials` 区域用于添加教案、教学案例和教师研修资料，逐字稿另有栏目。选择可公开的资料后，在相应栏目添加页面或附件，更新栏目 HTML 和 portal-content.json 中的 items。资源标题、教材位置、版本和发布日期应与实际内容一致。网站为静态站点，页面与资源登记清单需同步更新。
 
 导航与首页在 index.html、各栏目 index.html；共享样式与筛选/阅读行为在 portal-assets/。可用生物统计栏目筛选并复制带 topic 和 q 的网址。
 

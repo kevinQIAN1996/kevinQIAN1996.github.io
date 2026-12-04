@@ -51,3 +51,12 @@
 
 /* Show the author photograph in full without cropping. */
 .teaching-home .profile-section img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.research-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(20px,4vw,56px);padding:clamp(22px,4.2vw,48px);background:#e9f0e5;border:1px solid #d3e0d1;border-radius:18px}
+.research-feature h2{margin:5px 0 10px;line-height:1.25;font-size:clamp(24px,3.4vw,39px)}
+.research-feature p:not(.home-kicker){margin:0 0 17px;color:#365649;max-width:35em}
+.research-feature .research-preview{display:block;border-radius:12px;overflow:hidden;background:#193b32;box-shadow:0 9px 24px #1c39272c}
+.research-preview img{display:block;width:100%;height:auto}
+.profile-history{margin-top:21px;padding:14px 17px;border-left:3px solid #67927a;background:#edf3ea;border-radius:0 11px 11px 0}
+.profile-history h3{margin:0 0 5px;font-size:16px}
+.profile-history p{margin:0 0 8px}
+@media(max-width:680px){.research-feature{grid-template-columns:1fr}.research-feature .research-preview{grid-row:1}}

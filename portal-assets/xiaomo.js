@@ -7,7 +7,8 @@
     { title: '学生资料', meta: '复习与练习', url: '/student-resources/', aliases: ['周测', '学生资料', '复习笔记', '资料', '试卷'] },
     { title: '练字工具', meta: '小工具', url: '/tools/handwriting/', aliases: ['练字', '字帖', '书法'] },
     { title: '课堂小游戏', meta: '课堂活动', url: '/games/', aliases: ['小游戏', '对战', '游戏', '答题'] },
-    { title: '生物统计与 R 语言', meta: '教研博客', url: '/biostatistics/', aliases: ['博客', '统计博客', '生物统计', 'r语言'] },
+    { title: '教研资料 · 课堂板书', meta: '备课与教师研修', url: '/teaching-plans/#blackboards', aliases: ['板书', '黑板图', '课堂板书', '教研资料', '必修一板书', '教师资料', '教案'] },
+    { title: '生物统计与 R 语言', meta: '个人学习记录', url: '/biostatistics/', aliases: ['博客', '统计博客', '生物统计', 'r语言'] },
     { title: '课件讨论与反馈', meta: '交流入口', url: '/forum/', aliases: ['讨论', '反馈', '纠错', '论坛'] },
     { title: '林老师的教学主页', meta: '网站首页', url: '/', aliases: ['首页', '主页', '主站', '林老师的网站'] },
   ];
