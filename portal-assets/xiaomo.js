@@ -57,11 +57,11 @@
   widget.innerHTML = `
     <button class="xiaomo-launch" type="button" aria-expanded="false" aria-controls="xiaomo-panel">
       <span class="xiaomo-launch-label">找小默</span>
-      <span class="xiaomo-launch-art"><img src="/portal-assets/xiaomo-mascot.png?v=1" alt="" width="230" height="320"></span>
+      <span class="xiaomo-launch-art"><img src="/portal-assets/xiaomo-portrait.jpg" alt="" width="336" height="336"></span>
     </button>
     <section class="xiaomo-panel" id="xiaomo-panel" aria-labelledby="xiaomo-name" hidden>
       <header class="xiaomo-header">
-        <div class="xiaomo-avatar"><img src="/portal-assets/xiaomo-mascot.png?v=1" alt="" width="230" height="320"></div>
+        <div class="xiaomo-avatar"><img src="/portal-assets/xiaomo-portrait.jpg" alt="" width="336" height="336"></div>
         <div><h2 id="xiaomo-name">小默</h2><p>林老师的学习助手 · 试用版</p></div>
         <button class="xiaomo-icon" type="button" aria-label="收起小默">×</button>
       </header>

@@ -44,24 +44,21 @@
 }
 
 .xiaomo-launch-art {
-  display: grid;
-  align-items: end;
-  justify-items: center;
+  display: block;
   width: 79px;
   height: 79px;
   border: 1px solid #d9efe2;
   border-radius: 24px;
-  background: linear-gradient(150deg, #e8f8ed, #b2d8cb);
+  background: #d7c3a5;
+  overflow: hidden;
   box-shadow: 0 9px 24px #14352930;
 }
 
 .xiaomo-launch-art img {
   display: block;
-  width: 77px;
-  height: 93px;
-  max-width: none;
-  object-fit: contain;
-  filter: drop-shadow(0 3px 3px #18332a30);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .xiaomo-panel {
@@ -86,15 +83,22 @@
   gap: 12px;
   flex: none;
   min-height: 103px;
-  padding: 12px 14px 0;
+  padding: 12px 14px;
   background: radial-gradient(ellipse at -5% 105%, #457969, transparent 62%), linear-gradient(113deg, #153b31, #245747);
   color: #fff;
 }
 
 .xiaomo-header h2 { color: #fff; font: 800 25px/1.2 system-ui, sans-serif; margin: 0 0 5px; }
 .xiaomo-header p { color: #dceee5; font-size: 12px; margin: 0; }
-.xiaomo-avatar { align-self: end; height: 91px; overflow: hidden; }
-.xiaomo-avatar img { display: block; width: 72px; height: 110px; object-fit: contain; object-position: top center; }
+.xiaomo-avatar {
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid #ffffff64;
+  background: #d7c3a5;
+}
+.xiaomo-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .xiaomo .xiaomo-icon {
   align-self: start;
   width: 35px;
@@ -172,7 +176,6 @@
 @media (max-width: 560px) {
   .xiaomo { inset-inline-end: max(12px, env(safe-area-inset-right)); inset-block-end: max(12px, env(safe-area-inset-bottom)); }
   .xiaomo-launch-art { width: 60px; height: 60px; border-radius: 19px; }
-  .xiaomo-launch-art img { width: 58px; height: 71px; }
   .xiaomo-launch-label { margin-block-end: 5px; padding: 4px 8px; font-size: 12px; }
   .xiaomo-panel { width: min(378px, calc(100vw - 24px)); }
   .xiaomo-form input { font-size: 16px; }
