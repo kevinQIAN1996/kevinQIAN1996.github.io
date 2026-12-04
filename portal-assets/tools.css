@@ -24,6 +24,7 @@
 .tool-open { display: inline-flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 44px; margin-top: auto; padding: 7px 15px; background: var(--card-action); color: #fff; border-radius: 9px; font-weight: 700; font-size: 14px; }
 .tool-open:hover { filter: brightness(.88); }
 .tool-open span { font-size: 18px; line-height: 1; }
+.tool-garden-link { margin-top: 9px; color: #245444; font-size: 14px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
 .tool-game { --card-bg: #eef0fa; --card-line: #d8def2; --card-ink: #272e50; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(245px, 1fr) 1.65fr; }
 .game-visual { display: grid; place-items: center; padding: 21px 14px; background: radial-gradient(ellipse at 24% 20%, #384e87, #1f2b4e 75%); }
 .game-visual figure { margin: 0; text-align: center; }

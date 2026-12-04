@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="多款实时钟面、本地雨声和可自定义番茄计时。"><meta name="theme-color" content="#18261e"><title>静时 · 专注时钟</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="多款实时钟面、本地雨声、定时闹钟与可以种番茄的专注倒计时。"><meta name="theme-color" content="#18261e"><title>静时 · 专注时钟</title>
 <style>
 :root{color-scheme:dark;--bg:#132119;--paper:#1a2b22;--text:#f1f0de;--muted:#bacbbd;--line:#597061;--accent:#dce8a3;--accentink:#24351e}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 33% 16%,#344a34 0,transparent 54%),var(--bg);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}button,a,select,input,summary{outline-offset:4px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #fff2a0}.shell{width:min(1220px,100% - 48px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}.top a{font-size:.9rem;text-decoration:none;color:var(--muted)}.wordmark{letter-spacing:.1em;font-weight:750}.top button{font-size:.87rem}.intro{padding:clamp(28px,4.5vw,65px) 0 20px}.kicker{font-size:.8rem;letter-spacing:.17em;color:var(--accent);font-weight:720;margin:0 0 6px}h1,h2,h3,p{margin-top:0}h1{font:650 clamp(42px,7vw,86px)/1.03 Georgia,"Microsoft YaHei",serif;letter-spacing:-.055em;margin-bottom:13px}h2{font-size:1.33rem;margin-bottom:12px}.intro p:last-child,.muted,small{color:var(--muted)}.intro p:last-child{margin:0}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:clamp(18px,3vw,40px);align-items:start}.board{border:1px solid var(--line);background:#192b22;border-radius:22px;overflow:hidden;min-width:0}.board-top{padding:14px 20px;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.86rem}.face{height:clamp(300px,39vw,510px);padding:16px;display:grid;place-items:center;position:relative;isolation:isolate}.face[data-skin=classic]{background:radial-gradient(#3f573b,#202e25 76%)}.face[data-skin=ink]{background:radial-gradient(#324f65,#162a3b 76%)}.face[data-skin=heritage]{background:radial-gradient(#634635,#31251e 76%)}.face[data-skin=digital]{background:radial-gradient(#294f49,#112d2c 76%)}.face[data-skin=flip]{background:linear-gradient(135deg,#4a4539,#202721 74%)}.face[data-skin=orbit]{background:radial-gradient(#273e3e,#121f29 76%)}.face svg{width:min(100%,410px);height:100%;max-height:100%;overflow:visible}.face .cover{fill:var(--dial);stroke:var(--rim);stroke-width:1.2}.face .tick{stroke:var(--mark)}.face .numeral{fill:var(--dialtext);font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central}.face .inner{fill:none;stroke:var(--rim);opacity:.52}.face .hour,.face .minute{stroke:var(--hands);stroke-linecap:round}.face .second{stroke:var(--second);stroke-linecap:round}.face[data-skin=classic]{--dial:#e6e7ca;--rim:#a9ae83;--mark:#53634c;--dialtext:#20382b;--hands:#283d30;--second:#a04e30}.face[data-skin=ink]{--dial:#142a39;--rim:#6b9ab6;--mark:#a5c7d6;--dialtext:#d9f1f5;--hands:#e1f4fb;--second:#eeae7f}.face[data-skin=heritage]{--dial:#ebd4ac;--rim:#ad895d;--mark:#7b5c42;--dialtext:#563a2a;--hands:#4f3223;--second:#933b2a}.face[data-skin=heritage] .numeral{font-family:Georgia,serif;font-size:12px}.big-digital{color:#e3ffc5;text-align:center;letter-spacing:-.035em;font-size:clamp(45px,9vw,118px);font-variant-numeric:tabular-nums;font-weight:620;line-height:1.05}.digits-note{margin-top:16px;font-size:.8rem;letter-spacing:.16em;text-align:center;color:#bbd0bf}.flip-display{display:flex;align-items:center;gap:clamp(4px,1vw,12px);font-size:clamp(30px,6vw,88px);font-variant-numeric:tabular-nums}.flip-display span{border-radius:9px;padding:0 .1em;background:linear-gradient(#252c27 49.5%,#7c7763 50%,#313930 50.5%);border:1px solid #827e6b;box-shadow:0 8px 17px #0005}.orbit-number{font:650 45px system-ui;fill:#e3f3ec;text-anchor:middle;font-variant-numeric:tabular-nums}.orbit-caption{font:14px system-ui;fill:#b8ccc5;text-anchor:middle}.readout{padding:12px 20px;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.readout output{font-variant-numeric:tabular-nums}.settings{border-top:1px solid var(--line);padding:19px 0 15px}.settings:first-child{padding-top:12px}.settings h2{margin-bottom:10px}.choice-group,.actions,.presets{display:flex;flex-wrap:wrap;gap:8px}button,select{background:#24392e;color:var(--text);border:1px solid #718779;padding:7px 11px;min-height:42px;border-radius:8px}button[aria-pressed=true],button.primary{background:var(--accent);color:var(--accentink);border-color:var(--accent);font-weight:700}.timer{font-size:clamp(47px,7vw,79px);line-height:1.12;letter-spacing:-.04em;font-weight:630;font-variant-numeric:tabular-nums;margin:12px 0}.stage-label{font-weight:700;color:var(--accent);margin:0}.progress{height:6px;display:block;width:100%;accent-color:var(--accent);margin:0 0 16px}.choice-group button{font-size:.89rem}.actions button{min-width:68px}.presets{margin:10px 0;color:var(--muted);align-items:center}.custom{display:flex;align-items:center;gap:9px 13px;flex-wrap:wrap;margin-top:13px;font-size:.85rem;color:var(--muted)}.custom input[type=number]{display:block;width:84px;background:#24392e;color:var(--text);border:1px solid #718779;border-radius:8px;padding:6px;margin-top:4px}.audio-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.audio-row input{width:min(140px,32vw);accent-color:var(--accent)}.status{font-size:.85rem;color:var(--muted);margin:8px 0 0}.foot{border-top:1px solid var(--line);padding:17px 0 24px;margin-top:28px;color:var(--muted);font-size:.86rem}[hidden]{display:none!important}@media(max-width:760px){.shell{width:calc(100% - 28px)}.layout{grid-template-columns:1fr}.face{height:clamp(285px,82vw,425px)}.intro{padding-top:32px}.board-top,.readout{padding-inline:13px}.settings:first-child{padding-top:16px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .intro{padding-top:clamp(22px,3vw,42px);padding-bottom:16px}.face{height:clamp(290px,34vw,458px);grid-template:minmax(0,1fr)/minmax(0,1fr);overflow:hidden}@media(max-width:760px){.face{height:clamp(270px,74vw,400px)}}
 .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);margin-top:24px}.tool-box{padding:clamp(15px,2.5vw,26px);border:1px solid var(--line);border-radius:17px;background:var(--paper);min-width:0}.tool-box input[type=datetime-local],.tool-box input[type=text]{display:block;width:100%;min-height:43px;background:#24392e;color:var(--text);border:1px solid #718779;border-radius:8px;padding:7px;margin:4px 0 10px}.tool-box form label{display:block;color:var(--muted);font-size:.9rem}.tool-box .custom{margin-bottom:14px}.alarm-list{list-style:none;padding:0;margin:14px 0}.alarm-list li{border-top:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;overflow-wrap:anywhere}.alert-box{position:fixed;z-index:5;bottom:16px;right:16px;width:min(375px,calc(100% - 32px));padding:16px;background:#e0e9aa;border-radius:13px;color:#23321f;box-shadow:0 8px 25px #0006}.alert-box p{margin:0 0 8px}.alert-box button{min-height:38px}.intro-links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:12px;font-size:.92rem;color:var(--accent)}@media(max-width:760px){.tool-grid{grid-template-columns:1fr}}
-</style></head>
+</style><link rel="stylesheet" href="garden.css?v=1"></head>
 <body><header class="shell top"><a href="/tools/">← 小工具</a><span class="wordmark">静时</span><button id="fullscreen" hidden>全屏</button></header>
-<main class="shell"><section class="intro"><p class="kicker">专注时钟</p><h1>静时</h1><p>选一款钟面，开一阵雨，留一段时间给手边的事。</p><nav class="intro-links" aria-label="快速跳转"><a href="#pomodoro">番茄计时</a><a href="#interval-tools">秒表与倒计时</a><a href="#alarms">定时闹钟</a></nav></section>
+<main class="shell"><section class="intro"><p class="kicker">专注时钟</p><h1>静时</h1><p>选一款钟面，开一阵雨，留一段时间给手边的事。</p><nav class="intro-links" aria-label="快速跳转"><a href="#pomodoro">番茄花园</a><a href="#interval-tools">秒表与倒计时</a><a href="#alarms">定时闹钟</a></nav></section>
 <div class="layout"><section class="board" aria-label="实时钟面"><div class="board-top"><span>实时钟面</span><time id="date"></time></div>
 <div id="face" class="face" data-skin="classic" aria-hidden="true"><svg id="analog" viewBox="0 0 300 300"><circle class="cover" cx="150" cy="150" r="138"/><circle class="inner" cx="150" cy="150" r="125"/><g id="ticks"></g><g id="numerals"></g><line class="hour" id="hour" x1="150" y1="155" x2="150" y2="92" stroke-width="6"/><line class="minute" id="minute" x1="150" y1="157" x2="150" y2="53" stroke-width="3.5"/><line class="second" id="second" x1="150" y1="170" x2="150" y2="43" stroke-width="1.7"/><circle cx="150" cy="150" r="4.6" fill="var(--second)"/></svg>
 <div id="digital" hidden><div class="big-digital" id="digitalText"></div><div class="digits-note">当前时间</div></div>
@@ -14,10 +14,44 @@
 <svg id="orbit" viewBox="0 0 300 300" hidden><g fill="none" stroke-width="4"><circle cx="150" cy="150" r="126" stroke="#456068"/><circle cx="150" cy="150" r="111" stroke="#3b565c"/><circle cx="150" cy="150" r="96" stroke="#365156"/><circle id="secondOrbit" cx="150" cy="150" r="126" stroke="#a3d8fd"/><circle id="minuteOrbit" cx="150" cy="150" r="111" stroke="#91dbbf"/><circle id="hourOrbit" cx="150" cy="150" r="96" stroke="#f5cf8e"/></g><text id="orbitText" class="orbit-number" x="150" y="158"></text><text class="orbit-caption" x="150" y="184">从外到内：秒 · 分 · 时</text></svg></div>
 <div class="readout"><span id="zone">设备本地时间</span><time id="exactTime"></time></div></section>
 <aside aria-label="时钟与计时设置"><section class="settings"><h2>钟面</h2><div class="choice-group" id="skins" role="group" aria-label="选择钟面"><button data-skin="classic" aria-pressed="true">森林指针</button><button data-skin="ink" aria-pressed="false">蓝夜刻度</button><button data-skin="heritage" aria-pressed="false">复古罗马</button><button data-skin="digital" aria-pressed="false">数字荧屏</button><button data-skin="flip" aria-pressed="false">翻页数字</button><button data-skin="orbit" aria-pressed="false">时间环</button></div></section>
-<section class="settings" id="pomodoro"><h2>番茄计时</h2><div class="choice-group" role="group" aria-label="选择专注或休息"><button id="focus" aria-pressed="true">专注</button><button id="break" aria-pressed="false">休息</button></div><p class="timer" id="timer" role="timer" aria-live="off">25:00</p><progress id="progress" class="progress" value="0" max="1" aria-label="本轮进度"></progress>
-<div class="actions"><button class="primary" id="run">开始</button><button id="reset">重置</button><button id="skip">切换阶段</button></div>
-<div class="custom"><label>专注分钟<input id="focusMinutes" type="number" min="1" max="120" step="1" value="25"></label><label>休息分钟<input id="breakMinutes" type="number" min="1" max="60" step="1" value="5"></label></div><p id="timerStatus" class="status" role="status">默认专注 25 分钟、休息 5 分钟。</p></section>
+
 <section class="settings"><h2>环境声</h2><div class="audio-row"><button id="rain" aria-pressed="false">播放雨声</button><label for="volume">音量</label><input id="volume" type="range" min="0" max="100" value="32"></div><p id="audioStatus" class="status" role="status">雨声由浏览器本地生成。</p></section></aside></div>
+<section class="garden" id="pomodoro" aria-labelledby="garden-title">
+ <div class="garden-scene">
+  <svg class="garden-art" id="gardenArt" data-stage="1" viewBox="0 0 500 295" aria-hidden="true">
+   <defs>
+    <linearGradient id="gardenPot" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#d58b63"/><stop offset="1" stop-color="#813f35"/></linearGradient>
+    <linearGradient id="gardenLeaf" x2="1" y2="1"><stop stop-color="#d4e68a"/><stop offset="1" stop-color="#4e9955"/></linearGradient>
+    <radialGradient id="gardenTomato" cx="35%" cy="30%" r="75%"><stop stop-color="#ffac77"/><stop offset=".55" stop-color="#e96f51"/><stop offset="1" stop-color="#a83b38"/></radialGradient>
+    <g id="leafShape"><path d="M0 0Q8-23 39-21 29 4 0 0Z" fill="url(#gardenLeaf)"/><path d="M3-1Q15-12 29-16" fill="none" stroke="#496c42" stroke-width="1.2" stroke-linecap="round"/></g>
+    <g id="fruitShape"><path d="M-2-12C-17-18-24-6-21 7c4 19 33 22 40 3 6-16-2-28-21-22Z" fill="url(#gardenTomato)" stroke="#712f2d" stroke-width="1.1"/><path d="M0-12c5-7 3-11 2-13m-2 12-9-1 4 5 5-2 5 3 1-5 7-4-10 2Z" fill="#9acf73" stroke="#406747" stroke-linecap="round"/><path d="M-13-3q-3 4-2 8" fill="none" stroke="#ffcbad" stroke-width="2.6" stroke-linecap="round" opacity=".8"/></g>
+   </defs>
+   <g fill="none" stroke="#a0b888" opacity=".18"><path d="M44 224h412M44 236h412M115 224l-42 34m287-34 47 34"/><circle cx="250" cy="130" r="107"/><circle cx="250" cy="130" r="121" stroke-dasharray="2 7"/></g>
+   <g fill="#d7e5b5" opacity=".5"><circle cx="93" cy="109" r="2"/><circle cx="400" cy="80" r="2.5"/><circle cx="148" cy="47" r="1.5"/><path d="M357 148h12m-6-6v12m-242 10h12m-6-6v12" stroke="#bfd696" stroke-width="1"/></g>
+   <ellipse cx="250" cy="268" rx="98" ry="16" fill="#10231c" opacity=".64"/>
+   <ellipse cx="250" cy="232" rx="55" ry="11" fill="#34271f"/>
+   <g class="garden-plant">
+    <path d="M250 233C250 203 260 180 251 152S237 99 249 59" fill="none" stroke="#698c58" stroke-width="7" stroke-linecap="round"/>
+    <path d="M250 232C250 203 260 180 251 152S237 99 249 59" fill="none" stroke="#b4cb75" stroke-width="2.7" stroke-linecap="round"/>
+    <use href="#leafShape" transform="translate(250 64) rotate(-53) scale(.83)"/><use href="#leafShape" transform="translate(248 79) scale(-1 1) rotate(12)"/>
+    <g class="garden-tier garden-tier-middle">
+     <path d="M247 129Q215 117 195 96M250 119q26-25 61-26M254 163q-30-12-49 2m49-19q30-9 59 12" fill="none" stroke="#9ab86b" stroke-width="3.5" stroke-linecap="round"/>
+     <use href="#leafShape" transform="translate(197 98) scale(-1 1) rotate(5)"/><use href="#leafShape" transform="translate(269 105) rotate(-26)"/><use href="#leafShape" transform="translate(306 93) rotate(2) scale(.85)"/><use href="#leafShape" transform="translate(206 165) scale(-1 1) rotate(-15)"/><use href="#leafShape" transform="translate(305 154) rotate(25) scale(.91)"/>
+    </g>
+    <g class="garden-tier"><path d="M254 189q35-11 67 7m-67-4q-29-6-62 12" fill="none" stroke="#9ab86b" stroke-width="3.5" stroke-linecap="round"/><use href="#leafShape" transform="translate(291 190) rotate(-18) scale(.83)"/><use href="#leafShape" transform="translate(321 196) rotate(21) scale(.86)"/><use href="#leafShape" transform="translate(195 202) scale(-1 1) rotate(-8)"/></g>
+    <use href="#fruitShape" class="garden-fruit" x="280" y="118"/><use href="#fruitShape" class="garden-fruit" x="216" y="126"/><use href="#fruitShape" class="garden-fruit" x="310" y="168"/><use href="#fruitShape" class="garden-fruit" x="201" y="178"/><use href="#fruitShape" class="garden-fruit" x="319" y="209"/><use href="#fruitShape" class="garden-fruit" x="235" y="202"/>
+    <g class="garden-blossom" transform="translate(312 96)"><path d="M0-7 2-3 7-3 4 1 5 6 0 4-5 6-4 1-7-3-2-3Z" fill="#ffe695"/><circle r="2" fill="#c98454"/></g>
+   </g>
+   <path d="M194 232h112l-11 29q-2 6-10 7h-70q-8-1-10-7Z" fill="url(#gardenPot)"/><path d="M193 232h114v8H193z" rx="3" fill="#e7a37c"/><path d="M208 248h84" stroke="#edb38d" stroke-width="1.1" opacity=".6"/>
+  </svg>
+  <div class="garden-harvest"><span id="gardenStage">刚冒芽的小苗</span><span class="garden-count">已收获 <b id="tomatoCount">0</b> 颗番茄</span><small id="gardenOverflow"></small></div>
+ </div>
+ <div class="garden-controls"><h2 id="garden-title">番茄花园</h2><p class="garden-intro">完成一轮专注，小苗就会结一颗番茄。每颗番茄都带一句给你的鼓励。</p><div class="choice-group" role="group" aria-label="选择专注或休息"><button id="focus" aria-pressed="true">专注</button><button id="break" aria-pressed="false">休息</button></div><p class="timer" id="timer" role="timer" aria-live="off">25:00</p><progress id="progress" class="progress" value="0" max="1" aria-label="本轮进度"></progress>
+<div class="actions"><button class="primary" id="run">开始</button><button id="reset">重置</button><button id="skip">切换阶段</button></div>
+<div class="custom"><label>专注分钟<input id="focusMinutes" type="number" min="1" max="120" step="1" value="25"></label><label>休息分钟<input id="breakMinutes" type="number" min="1" max="60" step="1" value="5"></label></div><p id="timerStatus" class="status" role="status">默认专注 25 分钟、休息 5 分钟。</p>
+  <div class="garden-reward" id="gardenReward" role="status" hidden><strong id="gardenRewardTitle"></strong><p id="gardenRewardText"></p></div>
+ </div>
+</section>
 <div class="tool-grid">
  <section class="tool-box" id="interval-tools"><h2>秒表与倒计时</h2>
  <div class="choice-group" role="group" aria-label="选择计时方式"><button id="stopwatchMode" aria-pressed="true">正计时</button><button id="countdownMode" aria-pressed="false">倒计时</button></div>
@@ -48,7 +82,12 @@ const get=id=>document.getElementById(id);
 const storeKey='quiet-focus-clock-v1';
 function saved(){try{return JSON.parse(localStorage.getItem(storeKey))||{};}catch{return {};}}
 const pref=saved();
-function persist(){try{localStorage.setItem(storeKey,JSON.stringify({skin,volume:+get('volume').value,focus:minutes('focus'),break:minutes('break'),phase,left,end}));}catch{}}
+function persist(){
+ try {
+  if(readHarvest())showHarvest();
+  localStorage.setItem(storeKey,JSON.stringify({skin,volume:+get('volume').value,focus:minutes('focus'),break:minutes('break'),phase,left,end,harvest,lastHarvestEnd}));
+ }catch{}
+}
 const limit=(n,min,max)=>Math.min(max,Math.max(min,n));
 const pad=n=>String(n).padStart(2,'0');
 const skins=['classic','ink','heritage','digital','flip','orbit'];
@@ -61,6 +100,54 @@ function minutes(which){const el=get(which+'Minutes');return limit(Math.round(Nu
 const duration=()=>minutes(phase)*60000;
 let left=Number.isFinite(pref.left)?limit(pref.left,0,duration()):duration();
 if(Number.isFinite(pref.end)&&pref.end>0)end=pref.end;
+const gardenArt=get('gardenArt');
+const fruits=[...gardenArt.querySelectorAll('.garden-fruit')];
+const rewards=[
+ '你为手边的事留出了一段完整的时间，这很了不起。',
+ '又坚持了一轮。先伸个懒腰，给自己一点休息时间。',
+ '你把注意力带回来了，哪怕有几次走神，这一轮也算数。',
+ '一点一点来，今天的小进展值得记下来。',
+ '你完成了自己定下的这一轮。为这份耐心鼓个掌。',
+ '这一轮收成不错。喝口水，下一轮从你愿意做的小事开始。',
+];
+let harvest=Number.isSafeInteger(pref.harvest)&&pref.harvest>0?pref.harvest:0;
+let lastHarvestEnd=Number.isFinite(pref.lastHarvestEnd)?pref.lastHarvestEnd:0;
+
+function readHarvest(){
+ const current=saved();
+ if(!Number.isSafeInteger(current.harvest)||current.harvest<=harvest)return false;
+ harvest=current.harvest;
+ lastHarvestEnd=Number.isFinite(current.lastHarvestEnd)?current.lastHarvestEnd:0;
+ return true;
+}
+
+function showGarden(progress){
+ const growth=phase==='focus'&&!harvest?progress:harvest?1:0;
+ gardenArt.style.setProperty('--plant-height',(0.31+0.69*growth).toFixed(3));
+ gardenArt.style.setProperty('--blossom',phase==='focus'&&harvest?limit(progress*1.55,0,1).toFixed(2):'0');
+ const stage=growth>=.68?3:growth>=.27?2:1;
+ gardenArt.dataset.stage=stage;
+ const label=harvest?'番茄已结果':stage===3?'枝叶舒展':stage===2?'小苗长高了':'刚冒芽的小苗';
+ if(get('gardenStage').textContent!==label)get('gardenStage').textContent=label;
+}
+
+function showHarvest(animate=false){
+ get('tomatoCount').textContent=harvest;
+ get('gardenOverflow').textContent=harvest>fruits.length?`枝头展示 ${fruits.length} 颗，累计收获 ${harvest} 颗。`:'';
+ fruits.forEach((fruit,index)=>{
+  fruit.classList.toggle('is-ripe',index<harvest);
+  fruit.classList.remove('is-new');
+ });
+ if(!harvest)return;
+ if(animate){
+  const newest=fruits[(harvest-1)%fruits.length];
+  void newest.getBoundingClientRect();
+  newest.classList.add('is-new');
+ }
+ get('gardenRewardTitle').textContent=`第 ${harvest} 颗番茄收获了！`;
+ get('gardenRewardText').textContent=rewards[(harvest-1)%rewards.length];
+ get('gardenReward').hidden=false;
+}
 const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone;
 if(timezone)get('zone').textContent='设备时区 · '+timezone;
 const dateFormatter=new Intl.DateTimeFormat('zh-CN',{month:'long',day:'numeric',weekday:'long'});
@@ -104,7 +191,9 @@ function showTimer(){
  const ms=end?Math.max(0,end-Date.now()):left;
  const seconds=Math.ceil(ms/1000);
  get('timer').textContent=pad(Math.floor(seconds/60))+':'+pad(seconds%60);
- get('progress').value=limit(1-ms/duration(),0,1);
+ const progress=limit(1-ms/duration(),0,1);
+ get('progress').value=progress;
+ showGarden(progress);
  get('run').textContent=end?'暂停':left<duration()?'继续':'开始';
  get('focus').setAttribute('aria-pressed',phase==='focus');get('break').setAttribute('aria-pressed',phase==='break');
  get(phase+'Minutes').disabled=Boolean(end);
@@ -116,8 +205,15 @@ function changePhase(which,message){
 }
 function expire(){
  if(!end||end>Date.now())return;
- const was=phaseName(); chime();
- changePhase(phase==='focus'?'break':'focus',`${was}结束。下一轮已准备好，点击开始。`);
+ const completedFocus=phase==='focus';
+ if(completedFocus){
+  readHarvest();
+  const newFruit=end>lastHarvestEnd;
+  if(newFruit){harvest++; lastHarvestEnd=end;}
+  showHarvest(newFruit);
+ }
+ chime();
+ changePhase(completedFocus?'break':'focus',completedFocus?'专注完成。准备好后，可以开始休息。':'休息结束。准备好后，可以开始下一轮专注。');
 }
 get('focus').onclick=()=>{if(phase!=='focus')changePhase('focus');};
 get('break').onclick=()=>{if(phase!=='break')changePhase('break');};
@@ -334,6 +430,7 @@ function checkExtras(now){
  renderInterval(now);
 }
 window.addEventListener('storage',e=>{
+ if(e.key===storeKey){if(readHarvest()){showHarvest();showTimer();}return;}
  if(e.key!==extraKey||!e.newValue)return;
  try{
   const data=JSON.parse(e.newValue);
@@ -342,6 +439,6 @@ window.addEventListener('storage',e=>{
 });
 fillDuration();showAlarms();desktopStatus();renderInterval();
 function update(){clock();expire();showTimer();checkExtras(Date.now());}
-setSkin(skin);update();setInterval(update,250);
+setSkin(skin);showHarvest();update();setInterval(update,250);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){desktopStatus();update();}});
 </script></body></html>

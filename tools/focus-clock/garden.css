@@ -1,0 +1,67 @@
+.garden {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(275px, 1fr);
+  min-width: 0;
+  margin-top: clamp(20px, 4vw, 38px);
+  border: 1px solid #607762;
+  border-radius: 22px;
+  background: #1b2c23;
+  overflow: hidden;
+}
+
+.garden-scene {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  min-height: 330px;
+  background: radial-gradient(ellipse at 50% 45%, #4d6442 0%, #2b4939 48%, #1a342d 88%);
+}
+
+.garden-scene svg { display: block; align-self: center; width: 100%; max-height: 365px; }
+.garden-art { overflow: visible; }
+.garden-plant { transform-origin: 250px 232px; transform: scale(var(--plant-height, .31)); transition: transform 800ms ease; }
+.garden-tier { opacity: 0; transition: opacity 500ms ease; }
+.garden-art[data-stage='2'] .garden-tier-middle,
+.garden-art[data-stage='3'] .garden-tier { opacity: 1; }
+.garden-fruit { opacity: 0; }
+.garden-fruit.is-ripe { opacity: 1; }
+.garden-blossom { opacity: var(--blossom, 0); }
+.garden-fruit.is-new { animation: tomato-ripen 680ms cubic-bezier(.15,.7,.33,1.25) both; transform-box: fill-box; transform-origin: center; }
+@keyframes tomato-ripen { from { opacity: 0; scale: .2; } 75% { opacity: 1; scale: 1.13; } to { opacity: 1; scale: 1; } }
+
+.garden-harvest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  padding: 11px clamp(15px, 3vw, 26px);
+  background: #142a23;
+  border-top: 1px solid #6b88677a;
+  color: #d1dfc6;
+  font-size: .88rem;
+}
+
+.garden-count { color: #fff0d8; font-variant-numeric: tabular-nums; }
+.garden-count b { color: #ffbf9c; font-size: 1.15rem; }
+#gardenOverflow { flex-basis: 100%; }
+#gardenOverflow:empty { display: none; }
+.garden-controls { min-width: 0; padding: clamp(17px, 3.6vw, 34px); }
+.garden-controls h2 { font-size: clamp(23px, 3vw, 32px); margin: 0 0 4px; }
+.garden-controls .garden-intro { color: var(--muted); font-size: .88rem; margin: 0 0 14px; }
+.garden-controls .timer { font-size: clamp(48px, 7vw, 77px); }
+.garden-reward { padding: 11px 13px; margin-top: 12px; border: 1px solid #957c5a; border-radius: 10px; background: #3a3327; color: #f5e8cd; }
+.garden-reward strong { color: #ffbf9c; }
+.garden-reward p { margin: 3px 0 0; font-size: .9rem; }
+
+@media (max-width: 710px) {
+  .garden { grid-template-columns: 1fr; }
+  .garden-scene { min-height: auto; }
+  .garden-scene svg { max-height: 245px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden-plant, .garden-tier { transition: none; }
+  .garden-fruit.is-new { animation: none; }
+}
