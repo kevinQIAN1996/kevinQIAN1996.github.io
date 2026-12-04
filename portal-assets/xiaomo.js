@@ -30,7 +30,7 @@
       prompts: ['能转的细胞膜', '专注时钟', '学生资料'],
     },
     biology: {
-      intro: '这里有几道课本里的小问题。选一道，我带你从课件里看现象。',
+      intro: '以下是可以直接查看的示例问答。',
       prompts: ['钠钾泵为什么需要 ATP？', '胞吞时细胞膜发生了什么？', 'DNA 为什么能半保留复制？'],
     },
   };
@@ -61,7 +61,7 @@
           <button type="button" data-mode="biology" aria-pressed="false">问生物</button>
           <button type="button" data-mode="heart" aria-pressed="false">心语间</button>
         </div>
-        <div class="xiaomo-heart-slot" hidden></div>
+        <div class="xiaomo-chat-slot" hidden></div>
         <p class="xiaomo-intro"></p>
         <div class="xiaomo-prompts" role="group" aria-label="可以试一试"></div>
         <form class="xiaomo-form">
@@ -84,10 +84,10 @@
   const input = form.elements.query;
   const response = widget.querySelector('.xiaomo-body > .xiaomo-response');
   const results = widget.querySelector('.xiaomo-results');
-  const heartSlot = widget.querySelector('.xiaomo-heart-slot');
+  const chatSlot = widget.querySelector('.xiaomo-chat-slot');
   const keyStore = 'xiaomo.deepseek.key.v1';
   const keyPattern = /^sk-[A-Za-z0-9_-]{8,156}$/;
-  let heartPort;
+  let chatPort;
   let mode = 'search';
   let courseRequest;
   let requestNumber = 0;
@@ -196,19 +196,18 @@
 
   function selectMode(next) {
     requestNumber++;
-    if (mode === 'heart' && next !== 'heart') heartPort?.postMessage({ action: 'hide' });
     mode = next;
     modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     const isHeart = mode === 'heart';
-    heartSlot.hidden = !isHeart;
+    chatSlot.hidden = mode === 'search';
     intro.hidden = isHeart;
     prompts.hidden = isHeart;
     form.hidden = mode !== 'search';
     show('');
-    if (isHeart) {
-      showHeartFrame();
-      return;
-    }
+    if (mode === 'search') chatPort?.postMessage({ action: 'hide' });
+    else if (chatPort) chatPort.postMessage({ action: 'mode', mode });
+    else showChatFrame();
+    if (isHeart) return;
     intro.textContent = modes[mode].intro;
     input.placeholder = modes.search.placeholder;
     prompts.replaceChildren(...modes[mode].prompts.map((label, index) => {
@@ -220,16 +219,16 @@
     }));
   }
 
-  function showHeartFrame() {
-    if (heartSlot.firstChild) return;
+  function showChatFrame() {
+    if (chatSlot.firstChild) return;
     const frame = document.createElement('iframe');
-    frame.title = '小默心语间与 DeepSeek 密钥设置';
+    frame.title = '小默学习对话与 DeepSeek 密钥设置';
     frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');
     frame.referrerPolicy = 'no-referrer';
-    frame.src = '/portal-assets/xiaomo-ai.html?v=3';
+    frame.src = `/portal-assets/xiaomo-ai.html?v=4#${mode}`;
     frame.addEventListener('load', () => {
       const channel = new MessageChannel();
-      heartPort = channel.port1;
+      chatPort = channel.port1;
       channel.port1.onmessage = ({ data }) => {
         if (!data || !['read', 'save', 'forget'].includes(data.action)) return;
         try {
@@ -248,15 +247,13 @@
         }
       };
       frame.contentWindow.postMessage('xiaomo-device-key', '*', [channel.port2]);
+      if (mode !== 'search') chatPort.postMessage({ action: 'mode', mode });
     }, { once: true });
-    heartSlot.append(frame);
+    chatSlot.append(frame);
   }
 
   function setOpen(open) {
-    if (mode === 'heart') {
-      if (open) showHeartFrame();
-      else heartPort?.postMessage({ action: 'hide' });
-    }
+    if (!open && mode !== 'search') chatPort?.postMessage({ action: 'hide' });
     launcher.setAttribute('aria-expanded', String(open));
     launcher.hidden = open;
     panel.hidden = !open;

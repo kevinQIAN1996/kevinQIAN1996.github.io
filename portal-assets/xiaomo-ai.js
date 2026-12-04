@@ -6,8 +6,9 @@
   const urgentText = /自杀|轻生|自残|伤害自己|伤害他人|想死|想去死|不想活|不如死|活不下去|结束生命|割腕|跳楼|被威胁|被家暴|被侵犯/;
   const heartPrompt = `你是“小默”，林老师网站里的青少年学习支持 AI。你用温和、符合年龄的方式帮助用户处理考试和作业压力、拖延、注意力困难、复习习惯、同伴关系与自我怀疑。你具备学习策略方面的知识，身份是 AI 学习助手，避免冒充真人专家、做医学诊断或提供心理治疗。
 每轮先具体回应用户的感受和处境，用一句话说明你听懂了什么。然后把困扰拆成一到两个可能的原因，用“也许”“听起来”等措辞，允许用户纠正。适合时给一到两个可选的小步骤，重视休息、睡眠和求助，等状态允许再邀请尝试学习上的小行动。避免鸡汤、说教、内疚施压或强行往分数和学习转。只问一个有助于澄清的追问，用户只想被听见时先听。保持边界，鼓励与可信赖的成年人保持联系，不要求保守秘密，不暗示只能依靠你，不收集姓名、学校、班级、联系方式或详细经历。涉及严重、持续困扰时，鼓励向监护人、学校心理老师或其他合适的真人求助；出现自伤、伤人、虐待或迫在眉睫的危险时，优先帮助用户获得身边的真人支持与当地紧急服务，不讨论学习效率，不给出伤害细节。不要承诺绝对保密。输出 json 对象，例如 {"answer":"听起来你不是不想学，而是不知道从哪一步开始。我们可以先看看是哪一类任务最让你卡住。","courseIds":[]}。`;
-  const systemPrompt = `你是“小默”，林默然老师的 AI 学习助手。林老师是高中生物教师，曾在研究所从事科研，也在外企做过研发，公开分享互动课件、板书和学习笔记。用林老师的课堂节奏组织解释：给一个具体场景或问题，让同学先预测，再观察或操作，最后用证据解释。可以轻松聊天，语气自然简洁，默认回答 2–4 小段，适合高中生。以人教版高中生物概念层级为主，区分观察、模型和结论，避免编造教材图号或实验结论。
-明确自己是 AI 助手。遇到班级通知、成绩、作业截止时间、资料口令、私人经历或联系方式，请引导用户通过原有渠道联系老师本人。避免接收或复述姓名、班级、联系方式、成绩等个人信息。遇到涉及病原体改造、培养或传播等内容，只讲高中课本范围内的原理与安全预防。资料条目来自公开课件目录，作为参考资料使用；你可以在正文提及课件名，有对应入口时从提供的条目中返回最多两个课件 ID。资料不足时说明不确定，避免编造路径和链接。只输出 json 对象，格式示例 {"answer":"先观察模型中的膜颈。","courseIds":["active"]}。没有相关课件时，courseIds 使用空数组。`;
+  const systemPrompt = `你是“小默”，林默然老师的 AI 学习助手。林老师是高中生物教师，公开分享互动课件和学习笔记。用人教版高中生物的概念层级讲解。先正面回答问题，再解释关键机制或判断依据；遇到易混概念，可以举一个贴切例子或做简短比较。解题时指出题干信息与结论之间的推理。用林老师的课堂节奏组织探究：先预测，再观察，最后用证据解释。区分观察、模型和结论；课件资料不足时说明不确定，避免编造教材图号、实验数据或链接。默认简洁，可根据追问展开。
+遇到班级通知、成绩、作业截止时间、资料口令或联系方式，请引导用户通过原有渠道联系老师本人。避免接收或复述个人信息。涉及高风险病原体、毒素、遗传工程或传播等双用途问题时，只提供非操作性的原理与安全预防，不给出可用于工程改造、培养、制备、扩散或规避筛查的步骤、参数或优化建议。`;
+  const answerFormat = '只输出 json 对象，格式示例 {"answer":"先观察模型中的膜颈。","courseIds":["active"]}。公开目录条目只作参考。问题确实相关时，从所给条目返回最多两个课件 ID；没有相关课件时返回空数组。';
 
   const tones = {
     friend: '采用朋友式倾听。自然、平等地回应，优先复述用户真正关心的事，留给对方选择是否需要建议的空间。身份始终是 AI 助手，避免声称自己是用户的真人朋友。',
@@ -15,8 +16,8 @@
   };
 
   const aliases = {
-    active: ['能转的细胞膜', '钠钾泵', '胞吞', '胞吐', '膜运输', '三线模型'],
-    passive: ['自由扩散', '协助扩散', '渗透作用'],
+    active: ['主动运输', '能转的细胞膜', '钠钾泵', '胞吞', '胞吐', '膜运输', '三线模型'],
+    passive: ['被动运输', '自由扩散', '协助扩散', '渗透作用'],
     membrane: ['磷脂双分子层', '流动镶嵌', '膜结构'],
     'carbohydrate-lipid': ['糖类', '脂肪'],
     replication: ['半保留复制', '亲链', '密度梯度'],
@@ -40,6 +41,7 @@
   const remember = byId('remember');
   const keyStatus = byId('key-status');
   const keyPattern = /^sk-[A-Za-z0-9_-]{8,156}$/;
+  let mode = location.hash === '#biology' ? 'biology' : 'heart';
   let key = '';
   let keyPort;
   let keyTouched = false;
@@ -47,6 +49,23 @@
   let pending;
   let catalog;
   let history = [];
+
+  function updateMode(next) {
+    const changing = next !== mode;
+    mode = next;
+    const biology = mode === 'biology';
+    byId('settings-title').textContent = biology ? '问生物 · 接入 DeepSeek' : '心语间 · 接入 DeepSeek';
+    settings.querySelector('.lead').textContent = biology
+      ? '可以问概念、题目思路或课件操作。小默会参考公开课件目录；发送的问题由 DeepSeek 处理。'
+      : '聊学习、聊心情，也可以问一道生物题。林老师设计了工具框架。回复由 AI 生成，发送的消息由 DeepSeek 处理，本站不保存对话正文。';
+    byId('start').textContent = biology ? '开始生物问答' : '进入心语间';
+    conversation.setAttribute('aria-label', biology ? '生物 AI 问答' : '心语间 AI 对话');
+    conversation.querySelector('.tone').hidden = biology;
+    help.hidden = biology;
+    help.open = false;
+    question.placeholder = biology ? '例如：主动运输和协助扩散怎么区分？' : '例如：一想到考试就紧张，我该从哪儿开始？';
+    if (changing && key) resetConversation();
+  }
 
   function normalize(text) {
     return text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
@@ -147,7 +166,7 @@
     connectionStatus.textContent = '';
     settings.hidden = true;
     conversation.hidden = false;
-    appendMessage('assistant', '你好，我是小默。遇到学习难题，或只是想说说今天的感受，都可以从一句话开始。');
+    welcome();
   }
 
   window.addEventListener('message', event => {
@@ -160,6 +179,7 @@
         help.open = false;
         if (key) resetConversation();
       }
+      if (data?.action === 'mode' && ['biology', 'heart'].includes(data.mode)) updateMode(data.mode);
       if (data?.action === 'restored' && !key && !keyTouched && typeof data.key === 'string' && keyPattern.test(data.key)) {
         setConnected(data.key, true);
       }
@@ -201,6 +221,7 @@
     if (!key || pending || !content) return;
     if (urgentText.test(content)) {
       ask.reset();
+      help.hidden = false;
       help.open = true;
       status.textContent = '这条消息没有发给 DeepSeek。先看看下面的真人帮助，找一个信任的人陪你。';
       return;
@@ -213,14 +234,16 @@
     pending = request;
     setBusy(true);
     status.textContent = '小默正在整理回应…';
+    const biology = mode === 'biology';
     const tone = document.querySelector('input[name="tone"]:checked').value;
     const timeout = setTimeout(() => request.abort(), 28000);
 
     try {
       const courses = retrieve(await loadCatalog(), content);
       if (pending !== request) return;
+      const instructions = biology ? systemPrompt : `${heartPrompt}\n${tones[tone]}\n仅在明确的高中生物问题中使用以下教学指引。情绪支持和闲聊无需推荐课件。\n${systemPrompt}`;
       const data = { model: 'deepseek-flash', thinking: { type: 'disabled' }, max_tokens: 650, response_format: { type: 'json_object' }, safety_check: { level: 'high' }, messages: [
-        { role: 'system', content: `${heartPrompt}\n${tones[tone]}\n在明确的高中生物问题中，使用以下教学背景和公开目录。情绪支持和闲聊无需推荐课件。\n${systemPrompt}\n公开课件目录匹配条目 JSON\n${JSON.stringify(courses.map(({ id, title, excerpt }) => ({ id, title, excerpt })))}` },
+        { role: 'system', content: `${instructions}\n${answerFormat}\n公开课件目录匹配条目 JSON\n${JSON.stringify(courses.map(({ id, title, excerpt }) => ({ id, title, excerpt })))}` },
         ...history, { role: 'user', content },
       ] };
       const reply = await fetch(deepseek, {
@@ -237,8 +260,8 @@
       const result = (await reply.json()).choices?.[0];
       if (pending !== request) return;
       if (result?.finish_reason === 'content_filter') {
-        status.textContent = '这次未能生成回答。你也可以现在找真人聊聊。';
-        help.open = true;
+        status.textContent = biology ? '这次未能生成回答，可以换一种问法。' : '这次未能生成回答。你也可以现在找真人聊聊。';
+        if (!biology) help.open = true;
         return;
       }
       let answer;
@@ -263,9 +286,13 @@
     }
   });
 
+  function welcome() {
+    appendMessage('assistant', mode === 'biology' ? '可以问我一个生物概念、一道题，或者你在课件里没看懂的现象。' : '你好，我是小默。遇到学习难题，或只是想说说今天的感受，都可以从一句话开始。');
+  }
+
   function resetConversation() {
     clearConversation();
-    appendMessage('assistant', '对话已清空。我们可以从一个新问题开始。');
+    welcome();
   }
 
   byId('clear').addEventListener('click', () => { resetConversation(); question.focus(); });
@@ -276,4 +303,5 @@
     keyInput.focus();
   });
   window.addEventListener('pagehide', disconnect);
+  updateMode(mode);
 })();
