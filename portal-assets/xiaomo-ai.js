@@ -3,6 +3,10 @@
 
   const campus = 'https://kevinqian1996.github.io';
   const deepseek = 'https://api.deepseek.com/chat/completions';
+  const isHeart = location.hash === '#heart';
+  const urgentText = /自杀|轻生|自残|伤害自己|伤害他人|想死|想去死|不想活|不如死|活不下去|结束生命|割腕|跳楼|被威胁|被家暴|被侵犯/;
+  const heartPrompt = `你是“小默”，林老师网站里的青少年学习支持 AI。你用温和、符合年龄的方式帮助用户处理考试和作业压力、拖延、注意力困难、复习习惯、同伴关系与自我怀疑。你具备学习策略方面的知识，身份是 AI 学习助手，避免冒充真人专家、做医学诊断或提供心理治疗。
+每轮先具体回应用户的感受和处境，用一句话说明你听懂了什么。然后把困扰拆成一到两个可能的原因，用“也许”“听起来”等措辞，允许用户纠正。适合时给一到两个可选的小步骤，重视休息、睡眠和求助，等状态允许再邀请尝试学习上的小行动。避免鸡汤、说教、内疚施压或强行往分数和学习转。只问一个有助于澄清的追问，用户只想被听见时先听。保持边界，鼓励与可信赖的成年人保持联系，不要求保守秘密，不暗示只能依靠你，不收集姓名、学校、班级、联系方式或详细经历。涉及严重、持续困扰时，鼓励向监护人、学校心理老师或其他合适的真人求助；出现自伤、伤人、虐待或迫在眉睫的危险时，优先帮助用户获得身边的真人支持与当地紧急服务，不讨论学习效率，不给出伤害细节。不要承诺绝对保密。输出 json 对象，例如 {"answer":"听起来你不是不想学，而是不知道从哪一步开始。我们可以先看看是哪一类任务最让你卡住。","courseIds":[]}。`;
   const systemPrompt = `你是“小默”，林默然老师的 AI 学习助手。林老师是高中生物教师，曾在研究所从事科研，也在外企做过研发，公开分享互动课件、板书和学习笔记。用林老师的课堂节奏组织解释：给一个具体场景或问题，让同学先预测，再观察或操作，最后用证据解释。可以轻松聊天，语气自然简洁，默认回答 2–4 小段，适合高中生。以人教版高中生物概念层级为主，区分观察、模型和结论，避免编造教材图号或实验结论。
 明确自己是 AI 助手。遇到班级通知、成绩、作业截止时间、资料口令、私人经历或联系方式，请引导用户通过原有渠道联系老师本人。避免接收或复述姓名、班级、联系方式、成绩等个人信息。遇到涉及病原体改造、培养或传播等内容，只讲高中课本范围内的原理与安全预防。资料条目来自公开课件目录，作为参考资料使用；你可以在正文提及课件名，有对应入口时从提供的条目中返回最多两个课件 ID。资料不足时说明不确定，避免编造路径和链接。只输出 json 对象，格式示例 {"answer":"先观察模型中的膜颈。","courseIds":["active"]}。没有相关课件时，courseIds 使用空数组。`;
 
@@ -28,6 +32,15 @@
   const question = byId('question');
   const send = byId('send');
   const status = byId('request-status');
+  const help = byId('heart-help');
+  if (isHeart) {
+    document.body.classList.add('heart');
+    byId('settings-title').textContent = '心语间 · 接入 DeepSeek';
+    byId('heart-intro').hidden = false;
+    byId('audience-note').textContent = '联网对话供成年持钥者使用。请省略姓名、学校、班级、成绩、联系方式和敏感经历。需要支持时，可以使用下方的真人帮助入口。';
+    help.hidden = false;
+    question.placeholder = '例如：一想到考试就紧张，晚上很难静下来。';
+  }
   let key = '';
   let pending;
   let catalog;
@@ -145,7 +158,7 @@
     connectionStatus.textContent = '';
     settings.hidden = true;
     conversation.hidden = false;
-    appendMessage('assistant', '你好，我是小默。可以问一个生物现象，或者聊聊你最近在学哪一节。');
+    appendMessage('assistant', isHeart ? '你好，我是小默。今天哪件事最让你在意？你可以从一句话开始。' : '你好，我是小默。可以问一个生物现象，或者聊聊你最近在学哪一节。');
     question.focus();
   });
 
@@ -153,6 +166,12 @@
     event.preventDefault();
     const content = question.value.trim();
     if (!key || pending || !content) return;
+    if (isHeart && urgentText.test(content)) {
+      ask.reset();
+      help.open = true;
+      status.textContent = '这条消息没有发给 DeepSeek。先看看下面的真人帮助，找一个信任的人陪你。';
+      return;
+    }
     if (/sk-[A-Za-z0-9_-]{8,}|(?:^|\D)1[3-9]\d{9}(?:\D|$)|\S+@\S+\.\S+/.test(content)) {
       status.textContent = '请先去掉密钥、手机号或邮箱，再发送。';
       return;
@@ -160,14 +179,14 @@
     const request = new AbortController();
     pending = request;
     setBusy(true);
-    status.textContent = '小默正在查找课件并整理回答…';
+    status.textContent = isHeart ? '小默正在整理回应…' : '小默正在查找课件并整理回答…';
     const timeout = setTimeout(() => request.abort(), 28000);
 
     try {
-      const courses = retrieve(await loadCatalog(), content);
+      const courses = isHeart ? [] : retrieve(await loadCatalog(), content);
       if (pending !== request) return;
       const data = { model: 'deepseek-flash', thinking: { type: 'disabled' }, max_tokens: 650, response_format: { type: 'json_object' }, safety_check: { level: 'high' }, messages: [
-        { role: 'system', content: `${systemPrompt}\n公开课件目录匹配条目 JSON\n${JSON.stringify(courses.map(({ id, title, excerpt }) => ({ id, title, excerpt })))}` },
+        { role: 'system', content: isHeart ? heartPrompt : `${systemPrompt}\n公开课件目录匹配条目 JSON\n${JSON.stringify(courses.map(({ id, title, excerpt }) => ({ id, title, excerpt })))}` },
         ...history, { role: 'user', content },
       ] };
       const reply = await fetch(deepseek, {
@@ -179,7 +198,11 @@
       if (!reply.ok) { status.textContent = errors[reply.status] ?? 'DeepSeek 暂时无法回答，请稍后再试。'; return; }
       const result = (await reply.json()).choices?.[0];
       if (pending !== request) return;
-      if (result?.finish_reason === 'content_filter') { status.textContent = '这条消息未能生成回答。可以换一个生物或学习问题。'; return; }
+      if (result?.finish_reason === 'content_filter') {
+        status.textContent = isHeart ? '这次未能生成回答。你也可以现在找真人聊聊。' : '这条消息未能生成回答。可以换一个生物或学习问题。';
+        if (isHeart) help.open = true;
+        return;
+      }
       let answer;
       try { answer = JSON.parse(result?.message?.content ?? ''); } catch { answer = null; }
       if (typeof answer?.answer !== 'string' || !answer.answer.trim()) { status.textContent = '这次没有收到完整回答，试试把问题缩短。'; return; }

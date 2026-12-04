@@ -74,25 +74,7 @@
           <button type="button" data-mode="ai" aria-pressed="false">AI 对话</button>
         </div>
         <div class="xiaomo-ai-slot" hidden></div>
-        <section class="xiaomo-heart" aria-labelledby="xiaomo-heart-title" hidden>
-          <h3 id="xiaomo-heart-title">今天有什么想说的？</h3>
-          <p class="xiaomo-intro">林老师只设计了这个工具的框架。你在这里写的字只在当前页面处理，网页不会把它发给老师或 DeepSeek。离开心语间就会清空。</p>
-          <p>小默会用预设提示陪你整理想法。需要更多支持时，可以找学校心理老师或你信任的人。等你准备好了，再回到学习。</p>
-          <div class="xiaomo-prompts" role="group" aria-label="选择一个心情主题">
-            <button type="button" data-topic="exam">考试压力</button>
-            <button type="button" data-topic="peer">同伴关系</button>
-            <button type="button" data-topic="study">学不进去</button>
-          </div>
-          <form class="xiaomo-form xiaomo-heart-form" autocomplete="off">
-            <textarea aria-label="写几句心里话" placeholder="写几句心里话，可省略真实姓名" rows="2" maxlength="300" required></textarea>
-            <button type="submit">整理一下</button>
-          </form>
-          <p class="xiaomo-response xiaomo-heart-reply" role="status" hidden></p>
-          <div class="xiaomo-heart-actions">
-            <button type="button" class="xiaomo-heart-help">我需要真人帮助</button>
-            <button type="button" class="xiaomo-heart-clear">清空</button>
-          </div>
-        </section>
+        <div class="xiaomo-ai-slot xiaomo-heart-slot" hidden></div>
         <p class="xiaomo-intro"></p>
         <div class="xiaomo-prompts" role="group" aria-label="可以试一试"></div>
         <form class="xiaomo-form">
@@ -116,39 +98,7 @@
   const response = widget.querySelector('.xiaomo-body > .xiaomo-response');
   const results = widget.querySelector('.xiaomo-results');
   const aiSlot = widget.querySelector('.xiaomo-ai-slot');
-  const heart = widget.querySelector('.xiaomo-heart');
-  const heartForm = heart.querySelector('form');
-  const heartInput = heartForm.querySelector('textarea');
-  const heartReply = heart.querySelector('.xiaomo-heart-reply');
-  const heartTopics = {
-    exam: '想到考试时，最让你有压力的是什么？可以先把它写成一句话。等缓过来，如果愿意，只选一道熟悉的题做第一步。',
-    peer: '同伴之间的事可能让人反复琢磨。试着分开写「实际发生了什么」和「我当时有什么感受」。如果有人持续欺负或威胁你，可以今天就找一位可信赖的成年人帮忙。',
-    study: '学不进去的时候，可以先看看自己是不是累了、饿了，或有件事一直挂在心上。等状态好一点，再挑一个五分钟能做完的小任务，做一道题的第一步也可以。',
-    general: '可以试着把刚才的话分成两句。「发生了什么？」和「我现在最需要什么？」如果脑子很乱，先缓一会儿。你也可以把第二句说给一位你信任的人听。',
-  };
-  const helpMessage = '你可以现在去找一位信任的成年人，比如家长、学校心理老师或其他你觉得安全的人。可以直接说：「我遇到了一件事，需要你陪我聊聊。」如果你现在不安全，或担心自己可能伤害自己或他人，请到有可信赖的人在的地方，立即请他们帮你联系当地紧急服务。';
-  function showHeartReply(message) {
-    heartReply.hidden = !message;
-    heartReply.textContent = message;
-  }
-  function clearHeart() {
-    heartForm.reset();
-    showHeartReply('');
-  }
-  heart.querySelectorAll('[data-topic]').forEach(button => button.addEventListener('click', () => showHeartReply(heartTopics[button.dataset.topic])));
-  heart.querySelector('.xiaomo-heart-help').addEventListener('click', () => showHeartReply(helpMessage));
-  heart.querySelector('.xiaomo-heart-clear').addEventListener('click', () => { clearHeart(); heartInput.focus(); });
-  heartForm.addEventListener('submit', event => {
-    event.preventDefault();
-    const value = heartInput.value.trim();
-    if (!value) return;
-    const feedback = /自杀|轻生|自残|伤害自己|伤害他人|想死|不想活|不如死|活不下去|想消失|结束生命|割腕|跳楼|被威胁|被家暴|被侵犯|不安全/.test(value) ? helpMessage
-      : /被欺负|霸凌|排挤|同学|朋友/.test(value) ? heartTopics.peer
-        : /考试|月考|高考|分数|成绩/.test(value) ? heartTopics.exam
-          : /学不进去|学不动|作业|复习|拖延|没动力/.test(value) ? heartTopics.study : heartTopics.general;
-    showHeartReply(feedback);
-  });
-  window.addEventListener('pagehide', clearHeart);
+  const heartSlot = widget.querySelector('.xiaomo-heart-slot');
   let mode = 'search';
   let courseRequest;
   let requestNumber = 0;
@@ -258,29 +208,21 @@
 
   function selectMode(next) {
     requestNumber++;
-    if (mode === 'heart' && next !== 'heart') clearHeart();
+    if (mode === 'heart' && next !== 'heart') heartSlot.replaceChildren();
     mode = next;
     modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     const isAI = mode === 'ai';
     const isHeart = mode === 'heart';
     aiSlot.hidden = !isAI;
-    heart.hidden = !isHeart;
+    heartSlot.hidden = !isHeart;
     intro.hidden = isAI || isHeart;
     prompts.hidden = isAI || isHeart;
     form.hidden = mode !== 'search';
     show('');
-    if (isAI) {
-      if (!aiSlot.firstChild) {
-        const frame = document.createElement('iframe');
-        frame.title = '小默 AI 对话与 DeepSeek 密钥设置';
-        frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');
-        frame.referrerPolicy = 'no-referrer';
-        frame.src = '/portal-assets/xiaomo-ai.html?v=1';
-        aiSlot.append(frame);
-      }
+    if (isAI || isHeart) {
+      showAiFrame(isHeart ? heartSlot : aiSlot, isHeart);
       return;
     }
-    if (isHeart) return;
     intro.textContent = modes[mode].intro;
     input.placeholder = modes.search.placeholder;
     prompts.replaceChildren(...modes[mode].prompts.map((label, index) => {
@@ -292,8 +234,21 @@
     }));
   }
 
+  function showAiFrame(slot, isHeart) {
+    if (slot.firstChild) return;
+    const frame = document.createElement('iframe');
+    frame.title = isHeart ? '小默心语间与 DeepSeek 密钥设置' : '小默 AI 对话与 DeepSeek 密钥设置';
+    frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');
+    frame.referrerPolicy = 'no-referrer';
+    frame.src = `/portal-assets/xiaomo-ai.html?v=2${isHeart ? '#heart' : ''}`;
+    slot.append(frame);
+  }
+
   function setOpen(open) {
-    if (!open && mode === 'heart') clearHeart();
+    if (mode === 'heart') {
+      if (open) showAiFrame(heartSlot, true);
+      else heartSlot.replaceChildren();
+    }
     launcher.setAttribute('aria-expanded', String(open));
     launcher.hidden = open;
     panel.hidden = !open;

@@ -7,13 +7,14 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.deepseek.com/chat/completions https://kevinqian1996.github.io/Biocourse/catalog.json; base-uri 'none'; form-action 'none'">
   <title>小默 AI 对话</title>
-  <link rel="stylesheet" href="xiaomo-ai.css">
-  <script src="xiaomo-ai.js" defer></script>
+  <link rel="stylesheet" href="xiaomo-ai.css?v=2">
+  <script src="xiaomo-ai.js?v=2" defer></script>
 </head>
 <body>
   <section id="settings" aria-labelledby="settings-title">
     <h1 id="settings-title">使用自己的 DeepSeek API Key</h1>
     <p class="lead">由提供密钥的账户承担费用。密钥只留在当前标签页内存，刷新或断开即清除。发送问题时，浏览器直连 DeepSeek。</p>
+    <p class="note" id="heart-intro" hidden>我是小默，可以陪你聊考试压力、复习卡住或同伴关系。林老师负责设计工具框架，网站不保存对话正文。点击发送后，消息会由 DeepSeek 处理，请用概括性的描述。</p>
     <form id="connect" autocomplete="off">
       <label for="key">DeepSeek API Key</label>
       <input id="key" type="password" placeholder="sk-…" required maxlength="160" autocomplete="off" spellcheck="false" autocapitalize="none">
@@ -21,7 +22,7 @@
       <button type="submit" class="primary">启用 AI 对话</button>
       <p class="status" id="connection-status" role="status"></p>
     </form>
-    <p class="note">请避开姓名、班级、成绩和联系方式。未成年人可使用站内找课件与预设问答。</p>
+    <p class="note" id="audience-note">请避开姓名、班级、成绩和联系方式。未成年人可使用站内找课件与预设问答。</p>
     <div class="links">
       <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">管理 API Key ↗</a>
       <a href="https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html" target="_blank" rel="noopener noreferrer">DeepSeek 隐私政策 ↗</a>
@@ -41,5 +42,9 @@
     </form>
     <p class="status" id="request-status" role="status"></p>
   </section>
+  <details id="heart-help" hidden>
+    <summary>我需要真人帮助</summary>
+    <p>找一位你信任的成年人，比如监护人或学校心理老师。可以说：「我现在很难受，想请你陪我一下。」如果眼下有人可能受伤，请立即联系当地紧急服务，并尽可能到有人陪你的安全地方。</p>
+  </details>
 </body>
 </html>

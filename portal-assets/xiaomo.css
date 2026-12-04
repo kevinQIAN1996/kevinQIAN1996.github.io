@@ -177,12 +177,7 @@
 .xiaomo-ai-slot { margin-top: 10px; }
 .xiaomo-ai-slot iframe { display: block; border: 0; width: 100%; height: clamp(225px, calc(100vh - 230px), 368px); height: clamp(225px, calc(100dvh - 230px), 368px); }
 
-.xiaomo-heart h3 { font-size: 17px; margin: 12px 0 0; }
-.xiaomo-heart > p { margin-bottom: 9px; }
-.xiaomo-heart .xiaomo-intro { margin-top: 7px; }
-.xiaomo-heart textarea { resize: vertical; }
-.xiaomo-heart-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 9px; }
-.xiaomo-heart-actions button { min-height: 34px; border: 0; background: transparent; color: var(--xm-jade); padding: 4px; text-decoration: underline; text-underline-offset: 3px; }
+.xiaomo-heart-slot iframe { height: clamp(250px, calc(100vh - 225px), 423px); height: clamp(250px, calc(100dvh - 225px), 423px); }
 
 @media (max-width: 560px) {
   .xiaomo { inset-inline-end: max(12px, env(safe-area-inset-right)); inset-block-end: max(12px, env(safe-area-inset-bottom)); }

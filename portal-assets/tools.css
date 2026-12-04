@@ -1,0 +1,49 @@
+.tools-page { background: #f6f7f2; }
+.tools-header { background: #fafbf7; border-bottom: 1px solid #dfe7db; }
+.tools-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 72px; }
+.tools-brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 16px; font-weight: 750; }
+.tools-brand img { display: block; }
+.tools-nav nav { display: flex; gap: 10px clamp(15px, 3vw, 34px); flex-wrap: wrap; font-size: 14px; }
+.tools-nav nav a { color: #4f665b; }
+.tools-nav nav a:hover { color: #193c31; }
+.tools-nav nav a[aria-current] { color: #183b30; font-weight: 750; box-shadow: 0 2px #6c9a74; }
+.tools-main { padding-block: clamp(34px, 5.5vw, 82px) clamp(42px, 6vw, 88px); }
+.tools-heading { margin-bottom: clamp(24px, 3vw, 38px); }
+.tools-heading h1 { margin: 0; font-size: clamp(34px, 4.5vw, 61px); line-height: 1.2; letter-spacing: -.045em; }
+.tools-heading p { margin: 10px 0 0; color: #4f665b; font-size: clamp(15px, 1.4vw, 18px); }
+.tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 34px); }
+.tool-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--card-line); border-radius: 23px; background: var(--card-bg); color: var(--card-ink); box-shadow: 0 8px 28px #213d2b0a; }
+.tool-clock { --card-bg: #edf3e9; --card-line: #d6e2d4; --card-ink: #203d33; --card-action: #245444; --card-cover: #203a37; }
+.tool-writing { --card-bg: #faf3e7; --card-line: #eadfcf; --card-ink: #4d342a; --card-action: #784632; --card-cover: #dac7a5; }
+.tool-cover { display: block; overflow: hidden; aspect-ratio: 2 / 1; background: var(--card-cover); }
+.tool-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 240ms ease; }
+.tool-cover:hover img { transform: scale(1.035); }
+.tool-copy { display: flex; flex: 1; flex-direction: column; align-items: start; padding: clamp(20px, 2.9vw, 37px); }
+.tool-copy h2 { margin: 0; font-size: clamp(25px, 2.8vw, 36px); line-height: 1.3; letter-spacing: -.028em; }
+.tool-copy p { margin: 10px 0 23px; font-size: 15px; }
+.tool-open { display: inline-flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 44px; margin-top: auto; padding: 7px 15px; background: var(--card-action); color: #fff; border-radius: 9px; font-weight: 700; font-size: 14px; }
+.tool-open:hover { filter: brightness(.88); }
+.tool-open span { font-size: 18px; line-height: 1; }
+.tool-game { --card-bg: #eef0fa; --card-line: #d8def2; --card-ink: #272e50; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(245px, 1fr) 1.65fr; }
+.game-visual { display: grid; place-items: center; padding: 21px 14px; background: radial-gradient(ellipse at 24% 20%, #384e87, #1f2b4e 75%); }
+.game-visual figure { margin: 0; text-align: center; }
+.game-visual a { display: block; width: min(205px, 100%); margin-inline: auto; overflow: hidden; border-radius: 11px; background: #fff; }
+.game-visual img { display: block; width: 100%; height: auto; }
+.game-visual figcaption { margin-top: 9px; color: #f0f3ff; font-size: 12px; }
+.tool-game .tool-copy { justify-content: center; }
+.tool-game .game-platform { color: #495883; font-size: 13px; font-weight: 650; margin: 0 0 6px; }
+.tool-game .tool-copy > p:not(.game-platform) { margin-bottom: 14px; }
+.tool-game blockquote { margin: 0; padding-inline-start: 14px; border-inline-start: 3px solid #8092c6; color: #364166; font-size: 15px; }
+.tools-footer { border-top: 1px solid #dfe7db; color: #4f665b; font-size: 13px; }
+.tools-footer .shell { display: flex; flex-wrap: wrap; gap: 6px 23px; padding-block: 19px; }
+.tools-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 660px) {
+  .tools-page .shell { width: calc(100% - 36px); }
+  .tools-nav { flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 12px; }
+  .tools-nav nav { font-size: 13px; }
+  .tools-grid { grid-template-columns: 1fr; }
+  .tool-game { grid-template-columns: 1fr; }
+  .tool-game .tool-copy { grid-row: 1; }
+  .tool-cover { aspect-ratio: 16 / 9; }
+}
+@media (prefers-reduced-motion: reduce) { .tool-cover img { transition: none; } .tool-cover:hover img { transform: none; } }

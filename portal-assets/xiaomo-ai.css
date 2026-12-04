@@ -30,6 +30,10 @@ button:disabled { opacity: .55; cursor: default; }
 .message strong { display: block; font-size: 11px; margin-bottom: 2px; color: #4d6860; }
 .message p { white-space: pre-wrap; }
 .message ul { padding-left: 17px; margin: 5px 0 0; }
+#heart-help { margin-top: 9px; color: #395e52; font-size: 12px; }
+#heart-help summary { cursor: pointer; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
+#heart-help p { padding: 7px 9px; background: #eef4ee; border-radius: 8px; }
+body.heart #conversation { height: calc(100dvh - 42px); }
 #ask { display: flex; gap: 5px; align-items: stretch; }
 #ask textarea { flex: 1; resize: vertical; max-height: 108px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
