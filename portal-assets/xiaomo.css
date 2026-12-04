@@ -1,0 +1,187 @@
+.xiaomo {
+  --xm-ink: #183630;
+  --xm-muted: #4d6860;
+  --xm-jade: #22604e;
+  --xm-border: #d2e2d9;
+  position: fixed;
+  z-index: 70;
+  inset-inline-end: max(22px, env(safe-area-inset-right));
+  inset-block-end: max(20px, env(safe-area-inset-bottom));
+  color: var(--xm-ink);
+  font: 400 14px/1.55 system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  text-align: start;
+  color-scheme: light;
+}
+
+.xiaomo *, .xiaomo *::before, .xiaomo *::after { box-sizing: border-box; }
+.xiaomo [hidden] { display: none !important; }
+.xiaomo button, .xiaomo input { font: inherit; }
+.xiaomo button { cursor: pointer; }
+.xiaomo :is(button, a, input):focus-visible { outline: 3px solid #28896f; outline-offset: 3px; }
+
+.xiaomo-launch {
+  display: flex;
+  align-items: end;
+  gap: 7px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--xm-ink);
+  border-radius: 24px;
+  transition: transform 160ms ease;
+}
+
+.xiaomo-launch:hover { transform: translateY(-3px); }
+.xiaomo-launch-label {
+  padding: 6px 11px;
+  margin-block-end: 9px;
+  background: #f7fff9;
+  border: 1px solid var(--xm-border);
+  border-radius: 99px;
+  box-shadow: 0 5px 16px #182e2624;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.xiaomo-launch-art {
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  width: 79px;
+  height: 79px;
+  border: 1px solid #d9efe2;
+  border-radius: 24px;
+  background: linear-gradient(150deg, #e8f8ed, #b2d8cb);
+  box-shadow: 0 9px 24px #14352930;
+}
+
+.xiaomo-launch-art img {
+  display: block;
+  width: 77px;
+  height: 93px;
+  max-width: none;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 3px #18332a30);
+}
+
+.xiaomo-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(378px, calc(100vw - 44px));
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  background: #f7faf7;
+  border: 1px solid #c7ded0;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 18px 54px #102e2742, 0 2px 8px #163c3020;
+  animation: xiaomo-appear 160ms ease-out;
+}
+
+@keyframes xiaomo-appear { from { opacity: 0; transform: translateY(6px); } }
+.xiaomo-header {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  min-height: 103px;
+  padding: 12px 14px 0;
+  background: radial-gradient(ellipse at -5% 105%, #457969, transparent 62%), linear-gradient(113deg, #153b31, #245747);
+  color: #fff;
+}
+
+.xiaomo-header h2 { color: #fff; font: 800 25px/1.2 system-ui, sans-serif; margin: 0 0 5px; }
+.xiaomo-header p { color: #dceee5; font-size: 12px; margin: 0; }
+.xiaomo-avatar { align-self: end; height: 91px; overflow: hidden; }
+.xiaomo-avatar img { display: block; width: 72px; height: 110px; object-fit: contain; object-position: top center; }
+.xiaomo .xiaomo-icon {
+  align-self: start;
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff42;
+  border-radius: 11px;
+  background: #ffffff19;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.xiaomo .xiaomo-icon:hover { background: #ffffff35; }
+.xiaomo .xiaomo-icon:focus-visible { outline-color: #c1f3d9; }
+.xiaomo-body { overflow: auto; overscroll-behavior: contain; padding: 14px; }
+.xiaomo-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px; border-radius: 13px; background: #e7f0e9; }
+.xiaomo-modes button {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  min-height: 39px;
+  background: transparent;
+  color: var(--xm-muted);
+  font-weight: 650;
+}
+
+.xiaomo-modes button[aria-pressed=true] { background: #fff; color: var(--xm-jade); border-color: #d8e6dc; box-shadow: 0 2px 4px #315e4710; }
+.xiaomo-intro, .xiaomo-response { margin: 12px 0 9px; padding: 9px 11px; background: #edf5ee; border-radius: 0 12px 12px 12px; }
+.xiaomo-prompts { display: flex; flex-wrap: wrap; gap: 5px 6px; }
+.xiaomo-prompts button {
+  min-height: 34px;
+  padding: 4px 9px;
+  border: 1px solid var(--xm-border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--xm-jade);
+  font-size: 12px;
+}
+
+.xiaomo-prompts button:hover, .xiaomo-results a:hover { background: #eaf6ee; border-color: #97c7ad; }
+.xiaomo-form { display: flex; gap: 7px; margin: 12px 0 2px; }
+.xiaomo-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 41px;
+  padding: 7px 10px;
+  border: 1px solid var(--xm-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--xm-ink);
+}
+
+.xiaomo-form button { flex: none; padding: 6px 13px; border: 0; border-radius: 10px; background: var(--xm-jade); color: #fff; font-weight: 700; }
+.xiaomo-form button:hover { background: #164f3e; }
+.xiaomo-results { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.xiaomo-results a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid var(--xm-border);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--xm-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.xiaomo-results a strong { color: var(--xm-ink); font-size: 14px; grid-column: 1; }
+.xiaomo-results a span { color: var(--xm-muted); font-size: 12px; grid-column: 1; }
+.xiaomo-results a .xiaomo-arrow { grid-column: 2; grid-row: 1 / 3; font-size: 17px; color: var(--xm-jade); }
+
+@media (max-width: 560px) {
+  .xiaomo { inset-inline-end: max(12px, env(safe-area-inset-right)); inset-block-end: max(12px, env(safe-area-inset-bottom)); }
+  .xiaomo-launch-art { width: 60px; height: 60px; border-radius: 19px; }
+  .xiaomo-launch-art img { width: 58px; height: 71px; }
+  .xiaomo-launch-label { margin-block-end: 5px; padding: 4px 8px; font-size: 12px; }
+  .xiaomo-panel { width: min(378px, calc(100vw - 24px)); }
+  .xiaomo-form input { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xiaomo-launch, .xiaomo-panel { animation: none; transition: none; }
+  .xiaomo-launch:hover { transform: none; }
+}
+
+@media print { .xiaomo { display: none; } }
+:fullscreen .xiaomo { display: none; }
