@@ -59,4 +59,6 @@
 .profile-history{margin-top:21px;padding:14px 17px;border-left:3px solid #67927a;background:#edf3ea;border-radius:0 11px 11px 0}
 .profile-history h3{margin:0 0 5px;font-size:16px}
 .profile-history p{margin:0 0 8px}
+.profile-contact{margin-top:16px;font-size:14px;color:#365649}
+.profile-contact a{overflow-wrap:anywhere}
 @media(max-width:680px){.research-feature{grid-template-columns:1fr}.research-feature .research-preview{grid-row:1}}
