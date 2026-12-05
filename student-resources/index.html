@@ -16,7 +16,9 @@ function render(data,latest){
    const li=document.createElement('li');li.className='file';
    const info=document.createElement('div');const title=document.createElement('h3');title.textContent=file.file.split('/').at(-1).replace(/\.pdf$/i,'');
    const meta=document.createElement('p');meta.textContent='PDF · '+(file.size/1024/1024).toFixed(1)+' MB';info.append(title,meta);
-   const link=document.createElement('a');link.className='download';link.textContent='打开 / 下载 PDF';link.href=rawRoot+file.file.split('/').map(encodeURIComponent).join('/');link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','打开或下载 '+title.textContent);li.append(info,link);ul.append(li);
+   const link=document.createElement('a');link.className='download';link.textContent='打开 / 下载 PDF';const encodedPath=file.file.split('/').map(encodeURIComponent).join('/');
+   const mirror=initialManifest.files.find(entry=>entry.file===file.file&&entry.sha256===file.sha256&&entry.size===file.size);
+   link.href=mirror?'./downloads/'+encodedPath+'?v='+mirror.sha256.slice(0,12):rawRoot+encodedPath;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','打开或下载 '+title.textContent);li.append(info,link);ul.append(li);
   }
   section.append(ul);groups.append(section);
  }
