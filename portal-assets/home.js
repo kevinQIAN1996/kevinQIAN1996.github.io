@@ -4,14 +4,25 @@
 (()=>{
  const updateCounts=async()=>{
   try{
-   const response=await fetch('/Biocourse/catalog.json?release=5.6',{credentials:'omit',signal:AbortSignal.timeout(7000)});
+   const response=await fetch('/portal-assets/home-courses.json',{credentials:'omit',signal:AbortSignal.timeout(7000)});
    if(!response.ok)return;
-   const catalog=await response.json();
-   if(!Array.isArray(catalog)||!catalog.length||catalog.some(t=>!t.id||!Array.isArray(t.versions)))return;
-   const counts={topics:catalog.length,versions:catalog.reduce((sum,t)=>sum+t.versions.length,0),books:new Set(catalog.map(t=>t.curriculum?.book).filter(Boolean)).size};
+   const {counts,featured}=await response.json();
+   if(!counts||!Array.isArray(featured))return;
    for(const [key,value] of Object.entries(counts))if(value>0)document.querySelectorAll('[data-content="'+key+'"]').forEach(el=>{el.textContent=String(value)});
    // Keep featured lesson covers and links on the same latest edition as BioCourse.
-   for(const card of document.querySelectorAll('.lesson-card')){const topic=catalog.find(c=>card.classList.contains('lesson-'+c.id));if(!topic)continue;const v=topic.versions.find(v=>v.id===topic.preferredVersionId)||topic.versions[0];if(!v?.route||!v.preview)continue;card.querySelectorAll('a[href^="/Biocourse/courses/"]').forEach(a=>a.href='/Biocourse/'+v.route);const image=card.querySelector('img');if(image){image.src='/Biocourse/'+v.preview.thumbnail;image.srcset='/Biocourse/'+v.preview.thumbnail+' 640w, /Biocourse/'+v.preview.image+' 1280w';image.alt=v.preview.alt}const label=card.querySelector('.cover-label');if(label)label.textContent='推荐方案 · '+v.edition+' v'+v.label;}
+   for(const card of document.querySelectorAll('.lesson-card')){
+    const version=featured.find(entry=>card.classList.contains('lesson-'+entry.id));
+    if(!version?.route||!version.preview)continue;
+    for(const link of card.querySelectorAll('a[href^="/Biocourse/courses/"]'))link.href='/Biocourse/'+version.route;
+    const image=card.querySelector('img');
+    if(image){
+     image.src='/Biocourse/'+version.preview.thumbnail;
+     image.srcset='/Biocourse/'+version.preview.thumbnail+' 640w, /Biocourse/'+version.preview.image+' 1280w';
+     image.alt=version.preview.alt;
+    }
+    const label=card.querySelector('.cover-label');
+    if(label)label.textContent='推荐方案 · '+version.edition+' v'+version.label;
+   }
   }catch{/* The built-in counts are the last verified public catalog snapshot. */}
  };
  if(document.readyState==='complete')updateCounts();else addEventListener('load',updateCounts,{once:true});

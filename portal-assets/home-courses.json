@@ -1,0 +1,51 @@
+{
+  "counts": {
+    "topics": 79,
+    "versions": 146,
+    "books": 5
+  },
+  "featured": [
+    {
+      "id": "replication",
+      "route": "courses/replication/original/",
+      "edition": "原版",
+      "label": "1.0",
+      "preview": {
+        "image": "assets/previews/replication--original.webp",
+        "thumbnail": "assets/previews/replication--original-640.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": "DNA 的复制 · 原版 v1.0真实课件画面：一份蓝图，如何复制成两份？",
+        "scene": "一份蓝图，如何复制成两份？"
+      }
+    },
+    {
+      "id": "enzyme",
+      "route": "courses/enzyme/original-guided-20261203/",
+      "edition": "课堂定位版",
+      "label": "1.1",
+      "preview": {
+        "image": "assets/previews/enzyme--original-guided-20261203.webp",
+        "thumbnail": "assets/previews/enzyme--original-guided-20261203-640.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": "降低活化能的酶 · 课堂定位版真实画面",
+        "scene": "气泡多，不等于答案完整；先选一组，再说出理由。"
+      }
+    },
+    {
+      "id": "respiration",
+      "route": "courses/respiration/aerobic-atlas-v2-guided-20261203/",
+      "edition": "课堂定位版",
+      "label": "2.1",
+      "preview": {
+        "image": "assets/previews/respiration--aerobic-atlas-v2-guided-20261203.webp",
+        "thumbnail": "assets/previews/respiration--aerobic-atlas-v2-guided-20261203-640.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": "细胞呼吸 · 课堂定位版真实画面",
+        "scene": "有氧呼吸 · 从碳流到质子动力"
+      }
+    }
+  ]
+}
