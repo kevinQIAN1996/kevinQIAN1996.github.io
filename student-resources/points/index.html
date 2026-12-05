@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>班级积分榜 · 生物教研空间</title>
+<link rel="stylesheet" href="./weekly.css?v=1"><script src="./weekly.js?v=1" defer></script>
+</head>
+<body>
+<header><a href="../">← 学生资料</a><span>班级积分</span><button id="logout" hidden>退出查看</button></header>
+<main>
+<section class="intro"><p class="kicker">看见进步，记录成长</p><h1>每一份努力，都值得记下来。</h1><p>课堂、作业、考试与订正积分，每周由老师确认后更新。</p></section>
+<section id="gate" class="gate"><h2>查看班级积分榜</h2><p>输入老师发放的资料口令，即可查看全班积分和奖励方案。</p><form id="unlock"><label for="code">班级口令</label><div class="row"><input id="code" type="password" autocomplete="off" required maxlength="64"><button class="primary">打开积分榜</button></div></form><p id="status" role="status"></p></section>
+<div id="board" hidden>
+<div class="toolbar"><div><h2>班级积分榜</h2><p id="updated"></p></div><label>查看范围 <select id="period" aria-label="查看积分范围"></select></label></div>
+<p id="notice" class="notice" hidden></p>
+<div class="metrics" id="metrics"></div>
+<div class="toolbar filters"><label>查找同学 <input id="search" placeholder="输入代号或学号末两位" maxlength="20"></label><label>按什么排名 <select id="metric"><option value="earned">获得积分</option><option value="balance">可用余额</option></select></label><button id="theme" aria-pressed="false">切换白底图表</button></div>
+<section class="chart-panel"><div class="facet" id="chart-title"></div><p class="chart-note">同分并列，代号按学号排列。图表支持横向滚动。</p><div class="plot-scroll" role="region" aria-label="班级积分横向排名图" tabindex="0"><div id="plot"></div></div><p class="caption">图形采用 ggplot2 的灰底白网格、分面标题和 NPG 配色。完整数值见下方表格。</p></section>
+<details class="panel"><summary>查看积分明细</summary><div class="table-scroll"><table><thead><tr><th>名次</th><th>代号</th><th>获得积分</th><th>已用积分</th><th>可用余额</th></tr></thead><tbody id="rows"></tbody></table></div><p class="caption">获得积分决定荣誉排名，兑换奖励扣除可用余额。月份视图显示当月获得和使用积分，余额截至该月末。</p></details>
+<section class="panel"><div class="section-heading"><h2>奖励菜单</h2><span class="tag">试行建议 · 待老师确认</span></div><p>先试行一个月，根据积分快慢、班级约定和预算调整。</p><div id="rewards" class="rewards"></div></section>
+<section class="panel"><h2>10 分抽一次，怎么抽更公平？</h2><p>建议每人每周最多一次，使用 20 张不透明、同尺寸奖券，抽后放回。每次抽奖扣 10 分，老师统一记录后更新积分榜。</p><div id="pool" class="pool"></div><p>“谢谢参与”也计入抽奖次数。免作业卡仅用于老师指定的一次日常练习，经老师确认使用。抽奖、兑换和履约由老师确认。</p><details><summary>还可以怎样抽？</summary><ul><li>公开概率的转盘，适合投屏开奖，由老师操作并记录结果。</li><li>选定小奖，适合不喜欢随机结果的同学，直接按菜单兑换。</li><li>班级共同目标，达成后争取一次生物趣味实验、标本观察或主题分享。</li></ul></details></section>
+<section class="panel"><h2>每周确认，月底回顾</h2><p>老师每周核对“谁获得了几分、因为什么、兑换了什么”，再更新这张榜。月底汇总当月表现，剩余积分继续累计。发现误记请当面告知老师。</p><details><summary>建议积分标准</summary><ul><li>课堂有质量的发言、认真合作，记 1–2 分。</li><li>高质量作业、认真订正并说明原因，记 1–2 分。</li><li>考试达标、较上次明显进步，可记 2–3 分。每次考试统一公布标准。</li><li>帮助同学、分享学习方法，记 1 分。不同起点的同学都能凭进步获得积分。</li></ul></details></section>
+</div>
+</main><footer>班内学习记录，请妥善保管口令，尊重每一位同学。</footer>
+</body></html>
