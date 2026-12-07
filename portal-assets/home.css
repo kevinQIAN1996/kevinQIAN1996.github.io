@@ -62,3 +62,6 @@
 .profile-contact{margin-top:16px;font-size:14px;color:#365649}
 .profile-contact a{overflow-wrap:anywhere}
 @media(max-width:680px){.research-feature{grid-template-columns:1fr}.research-feature .research-preview{grid-row:1}}
+
+/* Timetable app download card in the author profile */
+.profile-app-card{margin-top:20px;padding:20px 22px;border:1px solid #cbd8d0;border-radius:16px;background:linear-gradient(135deg,#f1f7f2,#fff);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;box-shadow:0 8px 24px rgba(19,55,42,.06)}.profile-app-card .app-card-kicker{margin:0 0 5px;color:#28634f;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.profile-app-card h3{margin:0 0 5px;color:#142a24;font-size:20px}.profile-app-card p:not(.app-card-kicker){margin:0;color:#354b42;font-size:14px;line-height:1.7}.profile-app-actions{display:flex;flex-direction:column;align-items:flex-start;gap:9px;white-space:nowrap}.profile-app-actions .button{min-height:42px;padding:9px 14px;font-size:14px}@media(max-width:750px){.profile-app-card{grid-template-columns:1fr;padding:17px}.profile-app-actions{white-space:normal;flex-direction:row;align-items:center;flex-wrap:wrap}}
