@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#201936">
+  <meta name="robots" content="noindex">
+  <title>课堂翻牌点名 · 生物教研空间</title>
+  <link rel="icon" href="/portal-assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./draw.css">
+  <script src="./draw.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <a href="../">← 学生资料</a>
+    <a href="../points/">班级积分榜 ↗</a>
+  </header>
+  <main>
+    <section class="tabletop" aria-labelledby="title">
+      <div class="heading">
+        <div>
+          <h1 id="title">课堂翻牌点名</h1>
+          <p>翻开一张牌，请一位同学回答问题。</p>
+        </div>
+        <div id="progress-box" class="progress" hidden>
+          <label for="coverage" id="progress-label"></label>
+          <progress id="coverage" value="0"></progress>
+        </div>
+      </div>
+      <div class="stage">
+        <svg class="ornament" aria-hidden="true"><defs>
+          <symbol id="star" viewBox="0 0 72 72"><path d="M36 3c3 23 10 30 33 33-23 3-30 10-33 33-3-23-10-30-33-33C26 33 33 26 36 3Z"/><circle cx="36" cy="36" r="25"/></symbol>
+          <symbol id="moon" viewBox="0 0 72 72"><path d="M45 8A29 29 0 1 0 63 54 30 30 0 0 1 45 8Z"/><path d="M55 15v16m-8-8h16M26 39v10m-5-5h10"/><circle cx="28" cy="36" r="25"/></symbol>
+          <symbol id="sun" viewBox="0 0 72 72"><path d="M36 3v13m0 40v13M3 36h13m40 0h13M13 13l9 9m28 28 9 9m0-46-9 9M22 50l-9 9"/><circle cx="36" cy="36" r="15"/><circle cx="36" cy="36" r="26"/></symbol>
+        </defs></svg>
+        <div id="deck" class="deck" role="group" aria-label="任选一张牌">
+          <button class="card" type="button" aria-label="翻开星辰牌" disabled>
+            <span class="card-inner"><span class="card-back"><svg aria-hidden="true"><use href="#star"/></svg><span>星辰</span></span><span class="card-front" aria-hidden="true"><span class="mark">✦</span><span class="alias"></span><span>请回答</span></span></span>
+          </button>
+          <button class="card" type="button" aria-label="翻开月亮牌" disabled>
+            <span class="card-inner"><span class="card-back"><svg aria-hidden="true"><use href="#moon"/></svg><span>月亮</span></span><span class="card-front" aria-hidden="true"><span class="mark">✦</span><span class="alias"></span><span>请回答</span></span></span>
+          </button>
+          <button class="card" type="button" aria-label="翻开太阳牌" disabled>
+            <span class="card-inner"><span class="card-back"><svg aria-hidden="true"><use href="#sun"/></svg><span>太阳</span></span><span class="card-front" aria-hidden="true"><span class="mark">✦</span><span class="alias"></span><span>请回答</span></span></span>
+          </button>
+        </div>
+        <p id="status" role="status" aria-atomic="true">正在加载班级名单…</p>
+        <div class="actions">
+          <button id="random" class="gold" type="button" disabled>随机翻一张</button>
+          <button id="retry" class="gold" type="button" hidden>重新加载</button>
+          <div id="result-actions" hidden>
+            <button id="answered" class="gold" type="button">记为已回答</button>
+            <button id="skip" class="quiet" type="button">暂时跳过</button>
+          </div>
+        </div>
+      </div>
+      <div id="class-controls" class="class-controls" hidden>
+        <details>
+          <summary>登记主动回答</summary>
+          <form id="manual">
+            <label for="student">同学代号</label>
+            <select id="student" required></select>
+            <button class="quiet" type="submit">登记</button>
+          </form>
+          <p id="manual-empty" hidden>本轮已全部登记。</p>
+        </details>
+        <button id="reset" class="quiet" type="button">开启新一轮</button>
+      </div>
+    </section>
+    <aside class="notes" aria-label="抽取规则">
+      <p><strong>抽取规则</strong>　只在本轮还没回答的同学中抽取，其中零积分同学的抽中权重是其他人的 2 倍。</p>
+      <p>回答记录仅保存在当前浏览器。新一节课可开启新一轮。登记回答只影响点名顺序。</p>
+      <p id="storage-note" role="status" hidden>当前浏览器无法保存记录，刷新后本轮记录会清空。</p>
+    </aside>
+  </main>
+</body>
+</html>
