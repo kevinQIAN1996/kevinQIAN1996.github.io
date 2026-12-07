@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex">
   <title>课堂翻牌点名 · 生物教研空间</title>
   <link rel="icon" href="/portal-assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./draw.css?v=2">
-  <script src="./draw.js?v=2" defer></script>
+  <link rel="stylesheet" href="./draw.css?v=3">
+  <script src="./draw.js?v=3" defer></script>
 </head>
 <body>
   <header class="bar">
@@ -20,7 +20,7 @@
       <div class="heading">
         <div>
           <h1 id="title">课堂翻牌点名</h1>
-          <p>翻开一张牌，请一位同学回答问题。</p>
+          <p>洗牌、抽牌，请一位同学回答问题。</p>
         </div>
         <div id="progress-box" class="progress" hidden>
           <label for="coverage" id="progress-label"></label>
@@ -32,17 +32,51 @@
           <symbol id="star" viewBox="0 0 72 72"><path d="M36 3c3 23 10 30 33 33-23 3-30 10-33 33-3-23-10-30-33-33C26 33 33 26 36 3Z"/><circle cx="36" cy="36" r="25"/></symbol>
           <symbol id="moon" viewBox="0 0 72 72"><path d="M45 8A29 29 0 1 0 63 54 30 30 0 0 1 45 8Z"/><path d="M55 15v16m-8-8h16M26 39v10m-5-5h10"/><circle cx="28" cy="36" r="25"/></symbol>
           <symbol id="sun" viewBox="0 0 72 72"><path d="M36 3v13m0 40v13M3 36h13m40 0h13M13 13l9 9m28 28 9 9m0-46-9 9M22 50l-9 9"/><circle cx="36" cy="36" r="15"/><circle cx="36" cy="36" r="26"/></symbol>
+          <symbol id="deck-back" viewBox="0 0 76 110">
+            <rect x="1" y="1" width="74" height="108" rx="8" class="orbit-paper"/>
+            <rect x="7" y="7" width="62" height="96" rx="5" fill="none" stroke="currentColor" stroke-opacity=".58"/>
+            <path d="M38 14l23 41-23 41L15 55Z" fill="none" stroke="currentColor" stroke-opacity=".38"/>
+            <use href="#star" x="23" y="40" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"/>
+          </symbol>
         </defs></svg>
-        <div id="deck" class="deck" role="group" aria-label="任选一张牌">
-          <button class="card" type="button" aria-label="翻开星辰牌" disabled>
-            <span class="card-inner"><span class="card-back"><svg aria-hidden="true"><use href="#star"/></svg><span>星辰</span></span><span class="card-front" aria-hidden="true"><span class="mark">✦</span><span class="alias"></span><span>请回答</span></span></span>
-          </button>
-          <button class="card" type="button" aria-label="翻开月亮牌" disabled>
-            <span class="card-inner"><span class="card-back"><svg aria-hidden="true"><use href="#moon"/></svg><span>月亮</span></span><span class="card-front" aria-hidden="true"><span class="mark">✦</span><span class="alias"></span><span>请回答</span></span></span>
-          </button>
-          <button class="card" type="button" aria-label="翻开太阳牌" disabled>
-            <span class="card-inner"><span class="card-back"><svg aria-hidden="true"><use href="#sun"/></svg><span>太阳</span></span><span class="card-front" aria-hidden="true"><span class="mark">✦</span><span class="alias"></span><span>请回答</span></span></span>
-          </button>
+        <div class="stage-window">
+          <svg class="star-map" viewBox="0 0 680 320" aria-hidden="true">
+            <ellipse cx="340" cy="160" rx="277" ry="120"/>
+            <ellipse cx="340" cy="160" rx="246" ry="103"/>
+            <path d="m55 81 49 24 19-60 56 22m328 202 39-32 44 22 35-53M34 217h15m-7.5-7.5v15M627 87h15m-7.5-7.5v15"/>
+            <g><circle cx="55" cy="81" r="3"/><circle cx="104" cy="105" r="3"/><circle cx="123" cy="45" r="3"/><circle cx="179" cy="67" r="3"/><circle cx="507" cy="269" r="3"/><circle cx="546" cy="237" r="3"/><circle cx="590" cy="259" r="3"/><circle cx="625" cy="206" r="3"/></g>
+          </svg>
+          <div id="deck" class="deck" role="group" aria-label="任选一张牌开始洗牌">
+            <button class="card" type="button" data-symbol="star" aria-label="从星辰牌开始抽取" disabled>
+              <span class="card-back"><svg aria-hidden="true"><use href="#star"/></svg><span>星辰</span></span>
+            </button>
+            <button class="card" type="button" data-symbol="moon" aria-label="从月亮牌开始抽取" disabled>
+              <span class="card-back"><svg aria-hidden="true"><use href="#moon"/></svg><span>月亮</span></span>
+            </button>
+            <button class="card" type="button" data-symbol="sun" aria-label="从太阳牌开始抽取" disabled>
+              <span class="card-back"><svg aria-hidden="true"><use href="#sun"/></svg><span>太阳</span></span>
+            </button>
+          </div>
+          <svg id="orbit" class="orbit" viewBox="0 0 680 320" aria-hidden="true">
+            <ellipse cx="340" cy="155" rx="252" ry="90"/>
+            <ellipse cx="340" cy="155" rx="232" ry="80"/>
+            <g id="orbit-cards"></g>
+          </svg>
+          <div id="reveal-card" class="reveal-card" aria-hidden="true">
+            <div class="reveal-inner">
+              <div class="card-back"><svg><use id="reveal-symbol" href="#star"/></svg></div>
+              <div class="card-front">
+                <svg class="constellation" viewBox="0 0 160 230" fill="none">
+                  <ellipse cx="80" cy="116" rx="64" ry="88"/>
+                  <ellipse cx="80" cy="116" rx="54" ry="76" stroke-dasharray="1 5"/>
+                  <path d="M24 79 45 49 78 62 112 42 137 75M24 151l23 32 34-10 29 20 24-33"/>
+                  <path class="flash" d="M80 15c2 12 4 14 16 16-12 2-14 4-16 16-2-12-4-14-16-16 12-2 14-4 16-16Zm0 176c1 8 3 10 11 11-8 1-10 3-11 11-1-8-3-10-11-11 8-1 10-3 11-11Z"/>
+                  <g class="flash"><circle cx="24" cy="79" r="2"/><circle cx="45" cy="49" r="2"/><circle cx="112" cy="42" r="2"/><circle cx="137" cy="75" r="2"/><circle cx="47" cy="183" r="2"/><circle cx="110" cy="193" r="2"/></g>
+                </svg>
+                <div class="result-name"><span class="alias" id="drawn-alias"></span><span class="result-label">请回答</span></div>
+              </div>
+            </div>
+          </div>
         </div>
         <p id="status" role="status" aria-atomic="true">正在加载班级名单…</p>
         <div class="actions">

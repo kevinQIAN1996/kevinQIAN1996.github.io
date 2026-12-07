@@ -3,6 +3,21 @@
 const byId = id => document.getElementById(id);
 const deck = byId('deck');
 const cards = [...deck.querySelectorAll('.card')];
+const stage = deck.closest('.stage-window');
+const orbit = byId('orbit-cards');
+const revealCard = byId('reveal-card');
+const revealInner = revealCard.querySelector('.reveal-inner');
+const drawnAlias = byId('drawn-alias');
+const orbitCards = Array.from({length: 9}, (_, index) => {
+  const card = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  card.setAttribute('href', '#deck-back');
+  card.setAttribute('x', '-38');
+  card.setAttribute('y', '-55');
+  card.setAttribute('width', '76');
+  card.setAttribute('height', '110');
+  orbit.append(card);
+  return {card, angle: index * Math.PI * 2 / 9, depth: 0};
+});
 const randomButton = byId('random');
 const status = byId('status');
 const studentSelect = byId('student');
@@ -62,11 +77,82 @@ function render(message) {
 }
 
 function resetDeck() {
-  for (const card of cards) {
-    card.classList.remove('flipped');
-    card.querySelector('.alias').textContent = '';
-  }
+  stage.classList.remove('has-result', 'is-extracting', 'is-turned');
+  drawnAlias.textContent = '';
   currentStudent = null;
+}
+
+function spinDeck(winner) {
+  const circle = Math.PI * 2;
+  const start = Math.random() * circle;
+  const direction = Math.random() < .5 ? -1 : 1;
+  const stoppingAngle = Math.PI / 2 - winner.angle;
+  const extraTurn = ((stoppingAngle - start) * direction + circle * 2) % circle;
+  const distance = (circle * 2 + extraTurn) * direction;
+  const duration = 2250;
+  let started;
+
+  return new Promise(resolve => {
+    function frame(now) {
+      started ??= now;
+      const progress = Math.min(1, (now - started) / duration);
+      const eased = 1 - (1 - progress) ** 2.5;
+      const rotation = start + distance * eased;
+      for (const slot of orbitCards) {
+        const angle = slot.angle + rotation;
+        slot.depth = Math.sin(angle);
+        const x = 340 + Math.cos(angle) * 237;
+        const y = 149 + slot.depth * 82;
+        const scale = .73 + slot.depth * .19;
+        const tilt = Math.cos(angle) * 26;
+        slot.card.setAttribute('transform', `translate(${x} ${y}) rotate(${tilt}) scale(${scale})`);
+        slot.card.setAttribute('opacity', String(.74 + slot.depth * .25));
+      }
+      // Draw the near side last so its cards visibly pass in front.
+      const layers = [...orbitCards].sort((a, b) => a.depth - b.depth);
+      for (const [index, slot] of layers.entries()) {
+        if (orbit.children[index] !== slot.card) orbit.insertBefore(slot.card, orbit.children[index]);
+      }
+      if (progress < 1) requestAnimationFrame(frame);
+      else resolve();
+    }
+    requestAnimationFrame(frame);
+  });
+}
+
+async function revealFromOrbit(symbol, alias) {
+  for (const slot of orbitCards) slot.card.style.visibility = '';
+  byId('reveal-symbol').setAttribute('href', '#' + symbol);
+  const winner = orbitCards[Math.floor(Math.random() * orbitCards.length)];
+  await spinDeck(winner);
+
+  const from = winner.card.getBoundingClientRect();
+  const to = revealCard.getBoundingClientRect();
+  const x = from.left + from.width / 2 - (to.left + to.width / 2);
+  const y = from.top + from.height / 2 - (to.top + to.height / 2);
+  const scale = from.width / to.width;
+  winner.card.style.visibility = 'hidden';
+  stage.classList.add('is-extracting');
+  status.textContent = '已抽出一张牌，正在翻开…';
+
+  await revealCard.animate([
+    {transform: `translate(${x}px, ${y}px) scale(${scale})`},
+    {transform: 'translate(0, 0) scale(1)'}
+  ], {duration: 420, easing: 'cubic-bezier(.2,.8,.3,1)'}).finished;
+  const turn = revealInner.animate(
+    [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(180deg)'}],
+    {duration: 630, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'forwards'}
+  );
+  await turn.finished;
+  stage.classList.add('is-turned');
+  turn.cancel();
+
+  drawnAlias.textContent = alias;
+  stage.classList.add('has-result');
+  await revealCard.querySelector('.result-name').animate([
+    {opacity: 0, transform: 'translateY(6px)'},
+    {opacity: 1, transform: 'translateY(0)'}
+  ], {duration: 640, easing: 'ease-out'}).finished;
 }
 
 async function draw(card) {
@@ -83,37 +169,22 @@ async function draw(card) {
   randomButton.disabled = true;
   randomButton.textContent = '翻牌中…';
   controls.inert = true;
-  status.textContent = '正在洗牌…';
-  deck.classList.add('shuffling');
-
-  let turn;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    await new Promise(resolve => setTimeout(resolve, 450));
-    deck.classList.remove('shuffling');
-  } else {
-    const face = card.querySelector('.card-inner');
-    await face.animate([
-      {transform: 'rotateY(0deg)'},
-      {transform: 'rotateY(-30deg)'},
-      {transform: 'rotateY(30deg)'},
-      {transform: 'rotateY(-20deg)'},
-      {transform: 'rotateY(0deg)'}
-    ], {duration: 960, easing: 'ease-in-out'}).finished;
-    deck.classList.remove('shuffling');
-    card.classList.add('turning');
-    status.textContent = '正在翻开…';
-    turn = face.animate(
-      [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(180deg)'}],
-      {duration: 640, easing: 'cubic-bezier(.45, .05, .3, 1)', fill: 'forwards'}
-    );
-    await turn.finished;
+  status.textContent = '牌堆正在轮转洗牌…';
+  stage.classList.add('is-drawing');
+  try {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      await new Promise(resolve => setTimeout(resolve, 450));
+    } else {
+      await revealFromOrbit(card.dataset.symbol, picked.alias);
+    }
+  } catch {
+    // Still announce the pick if the browser interrupts an animation.
   }
 
   currentStudent = picked;
-  card.querySelector('.alias').textContent = picked.alias;
-  card.classList.remove('turning');
-  card.classList.add('flipped');
-  turn?.cancel();
+  drawnAlias.textContent = picked.alias;
+  stage.classList.add('has-result');
+  stage.classList.remove('is-drawing', 'is-extracting');
   controls.inert = false;
   drawing = false;
   randomButton.textContent = '随机翻一张';
