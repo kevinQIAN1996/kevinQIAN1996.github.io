@@ -1,7 +1,8 @@
 'use strict';
 
 const byId = id => document.getElementById(id);
-const cards = [...document.querySelectorAll('#deck .card')];
+const deck = byId('deck');
+const cards = [...deck.querySelectorAll('.card')];
 const randomButton = byId('random');
 const status = byId('status');
 const studentSelect = byId('student');
@@ -10,6 +11,7 @@ const answered = new Set();
 let roster = [];
 let currentStudent = null;
 let skippedAlias = null;
+let drawing = false;
 
 function restoreRound() {
   try {
@@ -67,17 +69,55 @@ function resetDeck() {
   currentStudent = null;
 }
 
-function draw(card) {
-  if (currentStudent) return;
+async function draw(card) {
+  if (drawing || currentStudent) return;
   const remaining = remainingStudents();
   if (!remaining.length) return;
   // A skipped student sits out the next draw unless they are the only one left.
   const pool = remaining.length > 1 ? remaining.filter(student => student.alias !== skippedAlias) : remaining;
   const tickets = pool.flatMap(student => student.earned === 0 ? [student, student] : [student]);
-  currentStudent = tickets[Math.floor(Math.random() * tickets.length)];
-  card.querySelector('.alias').textContent = currentStudent.alias;
+  const picked = tickets[Math.floor(Math.random() * tickets.length)];
+  const controls = byId('class-controls');
+  drawing = true;
+  for (const option of cards) option.disabled = true;
+  randomButton.disabled = true;
+  randomButton.textContent = '翻牌中…';
+  controls.inert = true;
+  status.textContent = '正在洗牌…';
+  deck.classList.add('shuffling');
+
+  let turn;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    await new Promise(resolve => setTimeout(resolve, 450));
+    deck.classList.remove('shuffling');
+  } else {
+    const face = card.querySelector('.card-inner');
+    await face.animate([
+      {transform: 'rotateY(0deg)'},
+      {transform: 'rotateY(-30deg)'},
+      {transform: 'rotateY(30deg)'},
+      {transform: 'rotateY(-20deg)'},
+      {transform: 'rotateY(0deg)'}
+    ], {duration: 960, easing: 'ease-in-out'}).finished;
+    deck.classList.remove('shuffling');
+    card.classList.add('turning');
+    status.textContent = '正在翻开…';
+    turn = face.animate(
+      [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(180deg)'}],
+      {duration: 640, easing: 'cubic-bezier(.45, .05, .3, 1)', fill: 'forwards'}
+    );
+    await turn.finished;
+  }
+
+  currentStudent = picked;
+  card.querySelector('.alias').textContent = picked.alias;
+  card.classList.remove('turning');
   card.classList.add('flipped');
-  render(`请 ${currentStudent.alias} 同学回答。`);
+  turn?.cancel();
+  controls.inert = false;
+  drawing = false;
+  randomButton.textContent = '随机翻一张';
+  render(`请 ${picked.alias} 同学回答。`);
   byId('answered').focus({preventScroll: true});
 }
 
@@ -137,12 +177,14 @@ byId('skip').addEventListener('click', () => {
 });
 byId('manual').addEventListener('submit', event => {
   event.preventDefault();
+  if (drawing) return;
   if (remainingStudents().some(student => student.alias === studentSelect.value)) {
     recordAnswer(studentSelect.value);
     (byId('manual').hidden ? byId('reset') : studentSelect).focus({preventScroll: true});
   }
 });
 byId('reset').addEventListener('click', () => {
+  if (drawing) return;
   if ((answered.size || currentStudent) && !confirm('开启新一轮会清空本设备的本轮回答记录，确定继续？')) return;
   answered.clear();
   skippedAlias = null;

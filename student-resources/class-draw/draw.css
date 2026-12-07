@@ -44,8 +44,16 @@ p { margin: 0; }
 }
 .card-inner { position: relative; display: block; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
 .card:not(:disabled):hover .card-inner { transform: translateY(-6px); }
-.card.flipped { opacity: 1; }
-.card.flipped .card-inner { transform: rotateY(180deg); }
+.card.flipped, .card.turning, .shuffling .card { opacity: 1; }
+.card.flipped .card-inner { transform: rotateY(180deg); transition: none; }
+.shuffling .card { animation: shuffle .44s ease-in-out 2; }
+.shuffling .card:nth-child(2) { animation-delay: .04s; }
+.shuffling .card:nth-child(3) { animation-delay: .08s; }
+@keyframes shuffle {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(-9px) rotate(-4deg); }
+  70% { transform: translateY(-3px) rotate(3deg); }
+}
 .card-back, .card-front {
   position: absolute;
   inset: 0;
@@ -71,6 +79,7 @@ p { margin: 0; }
 }
 .card-back svg { width: 53%; aspect-ratio: 1; fill: none; stroke: currentColor; stroke-width: 1.4; }
 .card-front { transform: rotateY(180deg); color: #432838; background: radial-gradient(ellipse at 50% 33%, #fff9e7, #ebc893); }
+.card:not(.flipped) .card-front > :last-child { visibility: hidden; }
 .alias { font-size: clamp(1.25rem, 4.2vw, 2.65rem); line-height: 1.1; }
 .mark { color: #754328; }
 #status { min-height: 1.55em; font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 700; }
@@ -94,4 +103,5 @@ select { min-height: 44px; color: #281b31; background: #fff4e3; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card-inner { transition: none; }
+  .shuffling .card { animation: none; }
 }
