@@ -4,10 +4,9 @@
 </style></head><body><header><a href="/">← 生物教研空间</a></header><main>
 <p class="eyebrow">STUDENT LIBRARY</p><h1>试卷与学习资料</h1>
 <p>周测卷和复习 PDF，输入老师发放的口令后即可查看下载列表，无需登录。打开 PDF 后可使用浏览器的下载按钮保存到本机。答案解析暂不提供。</p>
-<section class="panel"><h2>班级积分与课堂点名</h2><p>查看累计积分，或在课堂上翻牌抽取同学回答问题。</p><a class="download" href="./points/">班级积分榜 →</a> <a class="download" href="./class-draw/">课堂翻牌点名 →</a></section>
-<section class="panel" id="resourceGate"><h2>输入资料口令</h2><form id="gateForm"><label for="gateCode">老师发放的口令</label><p><input id="gateCode" type="password" autocomplete="off" inputmode="numeric" maxlength="30" required style="font:inherit;padding:12px;border:1px solid #829d8e;border-radius:8px;max-width:100%;width:280px"></p><button class="download" type="submit" style="border:0;font:inherit;cursor:pointer">查看资料</button><p id="gateStatus" role="status"></p></form></section>
-<div id="resourceContents" hidden><p id="state" role="status"></p><div id="groups"></div></div>
-<p class="note">资料现已公开，可通过链接访问。若下载暂时无法打开，可以稍后重试，或从资料仓库进入相应文件。</p></main><script>
+<section class="panel" id="resourceGate"><h2>输入学生资料口令</h2><p>通过后可查看班级积分、课堂点名和学习资料。</p><form id="gateForm"><label for="gateCode">老师发放的口令</label><p><input id="gateCode" type="password" autocomplete="off" inputmode="numeric" maxlength="30" required style="font:inherit;padding:12px;border:1px solid #829d8e;border-radius:8px;max-width:100%;width:280px"></p><button class="download" type="submit" style="border:0;font:inherit;cursor:pointer">进入学生资料</button><p id="gateStatus" role="status"></p></form></section>
+<div id="resourceContents" hidden><section class="panel"><h2>班级积分与课堂点名</h2><p>查看累计积分，或在课堂上翻牌抽取同学回答问题。</p><a class="download" href="./points/">班级积分榜 →</a> <a class="download" href="./class-draw/">课堂翻牌点名 →</a></section><p id="state" role="status"></p><div id="groups"></div></div>
+<p class="note">口令用于简化网站入口的访问流程；资料文件保存在公开仓库，知道原始链接的人仍可直接打开。请勿在此放置需要严格保密的学生资料。</p></main><script>
 const initialManifest={"updated":"2026-12-02","files":[{"file":"复习资料/01  高中生物学人教版必修1（笔记版） 144页.pdf","size":59164847,"sha256":"b2b4a94cc965e61749b696775b2cec8f63ec2a8b0d36dc2e52600e7777a7968f"},{"file":"周测卷/2026年10月15日高一生物周测一.pdf","size":850631,"sha256":"2529f02382c74e02c343ca03a939115ea8fcd6000f1e581b3eedaa46a4149767"},{"file":"周测卷/2026年10月27日高一生物周测二.pdf","size":1452358,"sha256":"4d0f2e8560cd0390a49a6c87f1cce51bd07043b80eafc58422fda03ead44754e"},{"file":"周测卷/2026年11月23日高一生物周测三.pdf","size":1332759,"sha256":"e8b444ef7456b1c71b93b7ad8537ce6719e2f3657158fceb4aada7071732b436"},{"file":"周测卷/2026年12月01日高一生物周测四.pdf","size":1380167,"sha256":"151dc168c02e8ad2679d1501b66e89e603950b5ee595b9b921e3039ccc448b77"}]};
 const rawRoot='https://raw.githubusercontent.com/kevinQIAN1996/student-learning-resources/main/';
 function render(data,latest){
@@ -30,7 +29,9 @@ function render(data,latest){
  }
  document.getElementById('state').textContent='共 '+data.files.length+' 份资料 · 更新于 '+data.updated+(latest?'':' · 已显示当前可用清单');
 }
-document.getElementById('gateForm').addEventListener('submit',async event=>{event.preventDefault();const code=document.getElementById('gateCode').value.trim();const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code)));const hash=Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('');if(hash!=='c12ef0ed899e13e5e11d87c9d4d18c5ea555b712498901e38ce7092fffdc84a7'){document.getElementById('gateStatus').textContent='口令不正确，请核对后重试。';return;}document.getElementById('resourceGate').hidden=true;document.getElementById('resourceContents').hidden=false;document.getElementById('gateCode').value='';});
+function openResources(){document.getElementById('resourceGate').hidden=true;document.getElementById('resourceContents').hidden=false;document.getElementById('gateCode').value='';}
+if(sessionStorage.getItem('student-resource-access')==='granted')openResources();
+document.getElementById('gateForm').addEventListener('submit',async event=>{event.preventDefault();const code=document.getElementById('gateCode').value.trim();const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code)));const hash=Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('');if(hash!=='c12ef0ed899e13e5e11d87c9d4d18c5ea555b712498901e38ce7092fffdc84a7'){document.getElementById('gateStatus').textContent='口令不正确，请核对后重试。';return;}sessionStorage.setItem('student-resource-access','granted');openResources();});
 render(initialManifest,false);
 fetch(rawRoot+'manifest.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw new Error();return r.json()}).then(data=>render(data,true)).catch(()=>{});
 </script></body></html>

@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<script src="../gate.js"></script>
 <title>珍珠奶茶积分榜 · 生物教研空间</title>
-<link rel="stylesheet" href="./weekly.css?v=4"><script src="./weekly.js?v=4" defer></script>
+<link rel="stylesheet" href="./weekly.css?v=4"><script src="./editor-config.js?v=1"></script><script src="./weekly.js?v=6" defer></script>
 </head>
 <body>
 <header><a href="../">← 学生资料</a><span>班级积分</span><a href="../class-draw/">课堂翻牌点名 ↗</a></header>
@@ -14,7 +15,7 @@
   <div id="board" hidden>
     <section class="board" aria-labelledby="board-title">
       <div class="controls">
-        <div><h2 id="board-title">班级累计积分</h2><p class="summary" id="summary"></p></div>
+        <div><h2 id="board-title">班级累计积分</h2><p class="summary" id="summary"></p><p class="summary" id="updated"></p></div>
         <label class="search" for="search">查找同学<input id="search" type="search" placeholder="如 唐ZH 或 29" autocomplete="off"></label>
       </div>
       <p id="notice" class="notice" hidden></p>
@@ -23,6 +24,6 @@
     </section>
   </div>
 </main>
-<footer>本榜单只显示姓名代号、序号后两位与积分，尊重每一位同学。</footer>
+<footer>本榜单显示姓名、序号后两位与积分。<a href="./teacher/">教师积分后台</a></footer>
 </body>
 </html>

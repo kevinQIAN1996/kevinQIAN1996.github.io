@@ -223,7 +223,7 @@ async function loadRoster() {
   byId('retry').hidden = true;
   status.textContent = '正在加载班级名单…';
   try {
-    const response = await fetch('../points/scores.public.json', {cache: 'no-cache', signal: AbortSignal.timeout(10000)});
+    const response = await fetch(window.POINTS_API||'../points/scores.public.json', {cache: 'no-store', signal: AbortSignal.timeout(10000)});
     if (!response.ok) throw new Error('名单暂不可用');
     const {students} = await response.json();
     if (!Array.isArray(students) || !students.length ||
