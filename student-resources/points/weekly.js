@@ -10,6 +10,13 @@ function element(name,attributes={},text){
   return node;
 }
 function calculate(period,metric){
+  if(dataset.public){
+    const sorted=dataset.students.map(s=>({...s,spent:s.spent||0,balance:(s.balance ?? s.earned ?? 0)}))
+      .sort((a,b)=>b[metric]-a[metric]||publicAlias(a.alias).localeCompare(publicAlias(b.alias),'zh-CN'))
+    let last;
+    let rank=0;
+    return sorted.map((s,i)=>{if(s[metric]!==last)rank=i+1;last=s[metric];return {...s,rank};});
+  }
   const all=period==='all';
   const active=dataset.entries.filter(e=>all||e.month===period);
   const until=dataset.entries.filter(e=>all||e.month<=period);
@@ -72,36 +79,31 @@ function mount(data){
   $('#updated').textContent='数据更新 '+data.updated+' · '+(data.confirmedThrough?'已核对至 '+data.confirmedThrough:'等待首周确认');
   $('#notice').textContent=data.notice||'';
   $('#notice').hidden=!data.notice;
-  $('#gate').hidden=true;$('#board').hidden=false;$('#logout').hidden=false;
+  if($('#gate'))$('#gate').hidden=true;
+  if($('#loading'))$('#loading').hidden=true;
+  $('#board').hidden=false;
   render();
 }
-$('#unlock').onsubmit=async event=>{
-  event.preventDefault();
-  const button=event.target.querySelector('button');
-  button.disabled=true;$('#status').textContent='正在打开…';
-  let code=$('#code').value.trim();
+async function loadPublic(){
   try{
-    const response=await fetch('./scores.enc.json',{cache:'no-cache'});
+    const response=await fetch('./scores.public.json',{cache:'no-cache'});
     if(!response.ok)throw Error('network');
-    const bundle=await response.json();
-    const bytes=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0));
-    const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
-    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(bundle.salt),iterations:bundle.iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
-    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(bundle.iv)},key,bytes(bundle.ciphertext));
-    mount(JSON.parse(new TextDecoder().decode(plain)));
-    $('#status').textContent='';
+    const data=await response.json();
+    if(!Array.isArray(data.students)||data.students.length!==48)throw Error('invalid');
+    dataset={...data,public:true,entries:[],students:data.students.map((s,i)=>({...s,id:String(i+1).padStart(2,'0')}))};
+    $('#loading').hidden=true;$('#board').hidden=false;render();
   }catch(error){
-    $('#status').textContent=error.name==='OperationError'?'口令不正确，请核对后重试。':'暂时无法打开，请检查网络后重试。';
-  }finally{code='';$('#code').value='';button.disabled=false;}
-};
+    $('#status').textContent='积分榜暂时无法加载，请稍后刷新页面。';
+  }
+}
 $('#search').oninput=render;
 $('#theme').onclick=()=>{
   whiteTheme=!whiteTheme;
   $('#theme').textContent=whiteTheme?'切换灰底图表':'切换白底图表';
   $('#theme').setAttribute('aria-pressed',String(whiteTheme));render();
 };
-$('#logout').onclick=()=>location.reload();
 window.addEventListener('pagehide',()=>{
   dataset=undefined;$('#plot').replaceChildren();$('#metrics').replaceChildren();$('#board').hidden=true;
 });
 window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
+loadPublic();

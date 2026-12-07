@@ -7,16 +7,16 @@
 <link rel="stylesheet" href="./weekly.css?v=2"><script src="./weekly.js?v=2" defer></script>
 </head>
 <body>
-<header><a href="../">← 学生资料</a><span>班级积分</span><button id="logout" hidden>退出查看</button></header>
+<header><a href="../">← 学生资料</a><span>班级积分</span></header>
 <main>
 <section class="intro"><p class="kicker">看见进步，记录成长</p><h1>每一份努力，都值得记下来。</h1><p>课堂、作业、考试与订正积分，每周由老师确认后更新。</p></section>
-<section id="gate" class="gate"><h2>查看班级积分榜</h2><p>输入老师发放的资料口令，即可查看班级累计积分排名。</p><form id="unlock"><label for="code">班级口令</label><div class="row"><input id="code" type="password" autocomplete="off" required maxlength="64"><button class="primary">打开积分榜</button></div></form><p id="status" role="status"></p></section>
+<section id="loading" class="gate"><h2>正在打开班级积分榜</h2><p id="status" role="status">正在加载最新的公开排名…</p></section>
 <div id="board" hidden>
 <div class="toolbar"><div><h2>班级累计积分榜</h2><p id="updated"></p></div></div>
 <p id="notice" class="notice" hidden></p>
 <div class="metrics" id="metrics"></div>
-<div class="toolbar filters"><label>查找同学 <input id="search" placeholder="输入代号或学号末两位" maxlength="20"></label><button id="theme" aria-pressed="false">切换白底图表</button></div>
+<div class="toolbar filters"><label>查找同学 <input id="search" placeholder="输入姓氏或姓名首字母" maxlength="20"></label><button id="theme" aria-pressed="false">切换白底图表</button></div>
 <section class="chart-panel"><div class="facet" id="chart-title"></div><p class="chart-note">累计获得积分从高到低排列，同分并列；同分者按学号顺序显示。图表支持横向滚动。</p><div class="plot-scroll" role="region" aria-label="班级积分横向排名图" tabindex="0"><div id="plot"></div></div><p class="caption">图形采用 ggplot2 的灰底白网格、分面标题和 NPG 配色。条形末端标注积分。</p></section>
 </div>
-</main><footer>班内学习记录，请妥善保管口令，尊重每一位同学。</footer>
+</main><footer>本榜单仅显示匿名代号与积分，尊重每一位同学。</footer>
 </body></html>
