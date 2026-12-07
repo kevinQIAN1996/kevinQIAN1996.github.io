@@ -2,6 +2,7 @@
 const $=selector=>document.querySelector(selector);
 const ns='http://www.w3.org/2000/svg';
 let dataset, whiteTheme=false;
+function publicAlias(alias){return String(alias).replace(/\d{2}$/,'');}
 function element(name,attributes={},text){
   const node=document.createElementNS(ns,name);
   for(const [key,value] of Object.entries(attributes))node.setAttribute(key,String(value));
@@ -31,7 +32,7 @@ function render(){
   const metric='earned';
   const values=calculate(period,metric);
   const query=$('#search').value.trim().toUpperCase();
-  const shown=values.filter(s=>!query||s.alias.toUpperCase().includes(query));
+  const shown=values.filter(s=>!query||publicAlias(s.alias).toUpperCase().includes(query));
   const metricName=metric==='balance'?'可用余额':'获得积分';
   $('#chart-title').textContent=(period==='all'?'累计':period)+' · '+metricName;
   const sum=key=>values.reduce((n,s)=>n+s[key],0);
@@ -57,7 +58,7 @@ function render(){
     const y=top+i*step;
     const color=s.rank<=3&&s[metric]>0?'#00a087':'#3c5488';
     svg.append(element('line',{x1:left,x2:width-right,y1:y+6,y2:y+6,stroke:whiteTheme?'#e5e7eb':'white'}));
-    svg.append(element('text',{x:left-12,y:y+11,'text-anchor':'end','font-size':15,fill:'#142d23'},s.rank+'  '+s.alias));
+    svg.append(element('text',{x:left-12,y:y+11,'text-anchor':'end','font-size':15,fill:'#142d23'},s.rank+'  '+publicAlias(s.alias)));
     if(s[metric]!==0)svg.append(element('rect',{x:Math.min(x(s[metric]),x(0)),y:y-3,width:Math.abs(x(s[metric])-x(0)),height:18,rx:2,fill:color}));
     else svg.append(element('circle',{cx:x(0),cy:y+6,r:3,fill:'#3c5488'}));
     svg.append(element('text',{x:x(s[metric])+8,y:y+11,'font-size':15,fill:'#142d23','font-weight':700},s[metric]));
