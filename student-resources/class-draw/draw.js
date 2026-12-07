@@ -226,15 +226,15 @@ async function loadRoster() {
     const response = await fetch(window.POINTS_API||'../points/scores.public.json', {cache: 'no-store', signal: AbortSignal.timeout(10000)});
     if (!response.ok) throw new Error('名单暂不可用');
     const {students} = await response.json();
-    if (!Array.isArray(students) || !students.length ||
-        students.some(student => !/^\p{Script=Han}[A-Z]{1,2}$/u.test(student?.alias) || !/^\p{Script=Han}{1,8}$/.test(student?.name) || !/^\d{2}$/.test(student.number) || !Number.isInteger(student.earned)) ||
+    if (!Array.isArray(students) || students.length !== 48 ||
+        students.some(student => !student?.name || !/^\d{2}$/.test(student.number) || !Number.isInteger(student.earned)) ||
         new Set(students.map(student => student.alias)).size !== students.length ||
         new Set(students.map(student => student.number)).size !== students.length) {
       throw new Error('名单格式错误');
     }
     roster = students.map(({number, alias, name, earned}) => ({number, alias, name, earned})).sort((a, b) => a.number.localeCompare(b.number));
-  } catch {
-    status.textContent = '暂时无法读取班级名单，请重新加载。';
+  } catch (error) {
+    status.textContent = `名单加载失败：${error.message || '请重新加载。'}`;
     byId('retry').hidden = false;
     return;
   }
