@@ -60,6 +60,7 @@ function remainingStudents() {
 function updateStudentOptions() {
   const query = studentSearch.value.trim().toUpperCase();
   const matches = remainingStudents().filter(student =>
+    student.name.toUpperCase().includes(query) ||
     student.alias.toUpperCase().includes(query) ||
     student.number.includes(query) ||
     (/^\d+$/.test(query) && Number(query) === Number(student.number))
@@ -67,7 +68,7 @@ function updateStudentOptions() {
   const placeholder = new Option(matches.length ? '选择同学' : '没有匹配的同学', '');
   placeholder.disabled = true;
   studentSelect.replaceChildren(placeholder, ...matches.map(student =>
-    new Option(`${student.number} · ${student.alias}`, student.alias)
+    new Option(`${student.name} · ${student.number}`, student.alias)
   ));
   studentSelect.value = matches.length === 1 ? matches[0].alias : '';
 }
@@ -163,7 +164,7 @@ async function revealFromOrbit(symbol, student) {
   turn.cancel();
 
   drawnNumber.textContent = `序号 ${student.number}`;
-  drawnAlias.textContent = student.alias;
+  drawnAlias.textContent = student.name;
   stage.classList.add('has-result');
   await revealCard.querySelector('.result-name').animate([
     {opacity: 0, transform: 'translateY(6px)'},
@@ -199,13 +200,13 @@ async function draw(card) {
 
   currentStudent = picked;
   drawnNumber.textContent = `序号 ${picked.number}`;
-  drawnAlias.textContent = picked.alias;
+  drawnAlias.textContent = picked.name;
   stage.classList.add('has-result');
   stage.classList.remove('is-drawing', 'is-extracting');
   controls.inert = false;
   drawing = false;
   randomButton.textContent = '随机翻一张';
-  render(`请 ${picked.number} 号 ${picked.alias} 同学回答。`);
+  render(`请 ${picked.name}（${picked.number}号）同学回答。`);
   byId('answered').focus({preventScroll: true});
 }
 
@@ -226,12 +227,12 @@ async function loadRoster() {
     if (!response.ok) throw new Error('名单暂不可用');
     const {students} = await response.json();
     if (!Array.isArray(students) || !students.length ||
-        students.some(student => !/^\p{Script=Han}[A-Z]{1,2}$/u.test(student?.alias) || !/^\d{2}$/.test(student.number) || !Number.isInteger(student.earned)) ||
+        students.some(student => !/^\p{Script=Han}[A-Z]{1,2}$/u.test(student?.alias) || !/^\p{Script=Han}{1,8}$/.test(student?.name) || !/^\d{2}$/.test(student.number) || !Number.isInteger(student.earned)) ||
         new Set(students.map(student => student.alias)).size !== students.length ||
         new Set(students.map(student => student.number)).size !== students.length) {
       throw new Error('名单格式错误');
     }
-    roster = students.map(({number, alias, earned}) => ({number, alias, earned})).sort((a, b) => a.number.localeCompare(b.number));
+    roster = students.map(({number, alias, name, earned}) => ({number, alias, name, earned})).sort((a, b) => a.number.localeCompare(b.number));
   } catch {
     status.textContent = '暂时无法读取班级名单，请重新加载。';
     byId('retry').hidden = false;
