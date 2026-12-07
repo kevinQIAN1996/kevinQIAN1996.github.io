@@ -7,7 +7,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; }
-button, select { font: inherit; }
+button, select, input { font: inherit; }
 button { cursor: pointer; min-height: 44px; }
 button:disabled { cursor: default; opacity: .54; }
 :focus-visible { outline: 3px solid #bd740f; outline-offset: 4px; }
@@ -147,7 +147,7 @@ p { margin: 0; }
 .class-controls { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 10px; padding: 14px clamp(16px, 5vw, 48px); border-top: 1px solid #c6a37c55; }
 summary { cursor: pointer; min-height: 44px; padding: 9px 2px; }
 #manual { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 7px 0; }
-select { min-height: 44px; color: #281b31; background: #fff4e3; }
+select, #student-search { min-height: 44px; color: #281b31; background: #fff4e3; border: 1px solid #d5af73; border-radius: 8px; padding: 9px 12px; max-width: 100%; }
 .notes { padding: 20px 4px 26px; font-size: .95rem; }
 .notes p + p { margin-top: 5px; }
 @media (max-width: 530px) {

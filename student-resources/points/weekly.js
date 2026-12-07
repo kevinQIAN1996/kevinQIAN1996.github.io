@@ -39,7 +39,7 @@ function render(){
   const metric='earned';
   const values=calculate(period,metric);
   const query=$('#search').value.trim().toUpperCase();
-  const shown=values.filter(s=>!query||publicAlias(s.alias).toUpperCase().includes(query));
+  const shown=values.filter(s=>!query||publicAlias(s.alias).toUpperCase().includes(query)||s.id.includes(query)||(/^\d+$/.test(query)&&Number(query)===Number(s.id)));
   const metricName=metric==='balance'?'可用余额':'获得积分';
   $('#chart-title').textContent=(period==='all'?'累计':period)+' · '+metricName;
   const sum=key=>values.reduce((n,s)=>n+s[key],0);
@@ -65,7 +65,7 @@ function render(){
     const y=top+i*step;
     const color=s.rank<=3&&s[metric]>0?'#00a087':'#3c5488';
     svg.append(element('line',{x1:left,x2:width-right,y1:y+6,y2:y+6,stroke:whiteTheme?'#e5e7eb':'white'}));
-    svg.append(element('text',{x:left-12,y:y+11,'text-anchor':'end','font-size':15,fill:'#142d23'},s.rank+'  '+publicAlias(s.alias)));
+    svg.append(element('text',{x:left-12,y:y+11,'text-anchor':'end','font-size':15,fill:'#142d23'},s.rank+'  '+s.id+' · '+publicAlias(s.alias)));
     if(s[metric]!==0)svg.append(element('rect',{x:Math.min(x(s[metric]),x(0)),y:y-3,width:Math.abs(x(s[metric])-x(0)),height:18,rx:2,fill:color}));
     else svg.append(element('circle',{cx:x(0),cy:y+6,r:3,fill:'#3c5488'}));
     svg.append(element('text',{x:x(s[metric])+8,y:y+11,'font-size':15,fill:'#142d23','font-weight':700},s[metric]));
@@ -90,7 +90,7 @@ async function loadPublic(){
     if(!response.ok)throw Error('network');
     const data=await response.json();
     if(!Array.isArray(data.students)||data.students.length!==48)throw Error('invalid');
-    dataset={...data,public:true,entries:[],students:data.students.map((s,i)=>({...s,id:String(i+1).padStart(2,'0')}))};
+    dataset={...data,public:true,entries:[],students:data.students.map((s,i)=>({...s,id:s.number||String(i+1).padStart(2,'0')}))};
     $('#loading').hidden=true;$('#board').hidden=false;render();
   }catch(error){
     $('#status').textContent='积分榜暂时无法加载，请稍后刷新页面。';

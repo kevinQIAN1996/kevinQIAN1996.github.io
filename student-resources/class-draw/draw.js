@@ -8,6 +8,7 @@ const orbit = byId('orbit-cards');
 const revealCard = byId('reveal-card');
 const revealInner = revealCard.querySelector('.reveal-inner');
 const drawnAlias = byId('drawn-alias');
+const drawnNumber = byId('drawn-number');
 const orbitCards = Array.from({length: 9}, (_, index) => {
   const card = document.createElementNS('http://www.w3.org/2000/svg', 'use');
   card.setAttribute('href', '#deck-back');
@@ -21,6 +22,7 @@ const orbitCards = Array.from({length: 9}, (_, index) => {
 const randomButton = byId('random');
 const status = byId('status');
 const studentSelect = byId('student');
+const studentSearch = byId('student-search');
 const storageKey = 'biocourse.class-draw.v1';
 const answered = new Set();
 let roster = [];
@@ -55,6 +57,21 @@ function remainingStudents() {
   return roster.filter(student => !answered.has(student.alias));
 }
 
+function updateStudentOptions() {
+  const query = studentSearch.value.trim().toUpperCase();
+  const matches = remainingStudents().filter(student =>
+    student.alias.toUpperCase().includes(query) ||
+    student.number.includes(query) ||
+    (/^\d+$/.test(query) && Number(query) === Number(student.number))
+  );
+  const placeholder = new Option(matches.length ? '选择同学' : '没有匹配的同学', '');
+  placeholder.disabled = true;
+  studentSelect.replaceChildren(placeholder, ...matches.map(student =>
+    new Option(`${student.number} · ${student.alias}`, student.alias)
+  ));
+  studentSelect.value = matches.length === 1 ? matches[0].alias : '';
+}
+
 function render(message) {
   const remaining = remainingStudents();
   const complete = remaining.length === 0;
@@ -68,10 +85,7 @@ function render(message) {
   randomButton.disabled = complete;
   byId('result-actions').hidden = !pending;
   for (const card of cards) card.disabled = complete || pending;
-  const placeholder = new Option('选择代号', '');
-  placeholder.disabled = true;
-  studentSelect.replaceChildren(placeholder, ...remaining.map(student => new Option(student.alias, student.alias)));
-  studentSelect.value = '';
+  updateStudentOptions();
   byId('manual').hidden = complete;
   byId('manual-empty').hidden = !complete;
 }
@@ -79,6 +93,7 @@ function render(message) {
 function resetDeck() {
   stage.classList.remove('has-result', 'is-extracting', 'is-turned');
   drawnAlias.textContent = '';
+  drawnNumber.textContent = '';
   currentStudent = null;
 }
 
@@ -120,7 +135,7 @@ function spinDeck(winner) {
   });
 }
 
-async function revealFromOrbit(symbol, alias) {
+async function revealFromOrbit(symbol, student) {
   for (const slot of orbitCards) slot.card.style.visibility = '';
   byId('reveal-symbol').setAttribute('href', '#' + symbol);
   const winner = orbitCards[Math.floor(Math.random() * orbitCards.length)];
@@ -147,7 +162,8 @@ async function revealFromOrbit(symbol, alias) {
   stage.classList.add('is-turned');
   turn.cancel();
 
-  drawnAlias.textContent = alias;
+  drawnNumber.textContent = `序号 ${student.number}`;
+  drawnAlias.textContent = student.alias;
   stage.classList.add('has-result');
   await revealCard.querySelector('.result-name').animate([
     {opacity: 0, transform: 'translateY(6px)'},
@@ -175,20 +191,21 @@ async function draw(card) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       await new Promise(resolve => setTimeout(resolve, 450));
     } else {
-      await revealFromOrbit(card.dataset.symbol, picked.alias);
+      await revealFromOrbit(card.dataset.symbol, picked);
     }
   } catch {
     // Still announce the pick if the browser interrupts an animation.
   }
 
   currentStudent = picked;
+  drawnNumber.textContent = `序号 ${picked.number}`;
   drawnAlias.textContent = picked.alias;
   stage.classList.add('has-result');
   stage.classList.remove('is-drawing', 'is-extracting');
   controls.inert = false;
   drawing = false;
   randomButton.textContent = '随机翻一张';
-  render(`请 ${picked.alias} 同学回答。`);
+  render(`请 ${picked.number} 号 ${picked.alias} 同学回答。`);
   byId('answered').focus({preventScroll: true});
 }
 
@@ -209,11 +226,12 @@ async function loadRoster() {
     if (!response.ok) throw new Error('名单暂不可用');
     const {students} = await response.json();
     if (!Array.isArray(students) || !students.length ||
-        students.some(student => !/^\p{Script=Han}[A-Z]{1,2}$/u.test(student?.alias) || !Number.isInteger(student.earned)) ||
-        new Set(students.map(student => student.alias)).size !== students.length) {
+        students.some(student => !/^\p{Script=Han}[A-Z]{1,2}$/u.test(student?.alias) || !/^\d{2}$/.test(student.number) || !Number.isInteger(student.earned)) ||
+        new Set(students.map(student => student.alias)).size !== students.length ||
+        new Set(students.map(student => student.number)).size !== students.length) {
       throw new Error('名单格式错误');
     }
-    roster = students.map(({alias, earned}) => ({alias, earned}));
+    roster = students.map(({number, alias, earned}) => ({number, alias, earned})).sort((a, b) => a.number.localeCompare(b.number));
   } catch {
     status.textContent = '暂时无法读取班级名单，请重新加载。';
     byId('retry').hidden = false;
@@ -226,6 +244,7 @@ async function loadRoster() {
 }
 
 for (const card of cards) card.addEventListener('click', () => draw(card));
+studentSearch.addEventListener('input', updateStudentOptions);
 randomButton.addEventListener('click', () => draw(cards[Math.floor(Math.random() * cards.length)]));
 byId('retry').addEventListener('click', loadRoster);
 byId('answered').addEventListener('click', () => {
