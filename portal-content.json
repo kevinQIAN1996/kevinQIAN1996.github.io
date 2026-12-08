@@ -5,16 +5,15 @@
     {
       "id": "courses",
       "title": "BioCourse 互动课件",
-      "url": "/Biocourse/",
-      "managedIn": "kevinQIAN1996/Biocourse",
+      "url": "/BioCourse-Bixiu1/",
+      "managedIn": "kevinQIAN1996/BioCourse-Bixiu1",
       "items": [
         {
-          "id": "steady-atlas",
-          "title": "稳态与调节 · 18 节互动图谱",
-          "href": "/Biocourse/steady-atlas/",
+          "id": "bixiu1",
+          "title": "必修 1 · 分子与细胞",
+          "href": "/BioCourse-Bixiu1/",
           "kind": "全册课件",
-          "date": "2026-11-13",
-          "count": 18
+          "date": "2026-12-08"
         }
       ]
     },

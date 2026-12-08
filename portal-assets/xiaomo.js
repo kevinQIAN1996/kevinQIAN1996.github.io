@@ -2,7 +2,7 @@
   'use strict';
 
   const portalLinks = [
-    { title: 'BioCourse 互动课件库', meta: '教学资源', url: '/Biocourse/#choose-courses', aliases: ['课件库', '看课件', '选课', '课程目录', '所有课件', '课件', '找课件'] },
+    { title: 'BioCourse 互动课件库', meta: '教学资源', url: '/BioCourse-Bixiu1/#choose-courses', aliases: ['课件库', '看课件', '选课', '课程目录', '所有课件', '课件', '找课件'] },
     { title: '专注时钟', meta: '小工具', url: '/tools/focus-clock/', aliases: ['时钟', '番茄钟', '番茄计时器', '倒计时', '正计时', '计时器', '闹钟', '白噪音', '雨声'] },
     { title: '学生资料', meta: '复习与练习', url: '/student-resources/', aliases: ['周测', '学生资料', '复习笔记', '资料', '试卷'] },
     { title: '练字工具', meta: '小工具', url: '/tools/handwriting/', aliases: ['练字', '字帖', '书法'] },
@@ -107,13 +107,13 @@
       id: course.id,
       title: course.title,
       meta: [course.curriculum?.book?.split(' · ')[0], course.curriculum?.label, version.edition && `${version.edition} v${version.label}`].filter(Boolean).join(' · '),
-      url: `/Biocourse/courses/${course.id}/${version.id}/`,
+      url: `/BioCourse-Bixiu1/courses/${course.id}/${version.id}/`,
       aliases: [...(courseAliases[course.id] ?? []), ...(course.curriculum?.sections ?? []).map(section => section.title).filter(title => typeof title === 'string')],
     };
   }
 
   function loadCourses() {
-    courseRequest ??= fetch('/Biocourse/catalog.json', { signal: AbortSignal.timeout(5000) })
+    courseRequest ??= fetch('/BioCourse-Bixiu1/catalog.json', { signal: AbortSignal.timeout(5000) })
       .then(http => {
         if (!http.ok) throw new Error(`Catalog HTTP ${http.status}`);
         return http.json();

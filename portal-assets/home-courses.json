@@ -1,22 +1,22 @@
 {
   "counts": {
-    "topics": 79,
-    "versions": 146,
-    "books": 5
+    "topics": 20,
+    "versions": 53,
+    "books": 1
   },
   "featured": [
     {
-      "id": "replication",
-      "route": "courses/replication/original/",
-      "edition": "原版",
-      "label": "1.0",
+      "id": "protein",
+      "route": "courses/protein/original-guided-20261203/",
+      "edition": "课堂定位版",
+      "label": "1.1",
       "preview": {
-        "image": "assets/previews/replication--original.webp",
-        "thumbnail": "assets/previews/replication--original-640.webp",
+        "image": "assets/previews/protein--original-guided-20261203.webp",
+        "thumbnail": "assets/previews/protein--original-guided-20261203-640.webp",
         "width": 1280,
         "height": 800,
-        "alt": "DNA 的复制 · 原版 v1.0真实课件画面：一份蓝图，如何复制成两份？",
-        "scene": "一份蓝图，如何复制成两份？"
+        "alt": "蛋白质 · 课堂定位版真实画面",
+        "scene": "蛋白质 是生命活动的主要承担者；相连之后，还需要空间秩序。"
       }
     },
     {

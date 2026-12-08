@@ -72,7 +72,7 @@
   }
 
   function loadCatalog() {
-    catalog ??= fetch(`${campus}/Biocourse/catalog.json`, { credentials: 'omit', signal: AbortSignal.timeout(3800) })
+    catalog ??= fetch(`${campus}/BioCourse-Bixiu1/catalog.json`, { credentials: 'omit', signal: AbortSignal.timeout(3800) })
       .then(result => {
         if (!result.ok) throw Error('catalog');
         return result.json();
@@ -86,7 +86,7 @@
         return [{
           id: course.id,
           title: course.title,
-          url: `${campus}/Biocourse/courses/${course.id}/${version.id}/`,
+          url: `${campus}/BioCourse-Bixiu1/courses/${course.id}/${version.id}/`,
           terms: [course.title, ...sections, ...(aliases[course.id] ?? [])].map(normalize),
           excerpt: [course.curriculum?.book, course.curriculum?.label, course.inquiry, version.summary || course.summary, ...(version.features ?? []).slice(0, 2)].filter(Boolean).join('；').slice(0, 320),
         }];

@@ -13,11 +13,11 @@
    for(const card of document.querySelectorAll('.lesson-card')){
     const version=featured.find(entry=>card.classList.contains('lesson-'+entry.id));
     if(!version?.route||!version.preview)continue;
-    for(const link of card.querySelectorAll('a[href^="/Biocourse/courses/"]'))link.href='/Biocourse/'+version.route;
+    for(const link of card.querySelectorAll('a[href^="/BioCourse-Bixiu1/courses/"]'))link.href='/BioCourse-Bixiu1/'+version.route;
     const image=card.querySelector('img');
     if(image){
-     image.src='/Biocourse/'+version.preview.thumbnail;
-     image.srcset='/Biocourse/'+version.preview.thumbnail+' 640w, /Biocourse/'+version.preview.image+' 1280w';
+     image.src='/BioCourse-Bixiu1/'+version.preview.thumbnail;
+     image.srcset='/BioCourse-Bixiu1/'+version.preview.thumbnail+' 640w, /BioCourse-Bixiu1/'+version.preview.image+' 1280w';
      image.alt=version.preview.alt;
     }
     const label=card.querySelector('.cover-label');
