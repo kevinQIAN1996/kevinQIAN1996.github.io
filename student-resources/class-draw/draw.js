@@ -223,18 +223,13 @@ async function loadRoster() {
   byId('retry').hidden = true;
   status.textContent = '正在加载班级名单…';
   try {
-    const response = await fetch(window.POINTS_API||'../points/scores.public.json', {cache: 'no-store', signal: AbortSignal.timeout(10000)});
-    if (!response.ok) throw new Error('名单暂不可用');
-    const {students} = await response.json();
-    if (!Array.isArray(students) || students.length !== 48 ||
-        students.some(student => !student?.name || !/^\d{2}$/.test(student.number) || !Number.isInteger(student.earned)) ||
-        new Set(students.map(student => student.alias)).size !== students.length ||
-        new Set(students.map(student => student.number)).size !== students.length) {
-      throw new Error('名单格式错误');
-    }
-    roster = students.map(({number, alias, name, earned}) => ({number, alias, name, earned})).sort((a, b) => a.number.localeCompare(b.number));
-  } catch (error) {
-    status.textContent = `名单加载失败：${error.message || '请重新加载。'}`;
+    const {data, updated, fromSnapshot} = await window.loadClassRoster();
+    roster = [...data.students].sort((a, b) => a.number.localeCompare(b.number));
+    const source = byId('roster-source');
+    source.textContent = fromSnapshot ? `正在使用 ${updated} 的备用名单，抽取权重按当时的积分计算。` : '';
+    source.hidden = !fromSnapshot;
+  } catch {
+    status.textContent = '实时和备用名单均未能读取。请检查网络后重新加载。';
     byId('retry').hidden = false;
     return;
   }

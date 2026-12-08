@@ -9,7 +9,9 @@
   <title>课堂翻牌点名 · 生物教研空间</title>
   <link rel="icon" href="/portal-assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./draw.css?v=4">
-  <script src="../points/editor-config.js?v=2"></script><script src="./draw.js?v=6" defer></script>
+  <script src="../points/editor-config.js?v=2" defer></script>
+  <script src="../points/roster-data.js?v=1" defer></script>
+  <script src="./draw.js?v=7" defer></script>
 </head>
 <body>
   <header class="bar">
@@ -105,6 +107,7 @@
       </div>
     </section>
     <aside class="notes" aria-label="抽取规则">
+      <p id="roster-source" role="status" hidden></p>
       <p><strong>抽取规则</strong>　只在本轮还没回答的同学中抽取，其中零积分同学的抽中权重是其他人的 2 倍。</p>
       <p>回答记录仅保存在当前浏览器。新一节课可开启新一轮。登记回答只影响点名顺序。</p>
       <p id="storage-note" role="status" hidden>当前浏览器无法保存记录，刷新后本轮记录会清空。</p>

@@ -2,6 +2,54 @@
 const $=id=>document.getElementById(id);let roster=[],page=0;const pageSize=8;const ns='http://www.w3.org/2000/svg';
 function el(name,attrs={},text){const node=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));if(text!==undefined)node.textContent=text;return node;}
 function drawCup(student,maxScore){const id='cup-'+student.number;const height=student.score?Math.max(7,student.score/maxScore*88):0;const line=133-height;const liquid=height?`<g class="milk" clip-path="url(#${id}-liquid)"><path d="M14 ${line}H86V133H14Z" fill="url(#${id}-tea)"/><path d="M14 ${line}H86" stroke="#aa5f3f" stroke-width="2"/><g fill="#673739"><circle cx="33" cy="128" r="5"/><circle cx="44" cy="130" r="5"/><circle cx="55" cy="127" r="5"/><circle cx="66" cy="130" r="5"/></g>${height>=13?'<g fill="#673739"><circle cx="37" cy="119" r="4"/><circle cx="59" cy="119" r="4.5"/></g>':''}</g>`:'';return `<svg class="drink" viewBox="0 0 100 145" aria-hidden="true"><defs><clipPath id="${id}"><path d="M19 40H81L73 127Q72 133 66 133H34Q28 133 27 127Z"/></clipPath><clipPath id="${id}-liquid"><rect x="12" y="${line}" width="76" height="${height}"/></clipPath><linearGradient id="${id}-tea" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#f7bc82"/><stop offset="1" stop-color="#d98552"/></linearGradient></defs><ellipse cx="51" cy="137" rx="29" ry="4" fill="#aa6f5830"/><path d="m58 42 12-34 6 2-11 34" fill="#f596a8" stroke="#7a453e" stroke-width="2"/><path d="M19 40H81L73 127Q72 133 66 133H34Q28 133 27 127Z" fill="#fffdfa"/><g clip-path="url(#${id})">${liquid}<path d="M25 51l4 41m1 6 1 10" stroke="#fffdf3" stroke-width="3" stroke-linecap="round"/><path d="M75 67h-7m6 18h-6m4 18h-5m4 18h-5" stroke="#78473c" stroke-opacity=".62" stroke-width="1.3" stroke-linecap="round"/></g><path d="M19 40H81L73 127Q72 133 66 133H34Q28 133 27 127Z" fill="none" stroke="#814c3f" stroke-width="2"/><rect x="15.5" y="32" width="69" height="10" rx="4" fill="#fff2d2" stroke="#814c3f" stroke-width="2"/></svg>`;}
-function render(){const query=$('search').value.trim().normalize('NFKC').toUpperCase();const numeric=/^\d+$/.test(query);const filtered=roster.filter(s=>numeric?Number(s.number)===Number(query):(s.name+' '+s.alias+' · '+s.number).toUpperCase().includes(query));const start=page*pageSize;const shown=filtered.slice(start,start+pageSize);$('empty').hidden=shown.length>0;$('cups').hidden=!shown.length;const maxScore=Math.max(1,...roster.map(s=>s.score));$('cups').replaceChildren(...shown.map(s=>{const li=document.createElement('li');li.className='cup';li.dataset.rank=s.rank;li.innerHTML=`<span class="score">${s.score} 分</span>${drawCup(s,maxScore)}<span class="student">${s.name} <span>· ${s.number}</span></span><span class="place">第 ${s.rank} 名</span>`;return li;}));$('range').textContent=shown.length?`显示 ${start+1}–${start+shown.length} / ${filtered.length} 位同学`:'未找到同学';$('prev').disabled=page===0;$('next').disabled=start+pageSize>=filtered.length;}
-async function load(){try{const response=await fetch(window.POINTS_API||'./scores.public.json',{cache:'no-store'});if(!response.ok)throw Error('network');const data=await response.json();if(!Array.isArray(data.students)||data.students.length!==48||data.students.some(s=>!s.name))throw Error('invalid');roster=data.students.map(s=>({number:String(s.number).padStart(2,'0'),alias:String(s.alias),name:String(s.name),score:Number(s.earned??s.balance??0)})).sort((a,b)=>b.score-a.score||a.number.localeCompare(b.number));roster.forEach((s,i)=>{s.rank=i&&roster[i-1].score===s.score?roster[i-1].rank:i+1});$('summary').textContent=`${roster.length} 位同学 · 全班共 ${roster.reduce((n,s)=>n+s.score,0)} 分`;$('updated').textContent='最近更新：'+(data.updatedAt?new Date(data.updatedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}):data.updated);$('notice').textContent=data.notice||'';$('notice').hidden=!data.notice;$('loading').hidden=true;$('board').hidden=false;render();}catch(e){$('status').textContent='积分榜暂时无法加载，请稍后刷新页面。';}}
+function render() {
+  const query = $('search').value.trim().normalize('NFKC').toUpperCase();
+  const numeric = /^\d+$/.test(query);
+  const filtered = roster.filter(student => numeric
+    ? Number(student.number) === Number(query)
+    : `${student.name} ${student.alias} · ${student.number}`.toUpperCase().includes(query));
+  const start = page * pageSize;
+  const shown = filtered.slice(start, start + pageSize);
+  $('empty').hidden = shown.length > 0;
+  $('cups').hidden = !shown.length;
+  const maxScore = Math.max(1, ...roster.map(student => student.score));
+  $('cups').replaceChildren(...shown.map(student => {
+    const item = document.createElement('li');
+    item.className = 'cup';
+    item.dataset.rank = student.rank;
+    item.innerHTML = `<span class="score">${student.score} 分</span>${drawCup(student, maxScore)}<span class="student"><span>· ${student.number}</span></span><span class="place">第 ${student.rank} 名</span>`;
+    item.querySelector('.student').prepend(`${student.name} `);
+    return item;
+  }));
+  $('range').textContent = shown.length ? `显示 ${start + 1}–${start + shown.length} / ${filtered.length} 位同学` : '未找到同学';
+  $('prev').disabled = page === 0;
+  $('next').disabled = start + pageSize >= filtered.length;
+}
+async function load() {
+  $('retry').hidden = true;
+  $('status').textContent = '正在读取最新积分…';
+  try {
+    const {data, updated, fromSnapshot} = await window.loadClassRoster();
+    roster = data.students.map(({number, alias, name, earned}) => ({number, alias, name, score: earned}))
+      .sort((a, b) => b.score - a.score || a.number.localeCompare(b.number));
+    roster.forEach((student, index) => {
+      const previous = roster[index - 1];
+      student.rank = previous?.score === student.score ? previous.rank : index + 1;
+    });
+    const total = roster.reduce((sum, student) => sum + student.score, 0);
+    $('summary').textContent = `${roster.length} 位同学 · 全班共 ${total} 分`;
+    $('updated').textContent = `${fromSnapshot ? '备用数据日期' : '最近更新'}：${updated}`;
+    const notice = fromSnapshot ? '暂时无法获取实时积分，当前显示网站备用记录。' : (data.notice || '');
+    $('notice').textContent = notice;
+    $('notice').hidden = !notice;
+    render();
+    $('loading').hidden = true;
+    $('board').hidden = false;
+  } catch {
+    $('status').textContent = '实时和备用积分均未能读取。请检查网络后重新加载。';
+    $('retry').hidden = false;
+  }
+}
+
+$('retry').addEventListener('click', load);
 $('search').addEventListener('input',()=>{page=0;render()});$('prev').addEventListener('click',()=>{page--;render()});$('next').addEventListener('click',()=>{page++;render()});load();

@@ -5,13 +5,16 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <script src="../gate.js?v=2"></script>
 <title>珍珠奶茶积分榜 · 生物教研空间</title>
-<link rel="stylesheet" href="./weekly.css?v=4"><script src="./editor-config.js?v=1"></script><script src="./weekly.js?v=6" defer></script>
+<link rel="stylesheet" href="./weekly.css?v=4">
+<script src="./editor-config.js?v=2" defer></script>
+<script src="./roster-data.js?v=1" defer></script>
+<script src="./weekly.js?v=7" defer></script>
 </head>
 <body>
 <header><a href="../">← 学生资料</a><span>班级积分</span><a href="../class-draw/">课堂翻牌点名 ↗</a></header>
 <main>
   <section class="intro" aria-labelledby="page-title"><p class="kicker">看见进步，记录成长</p><h1 id="page-title">珍珠奶茶积分榜</h1><p>积分越多，杯里的奶茶越高；同分并列，按序号排列。</p></section>
-  <section id="loading" class="gate"><h2>正在打开班级积分榜</h2><p id="status" role="status">正在加载最新的公开排名…</p></section>
+  <section id="loading" class="gate"><h2>班级积分榜</h2><p id="status" role="status">正在读取最新积分…</p><button id="retry" type="button" hidden>重新加载</button></section>
   <div id="board" hidden>
     <section class="board" aria-labelledby="board-title">
       <div class="controls">
