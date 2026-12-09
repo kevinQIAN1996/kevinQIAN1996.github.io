@@ -1,0 +1,9 @@
+.rush-points{margin:8px 0 0;font-size:13px;font-weight:800;color:#285138}
+.rush-points.low{color:#9e321c}
+.streak-celebration{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;margin:0 0 14px;padding:12px 18px;border:2px solid #252938;border-radius:8px;background:linear-gradient(105deg,#292134,#572b32 70%,#7b451f);color:white;box-shadow:3px 4px 0 #252938;animation:streak-arrival .36s cubic-bezier(.16,1,.3,1) both}
+.streak-celebration .reaction-face{font-size:clamp(32px,6vw,50px);line-height:1;grid-row:span 2}
+.streak-celebration strong{font:900 clamp(23px,5vw,36px)/1 system-ui,sans-serif;letter-spacing:.06em;color:#ffdf92;text-shadow:2px 2px 0 #712c15}
+.streak-celebration span:last-child{font-size:14px;font-weight:750}
+.streak-celebration.burst{background:linear-gradient(105deg,#13223d,#3d2c64 70%,#5d3558)}
+@keyframes streak-arrival{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.streak-celebration{animation:none}}

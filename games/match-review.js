@@ -49,15 +49,15 @@ function uploadClassroom(entry) {
 function classroomEntry(data, id) {
   const { history: answers, bankName, players, winner } = data;
   const cleanPlayers = players.map((p, i) => {
-    const { character, correct, answered, score, damage, knockouts, maxCombo } = p;
-    return { name: displayName(p.name, '玩家 ' + (i + 1)), character, correct, answered, score, damage, knockouts, maxCombo };
+    const { character, correct, answered, score, damage, knockouts, maxCombo, rushPoints } = p;
+    return { name: displayName(p.name, '玩家 ' + (i + 1)), character, correct, answered, score, damage, knockouts, maxCombo, rushPoints };
   });
-  const history = answers.map(({ player, status, answer, elapsedSeconds, timePenalty, attack, question: q }) => ({
-    player, status, answer, elapsedSeconds, timePenalty, attack,
+  const history = answers.map(({ player, status, answer, elapsedSeconds, timePenalty, attack, rushPoints, rushPointsChange, question: q }) => ({
+    player, status, answer, elapsedSeconds, timePenalty, attack, rushPoints, rushPointsChange,
     question: { id: q.id, question: q.question, options: q.options, correctAnswer: q.correctAnswer, explanation: q.explanation, knowledgePoint: q.knowledgePoint }
   }));
   const date = Date.now();
-  const record = { mode:'classroom', bankName, players:cleanPlayers, history, result:{ winner, reason:'completed', finishedAt:date } };
+  const record = { mode:'classroom', bankName, players:cleanPlayers, history, result:{ winner, reason:data.endReason || 'completed', finishedAt:date } };
   return { id, date, record, receipt:secret(), mode:'classroom', names:cleanPlayers.map(p => p.name) };
 }
 

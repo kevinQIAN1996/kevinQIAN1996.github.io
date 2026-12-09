@@ -1,9 +1,11 @@
 import * as combat from './combat.js';
-import { openHistory, reviewTools, saveClassroom } from './match-review.js';
+import { openHistory, reviewTools, saveClassroom } from './match-review.js?v=33';
+import { showStreak } from './streak-celebration.js';
 
 const { displayName } = combat;
 window.PixelCombat = combat;
 const game = GameManager;
+game.settings.mode = 'mixed';
 game.playerNames = ['', ''];
 const originalSelect = game.selectPage;
 game.selectPage = function(reset) {
@@ -38,6 +40,7 @@ game.home = function() {
   originalHome.call(this);
   const actions = document.querySelector('.hero-copy .actions');
   if (!actions) return;
+  document.querySelector('.hero-copy .tag').textContent = '✦ V3.3 · 回合制与单题抢答';
   const button = document.createElement('button');
   button.textContent = '我的对局记录';
   button.onclick = openHistory;
@@ -46,6 +49,51 @@ game.home = function() {
   link.textContent = '版本日志';
   actions.append(button, link);
 };
+
+const originalPanel = game.renderQuestionPanel;
+game.renderQuestionPanel = function() {
+  originalPanel.call(this);
+  const battle = this.battle;
+  const panel = document.getElementById('questionPanel');
+  if (!battle || !panel) return;
+  if (battle.state === 'PLAYER_SKILL') showStreak(panel, battle.players[battle.current].combo);
+  if (battle.state === 'RUSH_FEEDBACK') this.refreshHUD();
+  if (battle.stage === 'rush' && battle.rushResult?.correct && ['ANIMATING','RUSH_FEEDBACK'].includes(battle.state)) {
+    showStreak(panel, battle.rushResult.streak);
+  }
+  if (battle.state === 'RUSH_OPEN') {
+    const skip = document.createElement('button');
+    skip.className = 'quiet';
+    skip.type = 'button';
+    skip.textContent = '无人抢答 · 查看解析';
+    skip.onclick = () => {
+      if (!battle.expireOpen()) return;
+      this.timer.stop();
+      this.showRushFeedback();
+    };
+    panel.append(skip);
+  }
+};
+
+const originalHUD = game.hud;
+game.hud = function(player, seat) {
+  const html = originalHUD.call(this, player, seat);
+  if (this.battle.mode !== 'mixed') return html;
+  return html.replace(/<\/div>$/, '<p class="rush-points'+(player.rushPoints <= 2?' low':'')+'">抢答积分 '+player.rushPoints+' / 10</p></div>');
+};
+
+const originalRefresh = game.refreshHUD;
+game.refreshHUD = function() {
+  originalRefresh.call(this);
+  this.battle.players.forEach((player, seat) => {
+    const points = document.querySelector('#hud'+seat+' .rush-points');
+    if (!points) return;
+    points.textContent = '抢答积分 '+player.rushPoints+' / 10';
+    points.classList.toggle('low', player.rushPoints <= 2);
+  });
+};
+
+document.querySelector('#helpDialog').insertAdjacentHTML('beforeend', '<p>同屏默认轮流答题，每满 5 道回合题插入 1 道抢答。每人有 10 点抢答积分，抢答答对加 1（最多 10），答错扣 2。归零立即结束。无人抢答可查看解析并继续。</p>');
 
 const originalResults = game.resultPage;
 const originalReview = game.renderReviewPage;
@@ -75,7 +123,7 @@ function upload(entry) {
 
 game.resultPage = function() {
   const battle = this.battle;
-  if (!battle.partial && battle.history.length === battle.targetCount) {
+  if (!battle.partial && (battle.rushWinner !== null || battle.history.length === battle.targetCount)) {
     currentArchive = { id:battle.matchId, status:'正在保存到云端…' };
   } else currentArchive = null;
   originalResults.call(this);

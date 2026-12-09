@@ -1,4 +1,5 @@
-import { saveOnline, reviewTools } from '../match-review.js';
+import { saveOnline, reviewTools } from '../match-review.js?v=33';
+import { showStreak } from '../streak-celebration.js';
 (()=>{'use strict';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const endpoint=String(window.ONLINE_CONFIG?.endpoint||'').replace(/\/$/,'');let characters=[],session=null,socket=null,state=null,retry=null,heartbeat=null,stopped=false,locked=false,generation=0,attempt=0,anchorTime=0,anchorPerformance=0,seenEvent=null,net='未连接';
@@ -38,6 +39,7 @@ function render(){if(!session)return;$('#lobby').hidden=true;$('#room').hidden=f
  $('#copyInvite').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+'?room='+session.code);message('邀请链接已复制，发给另一位玩家即可。');}catch{message('邀请链接：'+location.origin+location.pathname+'?room='+session.code);}};
  $('#leaveRoom').onclick=()=>{if(!confirm('确定退出房间？进行中的对局会判退出方离开。'))return;send('leave');setTimeout(returnLobby,300);};
  document.querySelectorAll('[data-act]').forEach(button=>button.onclick=()=>{const type=button.dataset.act;if(type==='ready')send(type,{ready:!state.players[state.mySeat].ready});else if(type==='answer')send(type,{questionId:state.question.id,option:button.dataset.option});else if(type==='skill')send(type,{skill:Number(button.dataset.skill)});else send(type);});
+ if(state?.phase==='SKILL')showStreak($('#room .card'),state.players[state.current].combo);
  if($('#newMatch'))$('#newMatch').onclick=returnLobby;
  if($('#mistakeExports'))reviewTools($('#mistakeExports'),{...state,bankName:bankName(state.bankId),history:state.history.map((r,i)=>({...r,order:i+1}))},state.mySeat);
  if($('#exportReview'))$('#exportReview').onclick=()=>{const blob=new Blob([JSON.stringify({room:state.code,result:state.result,players:state.players.filter(Boolean).map(p=>({name:p.name,score:p.score,knockouts:p.knockouts,damage:p.damage})),history:state.history},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='知识对战-'+state.code+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);};
