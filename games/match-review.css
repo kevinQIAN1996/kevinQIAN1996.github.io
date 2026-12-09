@@ -1,0 +1,9 @@
+.match-review-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+.match-review-actions span,.archive-status{font-size:.9rem;color:#435849}
+.match-history{width:min(48rem,calc(100% - 2rem));max-height:85vh;overflow:auto;background:#fffdf6;color:#253b2e;border:2px solid #416750;border-radius:12px;padding:22px}
+.match-history::backdrop{background:#101e18aa}
+.match-close{float:right}.match-list{display:grid;gap:6px}.match-list button{text-align:left}
+.match-detail details{border-top:1px solid #b7c7b9;padding:10px 0}.match-detail p{white-space:pre-wrap}
+.nickname-field{display:grid;gap:6px;margin:10px 0 18px;font-weight:700}
+.nickname-field input{max-width:18rem;padding:9px 12px;border:1px solid #647e6c;border-radius:5px;background:white;color:#253b2e;font:inherit}
+.full-power-note{font-weight:800;color:#963917}
