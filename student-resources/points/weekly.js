@@ -29,7 +29,14 @@ async function load() {
   $('retry').hidden = true;
   $('status').textContent = '正在读取最新积分…';
   try {
-    const {data, updated, fromSnapshot} = await window.loadClassRoster();
+    applyScores(await window.loadClassRoster());
+  } catch {
+    $('status').textContent = '积分页未能初始化，请刷新重试。';
+    $('retry').hidden = false;
+  }
+}
+
+function applyScores({data, updated, fromSnapshot, source}) {
     roster = data.students.map(({number, alias, name, earned}) => ({number, alias, name, score: earned}))
       .sort((a, b) => b.score - a.score || a.number.localeCompare(b.number));
     roster.forEach((student, index) => {
@@ -38,18 +45,15 @@ async function load() {
     });
     const total = roster.reduce((sum, student) => sum + student.score, 0);
     $('summary').textContent = `${roster.length} 位同学 · 全班共 ${total} 分`;
-    $('updated').textContent = `${fromSnapshot ? '备用数据日期' : '最近更新'}：${updated}`;
-    const notice = fromSnapshot ? '暂时无法获取实时积分，当前显示网站备用记录。' : (data.notice || '');
+    $('updated').textContent = `${fromSnapshot ? '当前记录时间' : '最近更新'}：${updated}`;
+    const notice = fromSnapshot ? `正在显示${source === 'cache' ? '本机最近保存' : '随页面保存'}的积分，联网后自动核对最新记录。` : (data.notice || '');
     $('notice').textContent = notice;
     $('notice').hidden = !notice;
     render();
     $('loading').hidden = true;
     $('board').hidden = false;
-  } catch {
-    $('status').textContent = '实时和备用积分均未能读取。请检查网络后重新加载。';
-    $('retry').hidden = false;
-  }
 }
 
+window.addEventListener('class-roster-updated', event => applyScores(event.detail));
 $('retry').addEventListener('click', load);
 $('search').addEventListener('input',()=>{page=0;render()});$('prev').addEventListener('click',()=>{page--;render()});$('next').addEventListener('click',()=>{page++;render()});load();

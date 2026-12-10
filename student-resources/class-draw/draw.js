@@ -29,6 +29,21 @@ let roster = [];
 let currentStudent = null;
 let skippedAlias = null;
 let drawing = false;
+let rosterLoaded = false;
+
+function applyRoster({data, updated, source, fromSnapshot}) {
+  roster = [...data.students].sort((a, b) => a.number.localeCompare(b.number));
+  const notice = byId('roster-source');
+  notice.hidden = false;
+  notice.textContent = fromSnapshot
+    ? `名单已就绪。积分参考${source === 'cache' ? '本机最近记录' : '随页面保存的记录'}（${updated}），联网后自动更新抽取权重。`
+    : `名单已就绪 · 积分更新时间 ${updated}`;
+}
+
+window.addEventListener('class-roster-updated', event => {
+  applyRoster(event.detail);
+  if (rosterLoaded && !drawing) render(status.textContent);
+});
 
 function restoreRound() {
   try {
@@ -223,17 +238,14 @@ async function loadRoster() {
   byId('retry').hidden = true;
   status.textContent = '正在加载班级名单…';
   try {
-    const {data, updated, fromSnapshot} = await window.loadClassRoster();
-    roster = [...data.students].sort((a, b) => a.number.localeCompare(b.number));
-    const source = byId('roster-source');
-    source.textContent = fromSnapshot ? `正在使用 ${updated} 的备用名单，抽取权重按当时的积分计算。` : '';
-    source.hidden = !fromSnapshot;
+    applyRoster(await window.loadClassRoster());
   } catch {
     status.textContent = '实时和备用名单均未能读取。请检查网络后重新加载。';
     byId('retry').hidden = false;
     return;
   }
   restoreRound();
+  rosterLoaded = true;
   byId('class-controls').hidden = false;
   byId('progress-box').hidden = false;
   render();
