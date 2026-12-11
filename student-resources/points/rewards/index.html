@@ -13,7 +13,7 @@
   <script src="rewards.js?v=2" defer></script>
 </head>
 <body>
-  <header class="site-bar"><a href="../">← 奶茶积分榜</a><a href="../../class-draw/">课堂翻牌点名</a></header>
+  <header class="site-bar"><a href="../">← 奶茶积分榜</a><a href="test/">概率测试 · 不扣积分</a><a href="../../class-draw/">课堂翻牌点名</a></header>
   <main>
     <section class="intro"><p class="eyebrow">把努力，变成一份小惊喜</p><h1>积分小惊喜<span>课堂奖励</span></h1><p>一轮 <strong>5 个积分</strong>，点击三次，逐格揭晓一份奖励。</p></section>
     <div class="workspace">
@@ -23,7 +23,7 @@
         <label for="student">选择同学</label><select id="student" disabled><option value="">正在读取名单…</option></select>
         <dl class="balances"><div><dt>累计获得</dt><dd id="earned">—</dd></div><div><dt>已核销</dt><dd id="spent">—</dd></div><div class="available"><dt>现在可用</dt><dd id="balance">—</dd></div></dl>
         <p class="source" id="source" role="status">正在读取名单…</p>
-        <form id="teacher-form"><label for="teacher-code">教师确认</label><div class="login-row"><input id="teacher-code" type="password" autocomplete="off" placeholder="输入教师口令" maxlength="128" required><button type="submit" id="connect">核对积分</button></div><p class="hint">教师核对后才能核销。口令仅在本页使用。</p></form>
+        <form id="teacher-form"><label for="teacher-code">教师确认</label><div class="login-row"><input id="teacher-code" type="password" autocomplete="off" placeholder="输入奖励口令" maxlength="128" required><button type="submit" id="connect">核对积分</button></div><p class="hint">教师核对后才能核销。口令仅在本页使用。</p></form>
       </section>
       <section class="draw-panel panel" aria-labelledby="draw-title">
         <div class="draw-heading"><h2 id="draw-title">小奖励，正在路上</h2><span class="cost">每次 5 积分</span></div>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>奖励概率测试 · 不扣积分</title>
+  <script src="../../../gate.js?v=2"></script>
+  <link rel="stylesheet" href="../rewards.css?v=2">
+  <link rel="stylesheet" href="test.css?v=1">
+  <script src="../../editor-config.js?v=2" defer></script>
+  <script src="test.js?v=1" defer></script>
+</head>
+<body>
+  <header class="site-bar"><a href="../">← 返回正式奖励页</a><a href="../../">奶茶积分榜</a></header>
+  <main>
+    <section class="intro"><p class="eyebrow">教师实验台 · 与正式核销分开</p><h1>概率，亲手试一试</h1><p>使用正式后台的抽取算法。<strong>不选学生、不扣积分、不生成兑换记录。</strong></p></section>
+    <section class="panel test-controls" aria-labelledby="controls-title">
+      <h2 id="controls-title">先输入奖励口令，再选择测试次数</h2>
+      <label for="test-code">奖励口令</label><input id="test-code" type="password" autocomplete="off" maxlength="128" placeholder="与正式奖励页使用同一口令">
+      <fieldset><legend>本次模拟次数</legend><div class="sample-sizes"><label><input type="radio" name="size" value="1">1 次</label><label><input type="radio" name="size" value="100">100 次</label><label><input type="radio" name="size" value="1000" checked>1,000 次</label><label><input type="radio" name="size" value="10000">10,000 次</label></div></fieldset>
+      <div class="test-actions"><button class="draw-button" id="start" type="button">开始模拟</button><button id="stop" type="button" hidden>停止后续批次</button><button id="reset" type="button">清空测试统计</button></div>
+      <progress id="progress" value="0" max="1000" aria-label="模拟进度" hidden></progress>
+      <p id="test-status" role="status">测试结果仅在当前页面累计，刷新即清空。</p>
+    </section>
+    <section class="panel test-results" aria-labelledby="results-title">
+      <div class="section-heading"><h2 id="results-title">实际频率与设定概率</h2><span>累计模拟 <strong id="sample-count">0</strong> 次</span></div>
+      <p id="last-prize" aria-live="polite">模拟 1 次可以直接查看一份虚拟奖励。</p>
+      <div class="table-scroll"><table><caption>所有数据均为虚拟测试结果</caption><thead><tr><th scope="col">奖品</th><th scope="col">设定概率</th><th scope="col">抽中次数</th><th scope="col">实际频率</th><th scope="col">偏差</th></tr></thead><tbody id="test-table"></tbody></table></div>
+      <div id="test-chart" class="test-chart" aria-label="设定概率与实际频率条形对比"></div>
+      <p class="hint">灰线表示设定概率，绿色条表示实际频率。偏差使用百分点表示，例如 11% 与 10% 相差 +1 个百分点。样本量较小时波动通常较大；重复测试不会提高下一次中奖概率。</p>
+    </section>
+  </main>
+  <footer><p>本游戏设计初衷是为了激励大家更好地学习，最终解释权归生物老师所有。</p><p>测试结果不对应真实奖品，不影响正式积分与记录。</p></footer>
+</body>
+</html>
