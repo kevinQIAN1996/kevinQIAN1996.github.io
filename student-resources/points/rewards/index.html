@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="rewards.css?v=2">
   <script src="../editor-config.js?v=2" defer></script>
   <script src="../roster-data.js?v=20261211" defer></script>
-  <script src="rewards.js?v=2" defer></script>
+  <script src="rewards.js?v=3" defer></script>
 </head>
 <body>
   <header class="site-bar"><a href="../">← 奶茶积分榜</a><a href="test/">概率测试 · 不扣积分</a><a href="../../class-draw/">课堂翻牌点名</a></header>
@@ -34,7 +34,7 @@
         <p class="status" id="status" role="status">请先选择同学并由教师核对积分。</p>
       </section>
     </div>
-    <section class="panel prize-section" aria-labelledby="prizes-title"><div class="section-heading"><h2 id="prizes-title">这次有哪些小惊喜</h2><span>公开概率 · 每轮独立抽取</span></div><ul class="prize-list" id="prizes"></ul><details class="rules"><summary>三格如何决定奖品？</summary><p>第一次点击核销 5 分，按公示概率抽取本轮奖品并揭晓第一格。第二、三次点击依次揭晓剩余两格，三格共同展示同一份奖励，每轮只扣一次积分。</p><p>点击快慢不会改变结果。谢谢惠顾也消耗 5 分。每轮独立抽取，短期结果可能与概率有差异，不保证固定次数内必得某个奖品。</p></details><p class="hint">累计积分用于排名，可用积分用于核销。积分来自课堂奖励。抽中后由老师安排兑现。免去处罚卡的具体使用范围由老师确认。</p></section>
+    <section class="panel prize-section" aria-labelledby="prizes-title"><div class="section-heading"><h2 id="prizes-title">这次有哪些小惊喜</h2><span>公开概率 · 每轮独立抽取</span></div><ul class="prize-list" id="prizes"></ul><details class="rules"><summary>三格如何决定奖品？</summary><p>第一次点击核销 5 分，按公示概率抽取本轮奖品并揭晓第一格。第二、三次点击依次揭晓剩余两格，三格共同展示同一份奖励，每轮只扣一次积分。</p><p>点击快慢不会改变结果。谢谢惠顾也消耗 5 分。每轮独立抽取，短期结果可能与概率有差异，不保证固定次数内必得某个奖品。</p></details><p class="hint">累计积分用于排名，可用积分用于核销。积分来自课堂奖励。抽中后由老师安排兑现。</p><aside class="rules" aria-labelledby="pardon-title"><h3 id="pardon-title">免罚卡使用说明 · 仅限生物课堂</h3><p>仅可减免以下两种情况：<strong>① 因成绩较差而被罚站立；② 因一次课堂讲话被点名。</strong></p><p><strong>其他情况均不适用。</strong>使用时由生物老师核对具体情况。</p></aside></section>
     <section class="panel" aria-labelledby="history-title"><div class="section-heading"><div><h2 id="history-title">核销与奖励记录</h2><p class="hint">教师核对后显示最近 50 条，可按所选同学筛选。</p></div><button type="button" id="refresh">核对最新记录</button></div><label class="filter"><input type="checkbox" id="only-selected">只看所选同学</label><p id="history-note">记录保存在积分后台，核对后读取。</p><ol class="history" id="history"></ol></section>
   </main>
   <footer><p>本游戏设计初衷是为了激励大家更好地学习，最终解释权归生物老师所有。</p><p>一点努力，一点成长。每轮只进行一次核销。</p></footer>

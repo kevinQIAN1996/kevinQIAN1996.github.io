@@ -112,9 +112,10 @@ function renderHistory() {
     title.textContent = `${names.get(item.number) || '同学'} · ${item.number}　${pending?.id === item.id ? '本轮揭晓中' : item.prize_label}`;
     const debit = document.createElement('span');
     debit.className = 'debit';
-    debit.textContent = `核销 ${item.cost} 积分`;
+    debit.textContent = item.voidedAt ? `已撤销 · 返还 ${item.cost} 积分 · 奖励作废` : `核销 ${item.cost} 积分`;
     const stamp = document.createElement('small');
     stamp.textContent = new Date(item.stamp).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
+    if(item.voidedAt) stamp.textContent += ' · 撤销于 ' + new Date(item.voidedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}) + ' · ' + item.voidNote;
     row.append(title,debit,stamp);
     $('history').append(row);
   }
@@ -158,7 +159,8 @@ async function connect() {
     verified = true;
     history = data.draws || [];
     const saved = pending && history.find(item => item.id === pending.id && item.number === pending.number);
-    if (saved) receipt = {...data,draw:saved};
+    if(saved?.voidedAt){pending=null;receipt=null;revealStep=0;savePending();}
+    if (saved && !saved.voidedAt) receipt = {...data,draw:saved};
     $('teacher-code').value = '';
     window.cacheClassRoster(data);
     applyBoard(data);
