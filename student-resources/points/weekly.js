@@ -19,6 +19,9 @@ function render() {
     item.dataset.rank = student.rank;
     item.innerHTML = `<span class="score">${student.score} 分</span>${drawCup(student, maxScore)}<span class="student"><span>· ${student.number}</span></span><span class="place">第 ${student.rank} 名</span>`;
     item.querySelector('.student').prepend(`${student.name} `);
+    const available = document.createElement('small');
+    available.textContent = `可用 ${student.balance} 分 · 已核销 ${student.spent} 分`;
+    item.append(available);
     return item;
   }));
   $('range').textContent = shown.length ? `显示 ${start + 1}–${start + shown.length} / ${filtered.length} 位同学` : '未找到同学';
@@ -37,7 +40,7 @@ async function load() {
 }
 
 function applyScores({data, updated, fromSnapshot, source}) {
-    roster = data.students.map(({number, alias, name, earned}) => ({number, alias, name, score: earned}))
+    roster = data.students.map(({number, alias, name, earned, spent = 0}) => ({number, alias, name, score: earned, spent, balance: earned - spent}))
       .sort((a, b) => b.score - a.score || a.number.localeCompare(b.number));
     roster.forEach((student, index) => {
       const previous = roster[index - 1];

@@ -19,7 +19,10 @@
     return students.every(student => {
       const original = expected.get(student?.number);
       if (!original || student.name !== original.name || student.alias !== original.alias ||
-          !Number.isSafeInteger(student.earned) || student.earned < 0) return false;
+          !Number.isSafeInteger(student.earned) || student.earned < 0 ||
+          !Number.isSafeInteger(student.spent ?? 0) || (student.spent ?? 0) < 0 ||
+          (student.spent ?? 0) > student.earned ||
+          (student.balance !== undefined && student.balance !== student.earned - (student.spent ?? 0))) return false;
       expected.delete(student.number);
       return true;
     }) && expected.size === 0;
@@ -39,6 +42,10 @@
 
   function accept(data, source) {
     if (!validate(data) || timestamp(data) < timestamp(current.data)) return false;
+    data = structuredClone(data);
+    delete data.edits;
+    delete data.draws;
+    delete data.draw;
     if (JSON.stringify(data) === JSON.stringify(current.data) && source !== 'live') return true;
     current = {data: structuredClone(data), source};
     persist(data);

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#eff5ee">
+  <script src="../../gate.js?v=2"></script>
+  <title>积分小惊喜 · 课堂奖励</title>
+  <link rel="stylesheet" href="rewards.css?v=1">
+  <script src="../editor-config.js?v=2" defer></script>
+  <script src="../roster-data.js?v=20261211" defer></script>
+  <script src="rewards.js?v=1" defer></script>
+</head>
+<body>
+  <header class="site-bar"><a href="../">← 奶茶积分榜</a><a href="../../class-draw/">课堂翻牌点名</a></header>
+  <main>
+    <section class="intro"><p class="eyebrow">把努力，变成一份小惊喜</p><h1>积分小惊喜<span>课堂奖励</span></h1><p>用课堂里积攒的 <strong>5 个积分</strong>，抽取一次小奖励。</p></section>
+    <div class="workspace">
+      <section class="selection panel" aria-labelledby="choose-title">
+        <h2 id="choose-title">这次轮到谁？</h2>
+        <label for="search">姓名或学号</label><input type="search" id="search" placeholder="输入全名、代号或序号" autocomplete="off">
+        <label for="student">选择同学</label><select id="student" disabled><option value="">正在读取名单…</option></select>
+        <dl class="balances"><div><dt>累计获得</dt><dd id="earned">—</dd></div><div><dt>已核销</dt><dd id="spent">—</dd></div><div class="available"><dt>现在可用</dt><dd id="balance">—</dd></div></dl>
+        <p class="source" id="source" role="status">正在读取名单…</p>
+        <form id="teacher-form"><label for="teacher-code">教师确认</label><div class="login-row"><input id="teacher-code" type="password" autocomplete="off" placeholder="输入教师口令" maxlength="128" required><button type="submit" id="connect">核对积分</button></div><p class="hint">教师核对后才能核销。口令仅在本页使用。</p></form>
+      </section>
+      <section class="draw-panel panel" aria-labelledby="draw-title">
+        <div class="draw-heading"><h2 id="draw-title">小奖励，正在路上</h2><span class="cost">每次 5 积分</span></div>
+        <div class="roller" aria-hidden="true"><div class="reel-mask"><div class="reel-strip" id="strip"></div></div><div class="selection-frame"></div><span class="pointer left">›</span><span class="pointer right">‹</span></div>
+        <div class="result" aria-live="polite" aria-atomic="true"><p id="result-caption">每一份努力，都值得被看见</p><h3 id="result-title">准备好迎接小惊喜</h3><p id="result-detail">选好同学，核对可用积分，再开始抽取。</p></div>
+        <label class="consent"><input type="checkbox" id="consent">确认本次使用 5 积分，抽到“谢谢惠顾”也会核销。</label>
+        <button class="draw-button" type="button" id="draw" disabled>使用 5 积分 · 抽取一次</button>
+        <p class="status" id="status" role="status">请先选择同学并由教师核对积分。</p>
+      </section>
+    </div>
+    <section class="panel prize-section" aria-labelledby="prizes-title"><div class="section-heading"><h2 id="prizes-title">这次有哪些小惊喜</h2><span>公开概率 · 每次独立抽取</span></div><ul class="prize-list" id="prizes"></ul><p class="hint">累计积分用于排名，可用积分用于核销。积分来自课堂奖励。抽中后由老师安排兑现。</p></section>
+    <section class="panel" aria-labelledby="history-title"><div class="section-heading"><div><h2 id="history-title">核销与奖励记录</h2><p class="hint">教师核对后显示最近 50 条，可按所选同学筛选。</p></div><button type="button" id="refresh">核对最新记录</button></div><label class="filter"><input type="checkbox" id="only-selected">只看所选同学</label><p id="history-note">记录保存在积分后台，核对后读取。</p><ol class="history" id="history"></ol></section>
+  </main>
+  <footer>一点努力，一点成长。每次抽取只进行一次核销。</footer>
+</body>
+</html>
