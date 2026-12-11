@@ -7,15 +7,15 @@
   <meta name="theme-color" content="#eff5ee">
   <script src="../../gate.js?v=2"></script>
   <title>积分小惊喜 · 课堂奖励</title>
-  <link rel="stylesheet" href="rewards.css?v=1">
+  <link rel="stylesheet" href="rewards.css?v=2">
   <script src="../editor-config.js?v=2" defer></script>
   <script src="../roster-data.js?v=20261211" defer></script>
-  <script src="rewards.js?v=1" defer></script>
+  <script src="rewards.js?v=2" defer></script>
 </head>
 <body>
   <header class="site-bar"><a href="../">← 奶茶积分榜</a><a href="../../class-draw/">课堂翻牌点名</a></header>
   <main>
-    <section class="intro"><p class="eyebrow">把努力，变成一份小惊喜</p><h1>积分小惊喜<span>课堂奖励</span></h1><p>用课堂里积攒的 <strong>5 个积分</strong>，抽取一次小奖励。</p></section>
+    <section class="intro"><p class="eyebrow">把努力，变成一份小惊喜</p><h1>积分小惊喜<span>课堂奖励</span></h1><p>一轮 <strong>5 个积分</strong>，点击三次，逐格揭晓一份奖励。</p></section>
     <div class="workspace">
       <section class="selection panel" aria-labelledby="choose-title">
         <h2 id="choose-title">这次轮到谁？</h2>
@@ -27,16 +27,16 @@
       </section>
       <section class="draw-panel panel" aria-labelledby="draw-title">
         <div class="draw-heading"><h2 id="draw-title">小奖励，正在路上</h2><span class="cost">每次 5 积分</span></div>
-        <div class="roller" aria-hidden="true"><div class="reel-mask"><div class="reel-strip" id="strip"></div></div><div class="selection-frame"></div><span class="pointer left">›</span><span class="pointer right">‹</span></div>
+        <div class="reward-machine" aria-hidden="true"><p class="machine-name">努力的小回响</p><div class="machine-windows"><div class="reel-mask"><div class="reel-strip" id="strip-0"></div><span class="reel-cover">?</span></div><div class="reel-mask"><div class="reel-strip" id="strip-1"></div><span class="reel-cover">?</span></div><div class="reel-mask"><div class="reel-strip" id="strip-2"></div><span class="reel-cover">?</span></div></div><div class="machine-progress"><span id="step-0">第一格</span><span id="step-1">第二格</span><span id="step-2">第三格</span></div></div>
         <div class="result" aria-live="polite" aria-atomic="true"><p id="result-caption">每一份努力，都值得被看见</p><h3 id="result-title">准备好迎接小惊喜</h3><p id="result-detail">选好同学，核对可用积分，再开始抽取。</p></div>
         <label class="consent"><input type="checkbox" id="consent">确认本次使用 5 积分，抽到“谢谢惠顾”也会核销。</label>
-        <button class="draw-button" type="button" id="draw" disabled>使用 5 积分 · 抽取一次</button>
+        <button class="draw-button" type="button" id="draw" disabled>使用 5 积分 · 揭晓第一格</button>
         <p class="status" id="status" role="status">请先选择同学并由教师核对积分。</p>
       </section>
     </div>
-    <section class="panel prize-section" aria-labelledby="prizes-title"><div class="section-heading"><h2 id="prizes-title">这次有哪些小惊喜</h2><span>公开概率 · 每次独立抽取</span></div><ul class="prize-list" id="prizes"></ul><p class="hint">累计积分用于排名，可用积分用于核销。积分来自课堂奖励。抽中后由老师安排兑现。</p></section>
+    <section class="panel prize-section" aria-labelledby="prizes-title"><div class="section-heading"><h2 id="prizes-title">这次有哪些小惊喜</h2><span>公开概率 · 每轮独立抽取</span></div><ul class="prize-list" id="prizes"></ul><details class="rules"><summary>三格如何决定奖品？</summary><p>第一次点击核销 5 分，按公示概率抽取本轮奖品并揭晓第一格。第二、三次点击依次揭晓剩余两格，三格共同展示同一份奖励，每轮只扣一次积分。</p><p>点击快慢不会改变结果。谢谢惠顾也消耗 5 分。每轮独立抽取，短期结果可能与概率有差异，不保证固定次数内必得某个奖品。</p></details><p class="hint">累计积分用于排名，可用积分用于核销。积分来自课堂奖励。抽中后由老师安排兑现。免去处罚卡的具体使用范围由老师确认。</p></section>
     <section class="panel" aria-labelledby="history-title"><div class="section-heading"><div><h2 id="history-title">核销与奖励记录</h2><p class="hint">教师核对后显示最近 50 条，可按所选同学筛选。</p></div><button type="button" id="refresh">核对最新记录</button></div><label class="filter"><input type="checkbox" id="only-selected">只看所选同学</label><p id="history-note">记录保存在积分后台，核对后读取。</p><ol class="history" id="history"></ol></section>
   </main>
-  <footer>一点努力，一点成长。每次抽取只进行一次核销。</footer>
+  <footer><p>本游戏设计初衷是为了激励大家更好地学习，最终解释权归生物老师所有。</p><p>一点努力，一点成长。每轮只进行一次核销。</p></footer>
 </body>
 </html>

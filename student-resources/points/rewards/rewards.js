@@ -4,11 +4,12 @@ const $ = id => document.getElementById(id);
 const pendingKey = 'biocourse.reward-pending.v1';
 let students = [];
 let prizes = [
+  {key:'pardon',label:'免去处罚一张',icon:'🕊️',weight:10},
   {key:'homework',label:'免去生物作业一次',icon:'📖',weight:10},
   {key:'song',label:'点歌一首',icon:'🎵',weight:20},
   {key:'sticker',label:'贴纸一张',icon:'🌟',weight:30},
-  {key:'thanks',label:'谢谢惠顾',icon:'🍀',weight:35},
-  {key:'stationery',label:'文具小盲盒',icon:'🎁',weight:5},
+  {key:'thanks',label:'谢谢惠顾',icon:'🍀',weight:20},
+  {key:'stationery',label:'文具小盲盒',icon:'🎁',weight:10},
 ];
 let selected = '';
 let code = '';
@@ -17,15 +18,18 @@ let busy = false;
 let pending = null;
 let history = [];
 let spin;
+let receipt = null;
+let revealStep = 0;
+const strips = [0,1,2].map(index => $('strip-' + index));
 
 try {
   const saved = JSON.parse(localStorage.getItem(pendingKey));
-  if (/^\d{2}$/.test(saved?.number) && /^[a-f0-9-]{36}$/i.test(saved?.id)) pending = saved;
+  if (/^\d{2}$/.test(saved?.number) && /^[a-f0-9-]{36}$/i.test(saved?.id)) { pending = saved; revealStep = Number.isInteger(saved.step) ? Math.max(0,Math.min(2,saved.step)) : 0; }
 } catch { /* A failed request remains recoverable during this visit. */ }
 
 function savePending() {
   try {
-    if (pending) localStorage.setItem(pendingKey, JSON.stringify(pending));
+    if (pending) localStorage.setItem(pendingKey, JSON.stringify({...pending,step:revealStep}));
     else localStorage.removeItem(pendingKey);
   } catch { /* Server-side idempotency still protects retries in this page. */ }
 }
@@ -49,9 +53,18 @@ function prizeRow(prize, card = false) {
 
 function renderPrizes() {
   $('prizes').replaceChildren(...prizes.map(prize => prizeRow(prize, true)));
-  if (!busy) {
-    $('strip').replaceChildren(...Array.from({length:100}, (_, index) => prizeRow(prizes[index % prizes.length])));
-    $('strip').style.transform = 'translateY(-84px)';
+  if (busy) return;
+  for (const [index,strip] of strips.entries()) {
+    strip.replaceChildren(...Array.from({length:100}, (_, row) => prizeRow(prizes[row % prizes.length])));
+    strip.style.transform = 'translateY(0)';
+    const revealed = Boolean(receipt) && index < revealStep;
+    strip.parentElement.classList.toggle('revealed',revealed);
+    strip.parentElement.classList.remove('running');
+    $('step-' + index).classList.toggle('done',revealed);
+    if (revealed) {
+      const prizeIndex = prizes.findIndex(prize => prize.key === receipt.draw.prize_key);
+      if (prizeIndex >= 0) strip.style.transform = 'translateY(' + (-(prizeIndex + prizes.length - 1) * 70) + 'px)';
+    }
   }
 }
 
@@ -66,7 +79,7 @@ function controls() {
   $('balance').textContent = student ? available(student) : '—';
   $('draw').disabled = busy || !verified || !student || !window.POINTS_API ||
     (!pending && (available(student) < 5 || !$('consent').checked));
-  $('draw').textContent = busy ? '正在核销并抽取…' : pending ? '查询上一次抽取结果' : '使用 5 积分 · 抽取一次';
+  $('draw').textContent = busy ? '图案正在转动…' : receipt ? ['揭晓第一格','揭晓第二格 · 本轮已核销','揭晓第三格 · 本轮已核销'][revealStep] : pending ? '查询上一次抽取结果' : '使用 5 积分 · 揭晓第一格';
   $('student').disabled = busy || Boolean(pending) || !students.length;
   $('search').disabled = busy || Boolean(pending);
   $('consent').disabled = busy || Boolean(pending);
@@ -96,7 +109,7 @@ function renderHistory() {
   for (const item of filtered) {
     const row = document.createElement('li');
     const title = document.createElement('strong');
-    title.textContent = `${names.get(item.number) || '同学'} · ${item.number}　${item.prize_label}`;
+    title.textContent = `${names.get(item.number) || '同学'} · ${item.number}　${pending?.id === item.id ? '本轮揭晓中' : item.prize_label}`;
     const debit = document.createElement('span');
     debit.className = 'debit';
     debit.textContent = `核销 ${item.cost} 积分`;
@@ -112,7 +125,7 @@ function renderHistory() {
 
 function applyBoard(data) {
   students = [...data.students].sort((a,b) => a.number.localeCompare(b.number));
-  if (data.rewards?.prizes?.length && !busy) { prizes = data.rewards.prizes; renderPrizes(); }
+  if (data.rewards?.prizes?.length) { prizes = data.rewards.prizes; if (!busy) renderPrizes(); }
   options();
   renderHistory();
 }
@@ -144,11 +157,13 @@ async function connect() {
     if (data.rewards?.cost !== 5) throw Error('奖励规则尚未接通，请稍后重试。');
     verified = true;
     history = data.draws || [];
+    const saved = pending && history.find(item => item.id === pending.id && item.number === pending.number);
+    if (saved) receipt = {...data,draw:saved};
     $('teacher-code').value = '';
     window.cacheClassRoster(data);
     applyBoard(data);
     $('source').textContent = '已联网核对 · ' + new Date(data.updatedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
-    $('status').textContent = pending ? '发现上次未确认的抽取。请查询原结果，不会重复核销。' : '积分已核对，请选择同学并确认本次使用 5 积分。';
+    $('status').textContent = receipt ? '本轮已核销 5 分，可继续揭晓剩余图案。' : pending ? '发现上次未确认的抽取，请查询原结果。' : '积分已核对，确认使用 5 分后，点击三次逐格揭晓。';
   } catch (error) {
     verified = false;
     if (error.status === 401) code = '';
@@ -156,76 +171,94 @@ async function connect() {
   } finally { busy = false; renderPrizes(); controls(); }
 }
 
-function startSpin() {
-  $('strip').replaceChildren(...Array.from({length:100}, (_, index) => prizeRow(prizes[index % prizes.length])));
+function startSpin(index) {
+  const strip = strips[index];
+  strip.parentElement.classList.add('running');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  spin = $('strip').animate([
-    {transform:'translateY(0)'}, {transform:`translateY(-${84 * prizes.length * 4}px)`}
+  spin = strip.animate([
+    {transform:'translateY(0)'}, {transform:'translateY(-' + (70 * prizes.length * 4) + 'px)'}
   ], {duration:1200,iterations:Infinity,easing:'linear'});
 }
 
-async function stopSpin(prizeKey) {
-  if (!prizes.some(prize => prize.key === prizeKey)) { spin?.cancel(); return; }
-  const transform = new DOMMatrixReadOnly(getComputedStyle($('strip')).transform);
-  const current = transform.m42;
+async function stopSpin(index, prizeKey) {
+  const strip = strips[index];
+  const prizeIndex = prizes.findIndex(prize => prize.key === prizeKey);
+  if (prizeIndex < 0) { spin?.cancel(); return; }
+  const current = new DOMMatrixReadOnly(getComputedStyle(strip).transform).m42;
   spin?.cancel();
   spin = null;
-  const start = Math.ceil(-current / 84) + 12;
-  let target = start;
-  while (prizes[target % prizes.length].key !== prizeKey) target++;
-  const end = -(target - 1) * 84;
+  const start = Math.ceil(-current / 70) + prizes.length;
+  const target = start + (prizeIndex - start % prizes.length + prizes.length) % prizes.length;
+  const end = -(target - 1) * 70;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    await $('strip').animate([{transform:`translateY(${current}px)`},{transform:`translateY(${end}px)`}],
-      {duration:1400,easing:'cubic-bezier(.12,.7,.12,1)'}).finished;
+    await strip.animate([{transform:'translateY(' + current + 'px)'},{transform:'translateY(' + end + 'px)'}],
+      {duration:900,easing:'cubic-bezier(.12,.7,.12,1)'}).finished;
   }
-  $('strip').style.transform = `translateY(${end}px)`;
+  strip.style.transform = 'translateY(' + end + 'px)';
 }
 
 async function draw() {
   if (busy || !verified || !selected) return;
   if (!pending && (!$('consent').checked || available(students.find(student => student.number === selected)) < 5)) return;
-  const recovering = Boolean(pending);
-  pending ||= {id:crypto.randomUUID(),number:selected};
+  if (!pending) { revealStep = 0; receipt = null; pending = {id:crypto.randomUUID(),number:selected}; renderPrizes(); }
   savePending();
   busy = true;
   controls();
-  $('result-caption').textContent = recovering ? '正在找回原来的抽取' : '让小惊喜转一会儿';
-  $('result-title').textContent = '奖励滚轴正在转动';
-  $('result-detail').textContent = '结果与积分核销一起确认，请稍等。';
-  $('status').textContent = '正在读取已保存的抽取结果…';
+  $('result-caption').textContent = '第 ' + (revealStep + 1) + ' 格 / 共三格';
+  $('result-title').textContent = '图案正在转动';
+  $('result-detail').textContent = receipt ? '本轮已核销，正在揭晓下一格。' : '正在确认本轮奖励与 5 积分核销。';
+  $('status').textContent = '稍等片刻，图案正在慢慢停下。';
   const started = Date.now();
-  startSpin();
+  startSpin(revealStep);
   try {
-    const data = await api('draw',pending);
-    const prize = data.draw;
-    if (!prize || prize.id !== pending.id || prize.number !== pending.number || prize.cost !== 5) throw Error('结果未确认');
-    await new Promise(resolve => setTimeout(resolve,Math.max(0,1200 - (Date.now()-started))));
-    // A cancelled animation must never hide a committed redemption.
-    try { await stopSpin(prize.prize_key); } catch { spin?.cancel(); }
-    const student = data.students.find(item => item.number === prize.number);
-    $('result-caption').textContent = `${student.name} · ${student.number}`;
-    $('result-title').textContent = prize.prize_label;
-    $('result-detail').textContent = `已核销 5 积分，剩余 ${available(student)} 积分。`;
-    $('status').textContent = prize.prize_key === 'thanks' ? '这次是谢谢惠顾，核销记录已保存。继续把努力攒起来。' : '奖励已记下，请联系老师兑现。';
-    history = data.draws || history;
-    pending = null;
+    if (!receipt) {
+      const data = await api('draw',{id:pending.id,number:pending.number});
+      const prize = data.draw;
+      if (!prize || prize.id !== pending.id || prize.number !== pending.number || prize.cost !== 5) throw Error('结果未确认');
+      receipt = data;
+      history = data.draws || history;
+      window.cacheClassRoster(data);
+      applyBoard(data);
+    }
+    await new Promise(resolve => setTimeout(resolve,Math.max(0,850 - (Date.now()-started))));
+    try { await stopSpin(revealStep,receipt.draw.prize_key); } catch { spin?.cancel(); }
+    strips[revealStep].parentElement.classList.remove('running');
+    strips[revealStep].parentElement.classList.add('revealed');
+    $('step-' + revealStep).classList.add('done');
+    revealStep++;
     savePending();
-    $('consent').checked = false;
-    window.cacheClassRoster(data);
-    applyBoard(data);
+    const student = receipt.students.find(item => item.number === pending.number);
+    $('result-caption').textContent = student.name + ' · ' + student.number;
+    if (revealStep < 3) {
+      $('result-title').textContent = '第 ' + revealStep + ' 格已揭晓';
+      $('result-detail').textContent = '本轮已核销 5 分，点击继续揭晓下一格。';
+      $('status').textContent = '剩余图案属于同一轮奖励，继续揭晓即可。';
+    } else {
+      $('result-title').textContent = receipt.draw.prize_label;
+      $('result-detail').textContent = '本轮共核销 5 积分，核销后剩余 ' + available(student) + ' 积分。';
+      $('status').textContent = receipt.draw.prize_key === 'thanks' ? '本轮是谢谢惠顾，核销记录已保存。' : '奖励已记下，请联系老师兑现。';
+      pending = null;
+      receipt = null;
+      revealStep = 0;
+      savePending();
+      $('consent').checked = false;
+      options();
+      renderHistory();
+    }
   } catch (error) {
     spin?.cancel();
     spin = null;
-    $('result-title').textContent = '这次结果还需确认';
-    $('result-detail').textContent = '请保留页面，重新查询同一条抽取记录。';
+    strips[revealStep].parentElement.classList.remove('running');
+    $('result-title').textContent = '这轮还需确认';
+    $('result-detail').textContent = '请保留页面，查询原来的抽取记录。';
     if ([400,404,409].includes(error.status)) {
-      pending = null;
+      pending = null; receipt = null; revealStep = 0;
       savePending();
       $('result-title').textContent = '本次未核销';
       $('result-detail').textContent = error.message;
     }
     if (error.status === 401) { verified = false; code = ''; }
-    $('status').textContent = pending ? '连接中断，未确认结果。点击查询原结果会沿用同一编号，不会重复扣分。' : error.message;
+    $('status').textContent = pending ? '连接中断，点击查询原结果，沿用同一编号核对。' : error.message;
   } finally { busy = false; controls(); }
 }
 
