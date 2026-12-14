@@ -69,7 +69,7 @@ export function saveClassroom(data, id) {
 }
 
 export function saveOnline(state, receipt) {
-  if (state.result?.reason !== 'completed' || !state.archive?.saved) return;
+  if (!['completed','knockout'].includes(state.result?.reason) || !state.archive?.saved) return;
   if (history().some(row => row.id === state.archive.id)) return;
   remember({ id:state.archive.id, receipt, mode:'online', date:state.result.finishedAt, names:state.players.map(p => p?.name), seat:state.mySeat, saved:true });
 }

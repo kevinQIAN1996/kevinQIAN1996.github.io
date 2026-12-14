@@ -1,5 +1,5 @@
 import * as combat from './combat.js';
-import { openHistory, reviewTools, saveClassroom } from './match-review.js?v=33';
+import { openHistory, reviewTools, saveClassroom } from './match-review.js?v=34';
 import { showStreak } from './streak-celebration.js';
 
 const { displayName } = combat;
@@ -40,7 +40,7 @@ game.home = function() {
   originalHome.call(this);
   const actions = document.querySelector('.hero-copy .actions');
   if (!actions) return;
-  document.querySelector('.hero-copy .tag').textContent = '✦ V3.3 · 回合制与单题抢答';
+  document.querySelector('.hero-copy .tag').textContent = '✦ V3.4 · 单命决胜';
   const button = document.createElement('button');
   button.textContent = '我的对局记录';
   button.onclick = openHistory;
@@ -123,7 +123,7 @@ function upload(entry) {
 
 game.resultPage = function() {
   const battle = this.battle;
-  if (!battle.partial && (battle.rushWinner !== null || battle.history.length === battle.targetCount)) {
+  if (!battle.partial && (battle.knockout !== null || battle.rushWinner !== null || battle.history.length === battle.targetCount)) {
     currentArchive = { id:battle.matchId, status:'正在保存到云端…' };
   } else currentArchive = null;
   originalResults.call(this);

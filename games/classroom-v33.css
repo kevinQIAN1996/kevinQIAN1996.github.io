@@ -7,3 +7,31 @@
 .streak-celebration.burst{background:linear-gradient(105deg,#13223d,#3d2c64 70%,#5d3558)}
 @keyframes streak-arrival{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.streak-celebration{animation:none}}
+
+.victory-banner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.2rem;
+  padding: clamp(1.1rem, 5vw, 3rem) 1rem;
+  overflow: hidden;
+  color: #ffeebe;
+  background: radial-gradient(ellipse at 50% 110%, #547645, #183b2d 74%);
+  border: 2px solid #c6a755;
+  box-shadow: inset 0 0 0 5px #183b2d, 4px 4px 0 #bfa663;
+  text-align: center;
+}
+.victory-banner::before, .victory-banner::after {
+  content: '✦  ✧  ✦';
+  color: #e0bd64;
+  letter-spacing: .4em;
+}
+.victory-banner strong {
+  font: 900 clamp(2.25rem, 8vw, 5rem)/1.2 system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-shadow: 0 4px #775b25;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .victory-banner strong { animation: victory-entry .55s ease-out both; }
+  @keyframes victory-entry { from { opacity: .3; transform: translateY(12px) scale(.92); } }
+}
